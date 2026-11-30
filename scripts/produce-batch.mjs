@@ -1,0 +1,15 @@
+#!/usr/bin/env node
+import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {resolve,relative,sep} from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {parseArgs} from 'node:util';
+import {createHash} from 'node:crypto';
+import {produceVariants} from '../src/production/variants.js';
+const options={kit:{type:'string'},seed:{type:'string'},count:{type:'string',default:'10'},format:{type:'string'},out:{type:'string'},params:{type:'string',default:'{}'}};
+const {values}=parseArgs({options,strict:true});const {kit:id,seed,format,out}=values,count=Number(values.count),params=JSON.parse(values.params);
+if(!id||!seed||!format||!out||!Number.isInteger(count)||count<1||count>1000||!params||typeof params!=='object'||Array.isArray(params))throw Error('Usage: node scripts/produce-batch.mjs --kit ID --seed SEED --count 1..1000 --format png --out NEW_DIRECTORY --params JSON');
+const root=fileURLToPath(new URL('../',import.meta.url));const registry=JSON.parse(await readFile(resolve(root,'registry.json'),'utf8'));if(registry.schemaVersion!=='nexusfactory.registry/1'||!registry.capabilityGraph?.valid)throw Error('Build and validate the source registry first');const manifest=registry.kits.find(k=>k.id===id);if(!manifest||!manifest.provides?.includes(`export:${format}`))throw Error('Unknown Kit or export format');
+const source=resolve(root,manifest.source.module),rel=relative(root,source);if(rel.startsWith('..'+sep)||rel==='..'||rel===source)throw Error('Source path escapes registry root');const mod=await import(pathToFileURL(source).href),kit=mod[manifest.source.exportName];if((await kit?.services?.describe?.())?.contentFingerprint!==manifest.contentFingerprint)throw Error('Registry and loaded manifest differ');
+const dest=resolve(out);await mkdir(dest,{recursive:false});const sha=b=>createHash('sha256').update(b).digest('hex'),receipts=[],controller=new AbortController();let interrupted=false;process.on('SIGINT',()=>{interrupted=true;controller.abort()});
+for await(const item of produceVariants(kit,{seed,params,count,format,signal:controller.signal})){if(item.status!=='validated'){receipts.push({index:item.index,status:item.status,error:item.error??null,receipt:item.receipt??null});continue;}const output=item.export,file=`${String(item.index+1).padStart(4,'0')}-${String(output.fileName).replace(/[^a-zA-Z0-9._-]/g,'_')}`,bytes=output.bytes??Buffer.from(output.text,'utf8');await writeFile(resolve(dest,file),bytes,{flag:'wx'});receipts.push({index:item.index,status:item.status,file,exportSha256:sha(bytes),receipt:item.receipt,validation:item.validation});console.log(`${item.index+1}/${count} ${file}`);}
+await writeFile(resolve(dest,'receipts.json'),JSON.stringify({schema:'nexusfactory.production-run/1',kitId:id,registryIntegrity:registry.integrity,count,processed:receipts.length,cancelled:interrupted,receipts},null,2)+'\n',{flag:'wx'});console.log(`Validated ${receipts.filter(r=>r.status==='validated').length}/${count}; outputs at ${dest}`);if(interrupted||receipts.length!==count||receipts.some(r=>r.status!=='validated'))process.exitCode=1;

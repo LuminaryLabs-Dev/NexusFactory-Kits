@@ -1,0 +1,12 @@
+// Candidate finite data evaluator; not a NexusEngine runtime or scheduler.
+const types=new Set(['seed','number','field','image','atlas','object']);
+function matches(type,value){switch(type){case 'seed':return typeof value==='string'&&value.trim().length>0;case 'number':return Number.isFinite(value);case 'field':return typeof value==='function';case 'image':return value&&Number.isInteger(value.width)&&Number.isInteger(value.height)&&value.pixels instanceof Uint8Array&&value.pixels.length===value.width*value.height*4;case 'atlas':return matches('image',value)&&!!value.tiles;case 'object':return value!==null&&typeof value==='object'&&!Array.isArray(value);default:return false;}}
+export function defineAlgorithm({id,version='1.0.0',inputs,output,execute}){if(!/^[a-z][a-z0-9.-]+$/.test(id)||typeof version!=='string'||!Object.values(inputs).every(t=>types.has(t))||!types.has(output)||typeof execute!=='function')throw new TypeError('Invalid algorithm');return Object.freeze({id,version,inputs:Object.freeze({...inputs}),output,execute});}
+export function evaluate({steps,inputs,algorithms,signal,maxSteps=128}){
+  if(!Array.isArray(steps)||steps.length>maxSteps)throw new RangeError('Step budget');const descriptors=new Map(),values=new Map(),receipts=[];
+  for(const [id,{type,value}] of Object.entries(inputs)){if(!matches(type,value))throw new TypeError(`Invalid input ${id}`);descriptors.set(id,type);values.set(id,value);}
+  // Validate the entire ordered plan before executing anything.
+  for(const step of steps){const op=algorithms[step.algorithm];if(!op||op.version!==step.version)throw new Error(`Unknown algorithm/version ${step.algorithm}`);if(descriptors.has(step.id))throw new Error(`Duplicate step ${step.id}`);const ports=step.inputs||{};if(Object.keys(ports).length!==Object.keys(op.inputs).length)throw new Error(`Port count ${step.id}`);for(const [port,type] of Object.entries(op.inputs)){if(descriptors.get(ports[port])!==type)throw new Error(`Invalid dependency/type ${step.id}.${port}`);}descriptors.set(step.id,op.output);}
+  for(const step of steps){if(signal?.aborted)throw new Error('Cancelled');const op=algorithms[step.algorithm],args=Object.fromEntries(Object.entries(step.inputs).map(([port,ref])=>[port,values.get(ref)]));const value=op.execute(args);if(!matches(op.output,value))throw new TypeError(`Invalid result ${step.id}`);values.set(step.id,value);receipts.push({step:step.id,algorithm:op.id,version:op.version,status:'evaluated'});}
+  if(signal?.aborted)throw new Error('Cancelled');return {values,receipts};
+}

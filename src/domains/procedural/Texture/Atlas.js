@@ -1,0 +1,3 @@
+export function composeAtlas(images){const entries=Object.entries(images);if(entries.length!==8)throw new RangeError('Expected eight masks');const size=entries[0][1].width,width=size*4,height=size*2,pixels=new Uint8Array(width*height*4),tiles={};for(const [i,[name,image]] of entries.entries()){
+if(image.width!==size||image.height!==size||image.pixels.length!==size*size*4)throw new RangeError('Atlas tile dimensions mismatch');const x=i%4*size,y=Math.floor(i/4)*size;for(let row=0;row<size;row++)pixels.set(image.pixels.subarray(row*size*4,(row+1)*size*4),((y+row)*width+x)*4);tiles[name]={x,y,width:size,height:size,uvTopLeft:[x/width,y/height,(x+size)/width,(y+size)/height],padding:Math.max(2,Math.floor(size*.025))};}
+return {width,height,pixels,tiles};}

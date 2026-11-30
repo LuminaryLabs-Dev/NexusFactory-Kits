@@ -1,0 +1,2 @@
+export const parameters=Object.freeze([{id:'size',type:'select',options:['128','256','512','1024'],default:'256'},{id:'seed',type:'string',default:'footstep-r01-1042'}]);
+export function normalize({size=256,seed='footstep-r01-1042'}={}){size=Number(size);if(![128,256,512,1024].includes(size))throw new RangeError('Unsupported size');if(typeof seed!=='string'||!seed.trim()||seed.length>256)throw new TypeError('Invalid seed');return {size,seed};}

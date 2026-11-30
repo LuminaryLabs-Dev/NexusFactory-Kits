@@ -57,3 +57,6 @@ export { kit as liminalKit } from "./domains/factory/object/structure/kits/limin
 export { kit as distressedKit } from "./domains/factory/material/procedural/kits/distressed-kit/index.js";
 
 export { kit as magicEffectKit, manifest as magicEffectManifest } from "./domains/factory/vfx/kits/magic-effect-kit/index.js";
+
+export { produceVariants, variantReceipt, variantContentHash, VARIANT_RECEIPT_SCHEMA } from "./production/variants.js";
+export { kit as footstepImpactKit, manifest as footstepImpactManifest } from "./apps/footstep-impact/index.js";
