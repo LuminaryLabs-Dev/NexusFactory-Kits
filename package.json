@@ -27,7 +27,8 @@
     "amethyst:install": "npm --prefix tools/amethyst-profile-factory ci",
     "amethyst:test": "npm --prefix tools/amethyst-profile-factory test",
     "amethyst:serve": "npm --prefix tools/amethyst-profile-factory start",
-    "amethyst:batch": "npm --prefix tools/amethyst-profile-factory run batch"
+    "amethyst:batch": "npm --prefix tools/amethyst-profile-factory run batch",
+    "produce:campaign": "node scripts/produce-campaign.mjs"
   },
   "engines": {
     "node": ">=20"

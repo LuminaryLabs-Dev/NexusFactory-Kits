@@ -1,0 +1,239 @@
+{
+  "schemaVersion": "nexusfactory.campaign/1",
+  "seed": "forge-r04-campaign-2000",
+  "jobs": [
+    {
+      "id": "material-procedural-distressed",
+      "kitId": "factory-material-procedural-distressed",
+      "count": 30,
+      "format": "glb",
+      "params": {},
+      "vary": [
+        "finish",
+        "wear",
+        "scale"
+      ]
+    },
+    {
+      "id": "object-creature-fish",
+      "kitId": "factory-object-creature-fish",
+      "count": 30,
+      "format": "glb",
+      "params": {},
+      "vary": [
+        "speciesFamily",
+        "tailProfile",
+        "patternType",
+        "palette",
+        "eyeProfile",
+        "mouthProfile"
+      ]
+    },
+    {
+      "id": "object-creature-horror",
+      "kitId": "factory-object-creature-horror",
+      "count": 30,
+      "format": "glb",
+      "params": {},
+      "vary": [
+        "archetype"
+      ]
+    },
+    {
+      "id": "object-foliage-tree",
+      "kitId": "factory-object-foliage-tree",
+      "count": 30,
+      "format": "glb",
+      "params": {},
+      "vary": [
+        "branchSeparation",
+        "leaderDominance",
+        "branchSpread"
+      ]
+    },
+    {
+      "id": "object-structure-liminal",
+      "kitId": "factory-object-structure-liminal",
+      "count": 30,
+      "format": "glb",
+      "params": {},
+      "vary": [
+        "environment"
+      ]
+    },
+    {
+      "id": "object-weapon-ballista",
+      "kitId": "factory-object-weapon-ballista",
+      "count": 30,
+      "format": "glb",
+      "params": {},
+      "vary": [
+        "wear",
+        "mechanismCount",
+        "scale"
+      ]
+    },
+    {
+      "id": "scene-aquatic-aquarium",
+      "kitId": "factory-scene-aquatic-aquarium",
+      "count": 100,
+      "format": "png",
+      "params": {},
+      "vary": [
+        "species",
+        "palette",
+        "waterStyle"
+      ]
+    },
+    {
+      "id": "scene-aquatic-reef",
+      "kitId": "factory-scene-aquatic-reef",
+      "count": 100,
+      "format": "png",
+      "params": {},
+      "vary": [
+        "species",
+        "palette",
+        "waterStyle"
+      ]
+    },
+    {
+      "id": "texture-aquatic-flora",
+      "kitId": "factory-texture-aquatic-flora",
+      "count": 100,
+      "format": "png",
+      "params": {},
+      "vary": [
+        "style",
+        "palette"
+      ]
+    },
+    {
+      "id": "texture-coral",
+      "kitId": "factory-texture-coral",
+      "count": 100,
+      "format": "png",
+      "params": {},
+      "vary": [
+        "species",
+        "palette"
+      ]
+    },
+    {
+      "id": "texture-fish",
+      "kitId": "factory-texture-fish",
+      "count": 100,
+      "format": "png",
+      "params": {},
+      "vary": [
+        "bodyShape",
+        "palette",
+        "finStyle"
+      ]
+    },
+    {
+      "id": "footstep-dustsoft",
+      "kitId": "factory-vfx-footstep-impact",
+      "count": 125,
+      "format": "png",
+      "params": {
+        "mask": "DustSoft",
+        "resolution": "256"
+      },
+      "vary": []
+    },
+    {
+      "id": "footstep-dusteroded",
+      "kitId": "factory-vfx-footstep-impact",
+      "count": 125,
+      "format": "png",
+      "params": {
+        "mask": "DustEroded",
+        "resolution": "256"
+      },
+      "vary": []
+    },
+    {
+      "id": "footstep-grain",
+      "kitId": "factory-vfx-footstep-impact",
+      "count": 125,
+      "format": "png",
+      "params": {
+        "mask": "Grain",
+        "resolution": "256"
+      },
+      "vary": []
+    },
+    {
+      "id": "footstep-droplet",
+      "kitId": "factory-vfx-footstep-impact",
+      "count": 125,
+      "format": "png",
+      "params": {
+        "mask": "Droplet",
+        "resolution": "256"
+      },
+      "vary": []
+    },
+    {
+      "id": "footstep-fragment",
+      "kitId": "factory-vfx-footstep-impact",
+      "count": 125,
+      "format": "png",
+      "params": {
+        "mask": "Fragment",
+        "resolution": "256"
+      },
+      "vary": []
+    },
+    {
+      "id": "footstep-snowflake",
+      "kitId": "factory-vfx-footstep-impact",
+      "count": 125,
+      "format": "png",
+      "params": {
+        "mask": "Snowflake",
+        "resolution": "256"
+      },
+      "vary": []
+    },
+    {
+      "id": "footstep-splash",
+      "kitId": "factory-vfx-footstep-impact",
+      "count": 125,
+      "format": "png",
+      "params": {
+        "mask": "Splash",
+        "resolution": "256"
+      },
+      "vary": []
+    },
+    {
+      "id": "footstep-ripple",
+      "kitId": "factory-vfx-footstep-impact",
+      "count": 125,
+      "format": "png",
+      "params": {
+        "mask": "Ripple",
+        "resolution": "256"
+      },
+      "vary": []
+    },
+    {
+      "id": "vfx-magic-effect",
+      "kitId": "factory-vfx-magic-effect",
+      "count": 320,
+      "format": "png",
+      "params": {
+        "mode": "one-shot",
+        "frameCount": 16
+      },
+      "vary": [
+        "element",
+        "formation",
+        "density",
+        "turbulence"
+      ]
+    }
+  ]
+}
