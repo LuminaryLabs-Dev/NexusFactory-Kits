@@ -39,6 +39,10 @@ npm run demo
 
 The two fish kits are intentionally separate: `factory-texture-fish` remains the raster subject used by pixel-art scene kits, while `factory-object-creature-fish` produces a reusable PBR 3D asset.
 
+## Relics of Jotunheim factories
+
+Six new registry kits cover the escarpment, cave, ten-level summit, switchbacks, terrain assembly and old-growth trees. See the [Relics factory ports](docs/relics-factory-ports.md) for reuse, source-only geometry ports and the mesh-to-SDF utility.
+
 ## Horror factories
 
 Three browser-safe factories generate six sculpted creature grammars, modular liminal corridors, and distressed surface color fields. Read [the integration and harness contract](docs/horror-factories.md). Generated geometry exposes animation roles; consumers own animation and gameplay. Static exports are not animated or production-certified.

@@ -60,6 +60,8 @@ import { manifest as magicEffectManifest } from "./domains/factory/vfx/kits/magi
 
 import { manifest as footstepImpactManifest } from "./apps/footstep-impact/index.js";
 
+import { northKits } from "./domains/factory/scene/terrain/kits/seeded-north-kit/index.js";
+
 export const domains = Object.freeze([
   factoryDomain, objectDomain, weaponDomain, foliageDomain,
   treeDomain, treeGrowthDomain, treeCurveDomain, treeBezierDomain, treeWoodDomain, treeCrownDomain,
@@ -73,6 +75,6 @@ export const domains = Object.freeze([
   aquaticSceneDomain, aquaticPopulationDomain, reefDomain, aquariumDomain,
   animationDomain
 ]);
-export const kits = Object.freeze([ballistaManifest, treeManifest, fishObjectManifest, coralManifest, fishManifest, aquaticFloraManifest, reefManifest, aquariumManifest, horrorManifest, liminalManifest, distressedManifest, magicEffectManifest, footstepImpactManifest]);
+export const kits = Object.freeze([ballistaManifest, treeManifest, fishObjectManifest, coralManifest, fishManifest, aquaticFloraManifest, reefManifest, aquariumManifest, horrorManifest, liminalManifest, distressedManifest, magicEffectManifest, footstepImpactManifest, ...northKits.map(kit => kit.manifest)]);
 
 // main is the live NexusFactory-Kits registry channel.

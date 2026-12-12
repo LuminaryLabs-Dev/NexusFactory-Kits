@@ -47,3 +47,7 @@ The Procedural Reef Fish integration includes a browser-safe core, phased Kit ru
 - See `docs/horror-factories.md` for runtime integration and `tools/horror` for the shared inspection harness.
 
 - `tools/amethyst-profile-factory` is the standalone five-recipe amethyst generator with categorical profiles and bounded parameters. It is not in the Studio registry; generated runs stay in its ignored `evidence/` directory.
+
+## Relics factory ports
+
+Six northern terrain/foliage kits are registered; geometry ports using Three.js and the mesh-to-SDF utility remain separate from the registry. See [Relics factory ports](../docs/relics-factory-ports.md) for source provenance and validation boundaries.

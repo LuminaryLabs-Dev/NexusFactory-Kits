@@ -58,3 +58,7 @@ Record only material changes to repository state, governing documentation, valid
 Added the sandbox-developed standalone amethyst generator under `tools/amethyst-profile-factory`, following the existing offline-tool convention. Includes source, pinned dependencies, tests, documented controls and compact review evidence; no public registry contract changes.
 
 Validation: unchanged generated registry; 43/43 repository tests and 16/16 factory tests passed. Exact copied source rendered three views in Chromium with no page errors.
+
+## 2026-12-12 — Relics factory ports
+
+Added the reusable seeded Northern Terrain family to the registry, preserved the asset geometry source ports and offline SDF tooling, and added focused contract tests.
