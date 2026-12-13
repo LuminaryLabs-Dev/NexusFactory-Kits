@@ -182,3 +182,7 @@ The [Magic VFX Kit](docs/magic-vfx.md) is one deterministic VFX generator with t
 ## Universal Factory API
 
 [Agent quick start, SDK, MCP, CLI and HTTP](docs/universal.md) · [Discovery inventory](inventory/NexusFactory-Master.json)
+
+## Field Studies
+
+[Ten environment kits](environments/README.md) share seeded layouts between the JavaScript registry and local Blender generators. Use the SDK or agent transports to discover `factory-environment-` entries. Studio presents their reference gallery, layout inspector and local render controls.

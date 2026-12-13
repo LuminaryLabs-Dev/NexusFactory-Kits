@@ -1,3 +1,4 @@
+import { environments } from "./environments/index.js";
 import { factoryDomain } from "./domains/factory/index.js";
 import { objectDomain } from "./domains/factory/object/index.js";
 import { weaponDomain } from "./domains/factory/object/weapon/index.js";
@@ -75,6 +76,6 @@ export const domains = Object.freeze([
   aquaticSceneDomain, aquaticPopulationDomain, reefDomain, aquariumDomain,
   animationDomain
 ]);
-export const kits = Object.freeze([ballistaManifest, treeManifest, fishObjectManifest, coralManifest, fishManifest, aquaticFloraManifest, reefManifest, aquariumManifest, horrorManifest, liminalManifest, distressedManifest, magicEffectManifest, footstepImpactManifest, ...northKits.map(kit => kit.manifest)]);
+export const kits = Object.freeze([ballistaManifest, treeManifest, fishObjectManifest, coralManifest, fishManifest, aquaticFloraManifest, reefManifest, aquariumManifest, horrorManifest, liminalManifest, distressedManifest, magicEffectManifest, footstepImpactManifest, ...northKits.map(kit => kit.manifest), ...environments.map(kit => kit.manifest)]);
 
 // main is the live NexusFactory-Kits registry channel.

@@ -1,5 +1,10 @@
 # Changelog
 
+## Environment gallery
+
+Added ten registered layout generators, Blender rendering and replay tests for Field Studies.
+
+
 ## 2026-09-05 — Procedural horror factories
 
 - Added six custom horror creature grammars, liminal corridor architecture, and distressed architectural surface Kits.

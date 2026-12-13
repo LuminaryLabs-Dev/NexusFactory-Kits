@@ -46,6 +46,16 @@ for (const kit of kits)
   index.push({
     id: kit.id,
     name: kit.displayName,
+    ...(kit.metadata?.environment
+      ? {
+          environment: kit.metadata.environment,
+          parameters: kit.parameterSchema,
+          description:
+            kit.metadata.environment.zone +
+            " " +
+            kit.metadata.environment.caption,
+        }
+      : {}),
     status: "available",
     kind: "generator",
   });
@@ -148,7 +158,7 @@ function plan(r) {
     return {
       kind: "generator",
       id: m.id,
-      parameters: m.parameters ?? m.params,
+      parameters: m.parameterSchema ?? m.parameters ?? m.params,
     };
   }
   const goal = r.goal ?? "";
@@ -238,7 +248,7 @@ async function run(r, repair = false) {
     );
     const services = (mod[m.source.exportName] ?? mod.default).services;
     let artifact = await services.generate({
-      seed: String(r.seed ?? 42),
+      seed: String(r.seed ?? m.metadata?.environment?.seed ?? 42),
       params: r.params ?? {},
     });
     if (r.translations) {

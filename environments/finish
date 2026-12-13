@@ -1,0 +1,7 @@
+set -eo pipefail
+for id in "$@"; do
+  read w h <<< "$(identify -format '%w %h' "$id.png")"
+  convert "$id.png" -depth 8 rgb:- | ./denoise "$w" "$h" | convert -size "${w}x${h}" -depth 8 rgb:- "print/$id.png"
+  convert "print/$id.png" -quality 92 "site/images/$id.webp"
+  cp "$id.json" site/recipes/
+done

@@ -1,5 +1,10 @@
 # Agent Maintenance Change Log
 
+## 2026-12-13 • Environment integration
+
+Added ten registry entries, Blender source, review records and reference digest coverage. Verified all ten previews and linked Studio registry exercises.
+
+
 ## 2026-09-05 — Add procedural horror Kit family
 
 - Registered creature horror, liminal structure, and distressed surface factories; public registry now has 45 domains and 11 Kits.
