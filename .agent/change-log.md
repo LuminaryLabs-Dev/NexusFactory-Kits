@@ -62,3 +62,7 @@ Validation: unchanged generated registry; 43/43 repository tests and 16/16 facto
 ## 2026-12-12 — Relics factory ports
 
 Added the reusable seeded Northern Terrain family to the registry, preserved the asset geometry source ports and offline SDF tooling, and added focused contract tests.
+
+## Universal Factory
+
+Added a composition runtime, local agent interfaces and the Pass 01 discovery snapshot. Generator registry generation remains unchanged.

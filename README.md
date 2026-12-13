@@ -178,3 +178,7 @@ Do not edit `registry.json` manually. Studio resolves each manifest's `source.mo
 ## Magic VFX
 
 The [Magic VFX Kit](docs/magic-vfx.md) is one deterministic VFX generator with ten elemental profiles, 16 formations, transparent animation strips, and 1024×1024 atlas export. The offline builder creates ten candidate effect packs; generated artwork still requires game-context and human art review.
+
+## Universal Factory API
+
+[Agent quick start, SDK, MCP, CLI and HTTP](docs/universal.md) · [Discovery inventory](inventory/NexusFactory-Master.json)

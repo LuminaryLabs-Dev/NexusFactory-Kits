@@ -82,3 +82,7 @@ This file records notable human-facing project changes. Dated sections are devel
 ## 2026-08-19 — Initial registry-driven platform
 
 - Established the factory domain/capability model, deterministic foundations, registry, Ballista, Tree, tests, and demos.
+
+## Universal Factory API
+
+Added a shared recipe runtime, agent transports, Pass 01 inventory, spatial fitting and an illustrative trading settlement. Existing generator manifests stay compatible.

@@ -5,7 +5,9 @@
   "description": "Registry-driven procedural factory domains and generation kits for NexusFactory.",
   "exports": {
     ".": "./src/index.js",
-    "./registry": "./registry.json"
+    "./registry": "./registry.json",
+    "./api": "./src/api/index.js",
+    "./inventory": "./inventory/NexusFactory-Master.json"
   },
   "scripts": {
     "registry:build": "node scripts/build-registry.mjs",
@@ -28,7 +30,8 @@
     "amethyst:test": "npm --prefix tools/amethyst-profile-factory test",
     "amethyst:serve": "npm --prefix tools/amethyst-profile-factory start",
     "amethyst:batch": "npm --prefix tools/amethyst-profile-factory run batch",
-    "produce:campaign": "node scripts/produce-campaign.mjs"
+    "produce:campaign": "node scripts/produce-campaign.mjs",
+    "factory": "node scripts/factory.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -36,5 +39,8 @@
   "devDependencies": {
     "three": "0.180.0"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "bin": {
+    "nexusfactory": "scripts/factory.mjs"
+  }
 }

@@ -51,3 +51,7 @@ The Procedural Reef Fish integration includes a browser-safe core, phased Kit ru
 ## Relics factory ports
 
 Six northern terrain/foliage kits are registered; geometry ports using Three.js and the mesh-to-SDF utility remain separate from the registry. See [Relics factory ports](../docs/relics-factory-ports.md) for source provenance and validation boundaries.
+
+## Universal Factory
+
+The shared SDK lives in src/api/index.js. Follow docs/universal.md for transports and the separate inventory. Work items remain proposals until independently verified.

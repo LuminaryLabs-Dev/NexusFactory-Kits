@@ -62,3 +62,4 @@ export { produceVariants, variantReceipt, variantContentHash, VARIANT_RECEIPT_SC
 export { kit as footstepImpactKit, manifest as footstepImpactManifest } from "./apps/footstep-impact/index.js";
 
 export { escarpmentKit, caveKit, summitKit, switchbackKit, northernWorldKit, oldGrowthKit, northKits } from "./domains/factory/scene/terrain/kits/seeded-north-kit/index.js";
+export { createFactory, invoke, commands } from "./api/index.js";
