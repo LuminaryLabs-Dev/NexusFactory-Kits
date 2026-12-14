@@ -251,6 +251,11 @@ async function run(r, repair = false) {
       seed: String(r.seed ?? m.metadata?.environment?.seed ?? 42),
       params: r.params ?? {},
     });
+    if (r.numericProfile !== undefined) {
+      if (r.numericProfile !== "tree-grid-9/1" || m.id !== "factory-object-foliage-tree")
+        throw Error("Unsupported numeric profile");
+      artifact = mod.portable(artifact);
+    }
     if (r.translations) {
       const transforms = Object.entries(r.translations);
       for (const [id, d] of transforms) {
@@ -299,6 +304,39 @@ async function run(r, repair = false) {
   };
 }
 const clone = (x) => JSON.parse(JSON.stringify(x));
+// Resolve identities from the same catalog and planner as generation. Keep
+// result hashes independent of provenance so old artifacts remain comparable.
+function generators(request) {
+  const p = plan(request);
+  if (p.kind === "pipeline") return p.nodes.flatMap(n => generators(n.request));
+  if (p.kind !== "generator") return [];
+  const { id, version, contentFingerprint } = kits.find(k => k.id === p.id);
+  if (request.kitVersion !== undefined && request.kitVersion !== version)
+    throw Error("Incompatible kit version for " + id);
+  return [{ id, version, contentFingerprint }];
+}
+
+function checkProof(doc, request, identities) {
+  if (doc.schemaVersion === "nexusfactory.artifact/1")
+    throw Error("Artifact JSON is not a recipe");
+  const envelope = "schema" in doc || "result" in doc || "spine" in doc;
+  if (envelope) {
+    if (doc.schema !== "nexusfactory.recipe/1" || !doc.request)
+      throw Error("Unsupported recipe schema");
+    if (!doc.result || hash(doc.result) !== doc.digest ||
+        doc.spine?.recipe !== hash(request) || doc.spine.evidence !== doc.digest ||
+        doc.spine.valid !== true)
+      throw Error("Recipe result or original evidence is inconsistent");
+  }
+  if ("provenance" in doc) {
+    if (!doc.digest || !doc.request || hash(doc.provenance) !== hash(identities))
+      throw Error("Original kit version or fingerprint unavailable");
+    if (doc.id && doc.id !== hash({ request, digest: doc.digest, provenance: identities }))
+      throw Error("Saved recipe identity mismatch");
+  }
+  return envelope;
+}
+
 export function createFactory({ library = new Map() } = {}) {
   return async function invoke(command, input = {}) {
     if (!commands.includes(command)) throw Error("Unknown command");
@@ -402,12 +440,23 @@ export function createFactory({ library = new Map() } = {}) {
       const fixed = await corrected(request);
       return invoke("generate", fixed);
     }
+    const proof = r.recipeId ? library.get(r.recipeId) : r;
+    const provenance = generators(request);
+    const envelope = checkProof(proof, request, provenance);
     const result = await run(request);
     const digest = hash(clone(result));
-    if (r.recipeId && library.get(r.recipeId).digest !== digest)
+    const artifactProof = result.artifact && {
+      hash: result.artifact.deterministicHash,
+      seed: result.artifact.seed,
+      params: result.artifact.params,
+    };
+    if (proof.artifactProof && (!artifactProof || hash(proof.artifactProof) !== hash(artifactProof)))
+      throw Error("Saved artifact evidence mismatch");
+    if ((r.recipeId || envelope || proof.provenance) && proof.digest !== digest)
       throw Error("Saved recipe drifted from its registered digest");
     if (command === "validate")
       return {
+        verified: !!proof.provenance && result.valid && proof.digest === digest,
         valid: result.valid && (r.digest === undefined || r.digest === digest),
         digest,
         checks: result.checks,
@@ -417,7 +466,9 @@ export function createFactory({ library = new Map() } = {}) {
       if (!result.valid || r.digest !== digest)
         throw Error("Registration requires a passing matching replay digest");
       const record = {
-        id: hash({ request, digest }),
+        id: hash({ request, digest, provenance }),
+        ...(artifactProof ? { artifactProof } : {}),
+        provenance,
         request,
         digest,
         version: 1,
@@ -431,10 +482,13 @@ export function createFactory({ library = new Map() } = {}) {
       if (r.format === "glb") {
         if (!result.artifact?.meshes?.length)
           throw Error("Expected a 3D artifact");
-        return exportArtifactGlb(result.artifact);
+        const kit = kits.find(k => k.id === result.artifact.kitId);
+        const module = kit && await import(new URL("../../" + kit.source.module, import.meta.url));
+        return exportArtifactGlb(module?.prepareGlb?.(result.artifact) ?? result.artifact);
       }
       return {
         schema: "nexusfactory.recipe/1",
+        provenance,
         request,
         digest,
         result,
@@ -446,7 +500,7 @@ export function createFactory({ library = new Map() } = {}) {
         },
       };
     }
-    return { request, ...result, digest };
+    return { request, ...result, digest, provenance };
   };
 }
 export const invoke = createFactory();

@@ -53,3 +53,20 @@ Simulate and generate execute the same deterministic recipe. Validate replays a 
 Register takes a passing request and matching digest. It stores data only. The recipe ID changes with the request or result. Export returns the full result and a spine record for Nex consumers. A Blender user can import the GLB directly. Studio passes compatible artifacts to its existing NexusEngine host. No external agent files are automatically rewritten.
 
 For missing domains use decompose with a goal or explicit IDs. Treat returned tasks as isolated development work. Implement and test candidate code outside the shared registry. Promotion requires a separately authorized source review and registry build. The API never evaluates submitted source. Numeric and geometric checks only cover the stated fixtures. Use npm run validate to rerun the suite.
+
+## Verified file replay
+
+Factory Lab exports nexusfactory.recipe/1. Keep the original JSON. Call
+invoke("validate", doc) on that complete object and require both valid and
+verified for a bound replay. The provenance array records the ordered catalog
+identities (id, version, contentFingerprint). Registration version 1 describes
+the record. Generator versions come from the catalog. Old recipes and raw
+requests without provenance can generate but cannot attest historical identity.
+Use Library to open the recipe. Artifact JSON, screenshots and binary GLB are
+separate outputs. Save an edit as a new version.
+
+Keep the exact source revision, dependency locks and runtime with the receipt.
+A fingerprint covers the manifest only. Different JS math implementations can
+produce tiny floating-point changes. An original digest mismatch blocks replay.
+Tree 0.2.0 keeps its original generated artifact. Its GLB transfer corrects
+inward tube walls and recalculates normals for editable mesh import.
