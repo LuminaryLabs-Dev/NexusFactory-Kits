@@ -1,5 +1,9 @@
 # Agent Maintenance Change Log
 
+## 2026-12-14 • Frontier
+
+Added src/frontier.js and tests/frontier.test.mjs for the A Ghost Above and Living Atlas consumers. Registry output is unchanged. The validation suite passed 118 tests.
+
 ## 2026-12-13 • Environment integration
 
 Added ten registry entries, Blender source, review records and reference digest coverage. Verified all ten previews and linked Studio registry exercises.

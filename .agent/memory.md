@@ -2,6 +2,8 @@
 
 ## Current facts
 
+- Frontier supplies use an explicit terrain predicate for district selection and separate actor memory per open producer session. See src/frontier.js and tests/frontier.test.mjs. They are composed directly by consumers.
+
 - Field Studies adds ten environment kits. Browser and agent GLB exports show layouts. The local environments/render.mjs adapter builds detailed scenes in Blender.
 
 - NexusFactory-Kits owns generator meaning, manifests, deterministic inputs, artifacts, validation, exports, and the generated registry.

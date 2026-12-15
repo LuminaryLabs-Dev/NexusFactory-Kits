@@ -1,5 +1,9 @@
 # Changelog
 
+## Frontier
+
+Added reusable supplies for regional encounters and inhabitant behavior, with seeded districts filtered by a consumer-provided terrain check.
+
 ## Environment gallery
 
 Added ten registered layout generators, Blender rendering and replay tests for Field Studies.
