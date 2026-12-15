@@ -1,5 +1,9 @@
 # Agent Maintenance Change Log
 
+## 2026-12-15 • Validation workflow
+
+Install locked test dependencies before validation. Run 49479128687 lacked Three.js in the clean runner. The corrected sequence passed 118 tests without a registry diff.
+
 ## 2026-12-14 • Frontier
 
 Added src/frontier.js and tests/frontier.test.mjs for the A Ghost Above and Living Atlas consumers. Registry output is unchanged. The validation suite passed 118 tests.

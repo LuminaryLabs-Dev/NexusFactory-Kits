@@ -8,6 +8,8 @@ on:
       - 'tests/**'
       - 'scripts/**'
       - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/validate-registry.yml'
   workflow_dispatch:
 
 permissions:
@@ -25,6 +27,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install locked test dependencies
+        run: npm ci --ignore-scripts
       - name: Validate Kits
         run: npm run validate
       - name: Commit generated registry
