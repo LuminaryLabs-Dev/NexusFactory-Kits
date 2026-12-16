@@ -1,5 +1,9 @@
 # Changelog
 
+## XR interaction fixtures
+
+Added [optional interaction metadata](docs/kestrel.md#interaction-fixtures) for 20 Kestrel components and seven seeded host fixtures. Existing generation results and the static registry are unchanged.
+
 ## Kestrel
 
 Added 20 seeded crew station kits, from fasteners and gauges to a complete pilot station and passenger aisle. [Generate, inspect and replay a component](docs/kestrel.md).

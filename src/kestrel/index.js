@@ -31,6 +31,12 @@ function finishes(seed, family) {
 
 export function generateKestrel(id, input={}) {
   if(!kitIds.includes(id)) throw new RangeError('Unknown Kestrel kit '+id);
+  return buildComponent(id,input,builders[id]);
+}
+
+// Reuse the same part grammar in host-only fixtures without registering new
+// static assets or changing existing Kestrel seeds and replay payloads.
+export function buildComponent(id,input,build) {
   const { seed=1, value=.55, lod=0, wear=.3, gravity=1, reality=0 } = input;
   if(!Number.isInteger(seed)||seed<0||seed>0xffffffff) throw new RangeError('Expected uint32 seed');
   if(![0,1].includes(lod)||![0,1,2].includes(reality)) throw new RangeError('Invalid detail or reality');
@@ -76,7 +82,7 @@ export function generateKestrel(id, input={}) {
     };
     return context;
   }
-  builders[id](scope(parts,rootSeed,value,0));
+  build(scope(parts,rootSeed,value,0));
   // Trigonometry can differ in the final bits across browser and Node V8.
   // Canonicalise to nanometres / nanoradians before capturing replay proof.
   const rounded = n=>Math.round(n*1e9)/1e9;

@@ -25,3 +25,40 @@ telemetry belong to the host. The game owns its crew, flight state and story.
 Run `npm ci`, `npm run registry:build` and `npm run validate` in this repository.
 In NexusFactory-Studio open Kestrel, choose the component and enter the seed.
 Use the original sheet manifest to check parameter and model identity.
+
+## Interaction fixtures
+
+For the XR lab and physical hosts, request the same articulated model with
+optional interaction data from [fixtures.js](../src/kestrel/fixtures.js).
+
+```js
+import { generateFixture } from './src/kestrel/fixtures.js'
+import { buildModel } from './src/kestrel/view.js'
+
+const fixture = generateFixture('door', {seed: 47, value: 0})
+const root = buildModel(THREE, fixture)
+const {anchors, constraint} = fixture.interaction
+const handle = anchors[0].position
+const hinge = root.getObjectByName(constraint.node)
+```
+
+All 20 Kestrel IDs work. Seven extra host fixtures use the same part grammar.
+The door, drawer, handrail, orange, cell, container and tool are direct
+compositions. Their IDs stay outside the static asset catalog. Their initial
+control value is zero. Existing components keep their original defaults.
+
+- Positions, including the primary contact at index zero, are in the fixture's
+  root frame at the generated pose. Apply the parent transform when placing the
+  fixture. During motion, follow the named moving node or resample the pose.
+- For a driven joint, use the signed local axis and its absolute limits in
+  metres or radians. The stick's second axis controls roll. Its generated
+  pitch follows a linear contact displacement and therefore a nonlinear angle.
+- The box or sphere is a broad-phase proxy for selection. Use the actual
+  component surfaces for precise contact. Loose objects supply mass in kg.
+  Zero mass indicates mounted equipment. Container grips support two hands.
+- Actions and outputs describe available interactions. The consumer binds
+  those to its rig, solver, actuators and persistence. Treat the fixture's
+  manufacturing gravity as fixed. Apply live gravity to simulation state.
+
+Run `node --test tests/kestrel-fixtures.test.mjs` to check the fixture contract,
+motion limits, contact locations and backwards compatibility.

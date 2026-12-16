@@ -1,5 +1,9 @@
 # Agent Maintenance Change Log
 
+## 2026-12-16 • Kestrel interaction fixtures
+
+Added optional articulated fixture metadata and seven prop builders for Studio and game hosts. The generated registry stayed unchanged. All 156 tests passed after the locked install. Direct model generation matched the baseline across 4,000 combinations.
+
 ## 2026-12-15 • Kestrel
 
 Registered 20 vehicle components through the existing catalog. Regenerated registry.json. After locked dependency installation, validation passed 153 tests. The Studio bench uses the same part tree as the first-person consumer. Static GLB exports omit the host’s live instruments and text decals.

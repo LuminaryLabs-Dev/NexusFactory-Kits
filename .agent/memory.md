@@ -2,6 +2,8 @@
 
 ## Current facts
 
+- Physical interaction hosts use generateFixture from src/kestrel/fixtures.js. The seven new prop builders are host compositions, separate from static registry entries.
+
 - Frontier supplies use an explicit terrain predicate for district selection and separate actor memory per open producer session. See src/frontier.js and tests/frontier.test.mjs. They are composed directly by consumers.
 
 - Field Studies adds ten environment kits. Browser and agent GLB exports show layouts. The local environments/render.mjs adapter builds detailed scenes in Blender.
@@ -20,8 +22,8 @@
 - Mesh artifacts can optionally carry UVs, tangents, colors, embedded textures, and extended PBR materials while retaining `nexusfactory.artifact/1` compatibility.
 - GLB export supports embedded PBR textures, alpha behavior, clearcoat, iridescence, and transmission.
 - Reef and Aquarium composition metadata use `reef` and `aquarium`.
-- The generated registry currently contains 45 domains and 11 public Kits.
-- Complete repository validation currently passes 43/43 tests.
+- The generated registry currently contains 45 domains and 49 public Kits.
+- Complete repository validation currently passes 156/156 tests.
 - Coral Generator `0.3.0` gives all seven species separate growth, silhouette, base, and surface-detail grammars while retaining the existing public controls and image/export contract.
 - Aquatic Flora Generator `0.2.0` gives all four styles separate rooted growth grammars and validates connectivity, palette depth, style identity, generated features, and parameter response while retaining its existing controls and image/export contract.
 - Coral validation now measures normalized silhouette separation, species-specific feature signatures, size and density response, and representative seed stability.
