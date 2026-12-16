@@ -1,5 +1,9 @@
 # Changelog
 
+## Kestrel
+
+Added 20 seeded crew station kits, from fasteners and gauges to a complete pilot station and passenger aisle. [Generate, inspect and replay a component](docs/kestrel.md).
+
 ## Frontier
 
 Added reusable supplies for regional encounters and inhabitant behavior, with seeded districts filtered by a consumer-provided terrain check.

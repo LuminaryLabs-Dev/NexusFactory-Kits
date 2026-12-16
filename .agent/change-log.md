@@ -1,5 +1,9 @@
 # Agent Maintenance Change Log
 
+## 2026-12-15 • Kestrel
+
+Registered 20 vehicle components through the existing catalog. Regenerated registry.json. After locked dependency installation, validation passed 153 tests. The Studio bench uses the same part tree as the first-person consumer. Static GLB exports omit the host’s live instruments and text decals.
+
 ## 2026-12-15 • Validation workflow
 
 Install locked test dependencies before validation. Run 49479128687 lacked Three.js in the clean runner. The corrected sequence passed 118 tests without a registry diff.
