@@ -1,9 +1,13 @@
 ---
 name: nexus-factory-kit
-description: Discover, scaffold, register, validate, review, promote, package and migrate portable .nexus producers in a NexusFactory-Kits checkout.
+description: Find, duplicate, remix, compare, scaffold, register, validate, review, promote, package and migrate portable .nexus producers in a NexusFactory-Kits checkout.
 ---
 
 Work in the requested NexusFactory-Kits checkout. Verify its origin and revision. Read AGENTS.md and docs/unified.md and docs/portable.md first. Use the repository's Node toolchain. Confirm the package name is @luminarylabs/nexusfactory-kits before using these commands. Keep application-specific recipes in the consuming project.
+
+For a new model or a requested improvement start with `npm run remix -- find "QUERY"` and `npm run remix -- inspect ID`. Read only matching parameters, dependencies and consumers. Reuse or customize first. Compose existing forms next. Duplicate before structural edits. Use `duplicate ID copy.nexus`, `edit copy.nexus next.nexus '{"title":"My copy"}'`, `validate next.nexus`, then compare and export. For changed outputs prepare a review with `review next.nexus packet.json "reason"` and verify with `check-review packet.json`. The launcher routes `remix` to this same command set. See `docs/remix.md`. Keep private changes as drafts. Submit only when requested. A replay check grants no production or publishing permission.
+
+The following commands use the original portable CLI for released or candidate producers.
 
 1. Search with `npm run portable -- discover QUERY curated`. Read `inspect ID` for the contract and pins. Search the whole catalog including specialist recipes. Read only the matching manifest and dependency summary until the task needs implementation details. Prefer reuse, parameter changes, composition, then extension. Create a new ID only if these fail. Use `run ID '{"seed":"42","production":true}'` for a production receipt. Respect the host requirements and capability of each workflow. For existing provider migrations, use `npm run unified:check` and the review procedure in docs/unified.md. The scaffold, version and promote commands below apply to shape documents.
 2. Check `impact ID`, `check ID` and `compose ID`. Prefer a proven producer. Use `pack ID DIR` to export an editable document, lock, dependencies and examples. Use the pinned checkout for replay.

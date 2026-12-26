@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 — Discover and remix
+
+- Added metadata search, related producers and consumers, private versioned copies and editable parts.
+- Added preview, deterministic replay, export checks and portable review files. Preserved existing public documents, version pins and SDK commands.
+- [Use the JavaScript, CLI and plugin workflow](docs/remix.md). Read the [release evidence and limits](evidence/0.4.0/README.md).
+
 ## 0.3.0 — Unified factory library
 
 - Added versioned producers to the 49 existing registrations and 108 additional operations, shared patterns and specialist recipes. Preserved all original generator IDs, versions and provider fingerprints.

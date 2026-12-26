@@ -10,4 +10,7 @@ if (
   throw Error(
     "Run this action at the root of a trusted NexusFactory-Kits checkout.",
   );
-await import(pathToFileURL(resolve("scripts/portable.mjs")).href);
+if (process.argv[2] === "remix") {
+  process.argv.splice(2, 1);
+  await import(pathToFileURL(resolve("scripts/remix.mjs")).href);
+} else await import(pathToFileURL(resolve("scripts/portable.mjs")).href);

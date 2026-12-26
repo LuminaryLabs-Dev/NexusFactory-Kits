@@ -2,6 +2,8 @@
 
 ## Current facts
 
+- [0.4.0](../docs/remix.md) adds private copies in `remix/`. Keep source and provider pins intact. Draft validation and catalog curation have different requirements. Triceratops is available as a Node recipe, while the Amethyst profile is a recipe accessible through Studio. Older references below to the standalone tools predate unified registration.
+
 - [Unified 0.3.0](../docs/unified.md) keeps the prior 1,069 visual records and adds 108 recipes. The 27 fixtures and 512 Atlas forms are selectable variants. Studio ships a pinned release. Never conflate a planned inventory entry with a running producer.
 
 - Physical interaction hosts use generateFixture from src/kestrel/fixtures.js. The seven new prop builders are host compositions, separate from static registry entries.

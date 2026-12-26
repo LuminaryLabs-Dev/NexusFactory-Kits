@@ -1,5 +1,9 @@
 # NexusFactory-Kits
 
+## 0.4.0 · Discover and remix
+
+[Find a model and duplicate its factory](docs/remix.md) in [Studio](https://luminarylabs-dev.github.io/NexusFactory-Studio/) or run `npm run remix -- find "dining chair"`. Save independent versions, compare changes, validate and prepare a review file. The additive `/remix` export keeps the original JS and transport APIs intact. [Release evidence](evidence/0.4.0/README.md).
+
 ## 0.3.0 · Unified factory library
 
 Search [1,177 registered producers](evidence/0.3.0/README.md) in [Studio](https://luminarylabs-dev.github.io/NexusFactory-Studio/), through the existing API, CLI and MCP transports or with the Codex plugin. [Use, compose and move a producer](docs/unified.md). Studio ships a pinned release and can select another trusted registry.

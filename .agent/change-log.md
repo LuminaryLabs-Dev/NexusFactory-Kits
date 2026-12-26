@@ -1,5 +1,9 @@
 # Agent Maintenance Change Log
 
+## 0.4.0 • Discovery and private factories
+
+Added an isolated editing layer with [plugin and SDK instructions](../docs/remix.md). Preserved the provider closure and historical API. The [release checks](../evidence/0.4.0/README.md) cover discovery, independent copies, exports, replay and review.
+
 ## 0.3.0 • Producer migration
 
 Kept existing APIs and added provider-backed documents and structured recipes. Studio consumes one pinned registry. Source qualification, signed-off technical decisions and the migration inventory are separate. See [evidence](../evidence/0.3.0/README.md) and [the workflow](../docs/unified.md).

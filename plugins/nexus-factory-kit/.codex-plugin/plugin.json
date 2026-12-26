@@ -1,6 +1,6 @@
 {
   "name": "nexus-factory-kit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Inspect, package, qualify and review portable NexusFactory producers using the existing Kits registry.",
   "author": {
     "name": "Luminary Labs"
@@ -12,6 +12,7 @@
     "shortDescription": "Work with the versioned NexusFactory library",
     "category": "Developer Tools",
     "defaultPrompt": [
+      "Duplicate and edit a factory, then validate its remix.",
       "Find a curated producer for my object and show its pins.",
       "Check the dependency impact of changing a producer."
     ]

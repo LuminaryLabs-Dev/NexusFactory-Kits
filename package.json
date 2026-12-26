@@ -1,6 +1,6 @@
 {
   "name": "@luminarylabs/nexusfactory-kits",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
   "description": "Registry-driven procedural factory domains and generation kits for NexusFactory.",
   "exports": {
@@ -9,7 +9,8 @@
     "./api": "./src/api/index.js",
     "./inventory": "./inventory/NexusFactory-Master.json",
     "./portable": "./src/portable/index.js",
-    "./unified": "./src/unified/index.js"
+    "./unified": "./src/unified/index.js",
+    "./remix": "./remix/index.js"
   },
   "scripts": {
     "registry:build": "node scripts/build-portable.mjs && node scripts/build-unified.mjs && node scripts/build-registry.mjs",
@@ -42,7 +43,9 @@
     "portable:reference": "node scripts/portable-reference.mjs",
     "unified:audit": "node scripts/audit-unified.mjs",
     "unified:packages": "node scripts/check-packages.mjs",
-    "unified:check": "node scripts/verify-unified.mjs"
+    "unified:check": "node scripts/verify-unified.mjs",
+    "remix": "node scripts/remix.mjs",
+    "remix:audit": "node scripts/audit-remix.mjs"
   },
   "engines": {
     "node": ">=20"

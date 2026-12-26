@@ -1,5 +1,9 @@
 # Validation
 
+## Discover and remix 0.4.0
+
+Run `npm run validate`, then `npm run remix:audit` from the locked checkout. [Release evidence](../evidence/0.4.0/README.md) records the checks and their limits. Replay a browser review file with `npm run remix -- check-review FILE`.
+
 ## Unified 0.3.0 checkpoint
 
 Follow [the release evidence](../evidence/0.3.0/README.md) for package replay, API compatibility, technical review, runtime limits and recovery. Run `npm run unified:check` for full migration proofs. `npm run validate` includes snapshot drift detection and the everyday reconstruction test.

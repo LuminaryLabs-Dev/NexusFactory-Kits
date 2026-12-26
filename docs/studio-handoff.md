@@ -1,5 +1,9 @@
 # NexusFactory-Studio Handoff
 
+## Studio 0.4.0
+
+Stage the [remix SDK](remix.md) alongside the exact registry. Load the discovery index first. Only execute verified documents in a private preview. Download editable documents separately from generated artifacts. Import through the verifier and keep the existing Kit runtime for historical recipes.
+
 ## Studio 0.3.0
 
 Use the [unified contract](unified.md). Combine the existing renderable kits with recipes, resolve the additive producer field on migrated generators and choose a specialist route from experiences. Only the two production repositories carry changes. Studio's bundle pins its Kits build and serves Engine modules from the same origin.
