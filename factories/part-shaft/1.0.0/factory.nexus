@@ -1,0 +1,39 @@
+{
+  "id": "part-shaft",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-part-shaft",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-part-shaft",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:dbbb8998c0ec9bec8c24808ad068335cb4c399b9c18435c99318ae95d60a0b79",
+    "identity": "sha256:596e0d6df0a3fa958994cbf46f28f6ac0ed04474b534013d50ab89b31152ba12",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:0ca2ace16bd61f65d2d42ecd8c2b121e4be383dd601a886319c5c45802de8ae0"
+}

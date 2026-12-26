@@ -1,0 +1,39 @@
+{
+  "id": "batch-production",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-batch-production",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-batch-production",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:c92323d1819240f0c8b996bd10a5e16b12d0bd618ecf0f73558c1f561dcf8c30",
+    "identity": "sha256:a7bb46cb921ddd460b3b4bb6c1eab6d3cc076673343f0c4a8cdeec1efae86ccd",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:f44cf7be182710ef6740a7a672ac1db614030d5113ebc25baf63768a7449b22e"
+}

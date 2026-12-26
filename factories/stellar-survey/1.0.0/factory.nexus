@@ -1,0 +1,39 @@
+{
+  "id": "stellar-survey",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-stellar-survey",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-stellar-survey",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:eebce32dd76ffae27bf773c60b2b1d0ee46b409dc210dcea16fcc2cc1fb5b4b9",
+    "identity": "sha256:1604a2eba4b69c46e50563088e2b4ba34fe0bf1e907de1f6ae07e35445a1d539",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:d38a13cdb5876c98373da9271f4bd51125dc99e50ec766f47c64f4e63a14bf00"
+}

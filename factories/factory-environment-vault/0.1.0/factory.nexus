@@ -1,0 +1,39 @@
+{
+  "id": "factory-environment-vault",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-environment-vault",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-environment-vault",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:367c0cae65c8ab96c11c33890ae3a53008440c6b9f1266c901d2906a81d92d23",
+    "identity": "sha256:1d98f0548f76b5807f430264a04131cfe918958ab39801b9bca28b8f081702cf",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:69090988bac08c90443e53127238e84d6c798f0dcf601447f53eaeae85febb37"
+}

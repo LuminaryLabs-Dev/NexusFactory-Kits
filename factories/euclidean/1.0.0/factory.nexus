@@ -1,0 +1,39 @@
+{
+  "id": "euclidean",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-euclidean",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-euclidean",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:01f23317da31e749dd680cf517f0de332f7c31058a802e2febc6bc2cc034f7ac",
+    "identity": "sha256:d9ea77c9f63ef0484f590a2de2124d19b9d61c30a84c364ebc97f3480a5926d3",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:6829ba4a732c0fe88d0e9cc2557a938287bb0cc9758e99d4f74372345bf4b236"
+}

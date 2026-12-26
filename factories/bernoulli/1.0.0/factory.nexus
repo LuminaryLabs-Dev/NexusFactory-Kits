@@ -1,0 +1,39 @@
+{
+  "id": "bernoulli",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-bernoulli",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-bernoulli",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:9d549ef1540a23a2e1b9a5a35b550969c6f4c6cfe4a4f926b34300fb65c7290d",
+    "identity": "sha256:5ff7f34ff519001b46b9f8229b85a08d041a3a7513bee03c8f7e77e27973f94b",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:1245376cfd81753303f0903896a5a854c4c67993767832e5b613930327b04eff"
+}

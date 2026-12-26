@@ -1,0 +1,39 @@
+{
+  "id": "relics-character",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-relics-character",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-relics-character",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:8b14bc9c8995ad79b3946802173d20c96671180c941192e0d53b20263e08dd30",
+    "identity": "sha256:f23ccc564bb0c9c89ca54fcc1934300d68bb11fc15c02a20f5522d65a44a80f6",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:c5074c84c9a69e02a905549afbb63fed2b3dcb6ccf1dc81c7e687de123c92932"
+}

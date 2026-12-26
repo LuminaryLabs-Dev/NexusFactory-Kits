@@ -1,0 +1,39 @@
+{
+  "id": "shoelace",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-shoelace",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-shoelace",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:242c0f243439304c851589418eb6a3e64f73f94ac3002d0116252d094fb79bdb",
+    "identity": "sha256:d40c0d471f6d09ab9ba55d417ac1fcfae75db8b256d6266d3b86a60bc4cdeb63",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:038d09ffa2ff858de547ad1b953a8a6aa9608d2a98fe15a656f408a46d4c6895"
+}

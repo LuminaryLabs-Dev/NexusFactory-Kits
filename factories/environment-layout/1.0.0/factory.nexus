@@ -1,0 +1,80 @@
+{
+  "id": "environment-layout",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-environment-layout",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-environment-layout",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:9c6e17dd30d220cfc45e3541077b077df3dcceecd880fe22bf5135d27441f60b",
+    "identity": "sha256:815906d811bb336f505998ad3035881ca0cb82c2a528793c9f7d5da8d2b44ec9",
+    "dependencies": [
+      {
+        "id": "factory-environment-mills",
+        "pin": "sha256:855ce07ca4dbeafb1a5376eb661f73c82e25ea16c3fd9c8da847465da171bfd0"
+      },
+      {
+        "id": "factory-environment-dune",
+        "pin": "sha256:f9cd5e12505629f20d71441ee6a6205666b326215310f2916feded0f89df1d63"
+      },
+      {
+        "id": "factory-environment-fjord",
+        "pin": "sha256:2d55f8ef7fea0175752f077dbaa59c38e6823efc23e84d8e5ea8d5f384a81038"
+      },
+      {
+        "id": "factory-environment-frost",
+        "pin": "sha256:9888e8b61a48a3d806b196789cbe9396fa563708c7221e5ed27eb6f6492f65ab"
+      },
+      {
+        "id": "factory-environment-orbit",
+        "pin": "sha256:57ef6817cccfa0ee4e07af9723bb2970eb7422d606742807aad50fffd9dbdb98"
+      },
+      {
+        "id": "factory-environment-reef",
+        "pin": "sha256:311150134a8d893be66e11326c5beb86834ddf816e8686663ab4e51651d12a03"
+      },
+      {
+        "id": "factory-environment-shrine",
+        "pin": "sha256:316f80a75d1156508d287b4a77ff98ce9e3fb821bf29b4f5d7a36cf443c20be5"
+      },
+      {
+        "id": "factory-environment-spores",
+        "pin": "sha256:ed3f7296c2815773b44cc97c3e309e12ba92e1e9aa245af946311ea8b1b5108f"
+      },
+      {
+        "id": "factory-environment-transit",
+        "pin": "sha256:c7fe8e78a0c5f3cd8fcc942bd0bf8d0893ee9454feffe53c4045fdd11e892e98"
+      },
+      {
+        "id": "factory-environment-vault",
+        "pin": "sha256:367c0cae65c8ab96c11c33890ae3a53008440c6b9f1266c901d2906a81d92d23"
+      }
+    ]
+  },
+  "fingerprint": "sha256:20528006ca281f00ba8d93988d54680a70ce3de1cd78c384e48f53abb07a07ed"
+}

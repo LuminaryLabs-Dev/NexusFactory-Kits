@@ -1,0 +1,39 @@
+{
+  "id": "encounter-sequence",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-encounter-sequence",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-encounter-sequence",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:499ae2aa278b002ad45af605a9601f7e293757aac8e72db9d83831e423bbb8cc",
+    "identity": "sha256:53de3c64223b48775e5f20cabd0d820bb1b4b0362b86dd387ec36546c5ad05a9",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:9943534204056b3c22ed08244d3808666b401a8921623d4bd5eed2961e2d4237"
+}

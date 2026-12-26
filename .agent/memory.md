@@ -2,6 +2,8 @@
 
 ## Current facts
 
+- [Unified 0.3.0](../docs/unified.md) keeps the prior 1,069 visual records and adds 108 recipes. The 27 fixtures and 512 Atlas forms are selectable variants. Studio ships a pinned release. Never conflate a planned inventory entry with a running producer.
+
 - Physical interaction hosts use generateFixture from src/kestrel/fixtures.js. The seven new prop builders are host compositions, separate from static registry entries.
 
 - Frontier supplies use an explicit terrain predicate for district selection and separate actor memory per open producer session. See src/frontier.js and tests/frontier.test.mjs. They are composed directly by consumers.

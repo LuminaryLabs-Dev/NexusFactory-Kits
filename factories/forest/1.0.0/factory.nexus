@@ -1,0 +1,39 @@
+{
+  "id": "forest",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-forest",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-forest",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:54f4b63790caf59799e4e0d94445d5ac8305d8b00be204d3d2937dc4a06197d1",
+    "identity": "sha256:a9e7dfe4544bf8acf0cfdf8c55eb6f984eb4064acb0ab2ebfe1f0657111cc513",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:71a08d9b1f6ce440d86524e6689ce356252900c5c28542662fe5adf8aba0b7c2"
+}

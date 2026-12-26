@@ -1,0 +1,39 @@
+{
+  "id": "planet-terrain",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-planet-terrain",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-planet-terrain",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:ca90ca3d72c836c8d09c0a166d563cab5b4ff46f3a609494f0bb5b2e08f2a64a",
+    "identity": "sha256:462ad1f8a2c96dfd366a57f6b5dfb3eda63d332b650909932bfcf51182a2c153",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:a278cdc76b72922dbe1368a7ef457727d2687cdf00528e9b5c8a495f28746c2b"
+}

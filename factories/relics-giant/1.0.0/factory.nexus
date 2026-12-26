@@ -1,0 +1,39 @@
+{
+  "id": "relics-giant",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-relics-giant",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-relics-giant",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:47092679766548b0767f821dce2de434a7b7e320beb20f40919d261ce2faaaeb",
+    "identity": "sha256:1140cee6805ce0d5a9a781485bcb6137ce8c2ccd0b3ab067537459b6dddb66b6",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:d71501e35ae15d0dc2eb7b1bb8a50dce4259bd7f7a46f19dc3c94c0a77dbffd7"
+}

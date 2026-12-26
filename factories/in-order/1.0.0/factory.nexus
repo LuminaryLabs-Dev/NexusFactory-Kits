@@ -1,0 +1,39 @@
+{
+  "id": "in-order",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-in-order",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-in-order",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:4ac5741c7a1ada6d6dc3ed69e52972f16993d0883f0f1f59301ad54ae2a235d7",
+    "identity": "sha256:7bac3a625caed44872442724f53bb0df87e0f0440707b788c12449fcebbeb178",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:d249bf430868b96494c4e9ba6cac21300a98c18175ab99760ea1764d424f720d"
+}

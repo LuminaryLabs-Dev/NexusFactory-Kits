@@ -1,5 +1,10 @@
 # NexusFactory-Studio Handoff
 
+## Studio 0.3.0
+
+Use the [unified contract](unified.md). Combine the existing renderable kits with recipes, resolve the additive producer field on migrated generators and choose a specialist route from experiences. Only the two production repositories carry changes. Studio's bundle pins its Kits build and serves Engine modules from the same origin.
+
+
 ## Studio 0.2.0
 
 Use [the release contract](portable.md) and select a trusted registry. The shared browser entry is `src/portable/entries.js`. The manifest export name identifies the selected kit. The host compares ID, version, fingerprint and stage before preview. It exposes the source document, evidence digest, limitations and locked dependency IDs. The complete portable package comes from the matching checkout with `npm run portable -- pack ID DIRECTORY`.

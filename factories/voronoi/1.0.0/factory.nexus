@@ -1,0 +1,39 @@
+{
+  "id": "voronoi",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-voronoi",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-voronoi",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:6fc4a74ea8f1c1a97c72a93514af43cba32c162e04938e995615b09baca6cb86",
+    "identity": "sha256:09c58f3497d84740d90199613bf6481f6ec338f167ac6f773aef00a8a9c74e87",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:3223707b91f9b79185955215a20e85f1bdb6e39e44084514465b33bb6c8b5367"
+}

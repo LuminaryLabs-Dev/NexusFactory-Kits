@@ -1,0 +1,39 @@
+{
+  "id": "component-assembly",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-component-assembly",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-component-assembly",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:6646d49add1b4654ea76294e06919c100827fa52accb71020fc7a3727fd782b2",
+    "identity": "sha256:68fd10398761afd1eb84c9af7fc0d379021a7c952540c0395dd3b8774a82461d",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:ae286be6e3c688c7812872afd86b93dd13554b13785d6600e3c03472d05c36cc"
+}

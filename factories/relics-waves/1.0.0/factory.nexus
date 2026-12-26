@@ -1,0 +1,39 @@
+{
+  "id": "relics-waves",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-relics-waves",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-relics-waves",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:7b47eec5db568066bc28c894f6e0825a69137f02b1f783ee4e91b1cfb9620882",
+    "identity": "sha256:4613be71380a340a7ada38867245f4d13284243b2ea0144d6b546234fa24d4d0",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:26989c3166d181a40cccc5fa0ac2c631475d3875eaf09d714237b8b9c9aae5b7"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "factory-scene-terrain-northern-world",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-scene-terrain-northern-world",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-scene-terrain-northern-world",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:7b5f695b776c6e1504df176256281ef238d2caa0031a4315d44e4ee91e6c5b29",
+    "identity": "sha256:064cacf80280ad892e6579d8435a387db1ced4bb9ba6483a647540ef7e8e0702",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:fee120db033c4187c4e2d83d50a5c2b81dd27b9c54769eb45464fdfb8b894629"
+}

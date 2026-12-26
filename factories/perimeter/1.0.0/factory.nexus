@@ -1,0 +1,39 @@
+{
+  "id": "perimeter",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-perimeter",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-perimeter",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:17d73c78ff5c76c76571fb4b3a898a0794fd4720357cfd1cbe835b98d8f332fb",
+    "identity": "sha256:becf74387c0922271ba9f2a908feba10d802ac3cd555ac532199cadc7e24ddfb",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:a4f9caf5cfc408eb94f965a120f3102eb6dc1d856fb153f56d206adf22643214"
+}

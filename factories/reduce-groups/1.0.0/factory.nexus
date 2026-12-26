@@ -1,0 +1,39 @@
+{
+  "id": "reduce-groups",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-reduce-groups",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-reduce-groups",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:be1c4fcb90dd3f487460607caaea8ef172eb42dfab3fa3296b6af923e567831e",
+    "identity": "sha256:2a59b5cacfce357fc72cfa00d8aa65718d071500925de1707d74252662f2a05f",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:0a98da1af1fc5138814b1f92f6a4891fb3344809951821d47be3b34bc330a18b"
+}

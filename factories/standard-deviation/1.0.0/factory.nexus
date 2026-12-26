@@ -1,0 +1,39 @@
+{
+  "id": "standard-deviation",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-standard-deviation",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-standard-deviation",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:406c2510807733523d37f76d88970100e144e4fa58c3d641a4b788d16093c065",
+    "identity": "sha256:b9815c35bb91f406575939beb30b78a7eefcee20c77190c9f3d12f713fbd3389",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:1b13e31762b31d1535fa86f1deaca0938ce4a5ded6c6cf48916fdbab63fc3c88"
+}

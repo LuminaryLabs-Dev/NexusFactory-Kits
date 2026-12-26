@@ -1,0 +1,44 @@
+{
+  "id": "factory-object-vehicle-kestrel-interior",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-object-vehicle-kestrel-interior",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-object-vehicle-kestrel-interior",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:1042e1f39103267a28b9952dcec340a936d94d73836cd6b088a25cb3910a2580",
+    "identity": "sha256:26c2492093fc3650cefa7ae81a00011d00583f36e9176dcbd44b5be233a5b00c",
+    "dependencies": [
+      {
+        "id": "factory-object-vehicle-kestrel-cockpit",
+        "pin": "sha256:b71bc1491feaa0ec42fa06a4ddcd6260fc2d9f38b1431f8f905cc613d11d2a65"
+      }
+    ]
+  },
+  "fingerprint": "sha256:ba8f1987adfe77dfaf534c7437eb8cb828339ac1c87e9b6416dd7aac72a021ec"
+}

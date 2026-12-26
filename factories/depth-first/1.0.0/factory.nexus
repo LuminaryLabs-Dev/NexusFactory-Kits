@@ -1,0 +1,39 @@
+{
+  "id": "depth-first",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-depth-first",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-depth-first",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:12da0837a9ae863fdf4f64fe624f598c8cb1bcfeb513a13415d4257561282d6e",
+    "identity": "sha256:3e16426d0b2c299016726a4a6d584750d247220dbaac9cbdeee572f4bd35c5c4",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:70e201f1a796b6c68e9adea534a54341a691b2fc8024100c964d30baeadd9159"
+}

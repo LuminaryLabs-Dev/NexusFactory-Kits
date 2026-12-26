@@ -1,0 +1,39 @@
+{
+  "id": "factory-environment-mills",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-environment-mills",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-environment-mills",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:855ce07ca4dbeafb1a5376eb661f73c82e25ea16c3fd9c8da847465da171bfd0",
+    "identity": "sha256:19a38c31af454c88930921310f4a518f82d2cd5eb9970a8e2414fd4b4079fa38",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:d166fc2bfaace587a6187e4fb5ccce92c26fce20cc6ed2c19bcec39415cbb2d7"
+}

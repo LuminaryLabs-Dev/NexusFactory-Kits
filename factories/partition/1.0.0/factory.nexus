@@ -1,0 +1,39 @@
+{
+  "id": "partition",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-partition",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-partition",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:167ce7e8937635e4d981e3c612f946c284aac41ca3625c5de8042c20fa513fc5",
+    "identity": "sha256:bc2778cac9f3e676072933e293440bf0cb0bfd7bec2c2d7d5d102296587dad59",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:995efdad294e1bdf39f973e23060b4255e1d41d8707d0056e2784ab68baeccd8"
+}

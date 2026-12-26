@@ -1,0 +1,39 @@
+{
+  "id": "first-difference",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-first-difference",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-first-difference",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:06bd28fcf645c04c0164986141b2e49726d32c2f58b33eadd0f2ad61187d6bfa",
+    "identity": "sha256:cb1cea5ea08ff2f09ea54905e754f26a0a747d5fd60c2ace763a0847fb479a82",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:b65712370c2a337fc2163b0630233ea18e038b5af90f69d4e8db99366e358141"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "part-wand",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-part-wand",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-part-wand",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:4f19a5a6bd2bfcff8050c4f5b7fb455c14b178a3889f17480e2e1d42da595758",
+    "identity": "sha256:cf5a4715f075cf543536ac076e3186572e423603a272baf7674a1196911b2861",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:c9cf63194db6339aa7e0c45626f6e1392c7cc6413264cb6078534fe6453b506e"
+}

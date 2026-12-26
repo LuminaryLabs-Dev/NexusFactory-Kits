@@ -1,0 +1,39 @@
+{
+  "id": "first-k",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-first-k",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-first-k",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:998d407dde66a74376635e4c85684c471993e7b35c0740871b81fa43c24c3e0a",
+    "identity": "sha256:2be9c2cc53fa533a80ef681254f4b98f578f9589d646e92b22ee40148e7eb817",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:d7ef72a2dfba7e839654f1e3c148ceaf3dc94ef75dc9a6a8c03f7d22e7ec4cea"
+}

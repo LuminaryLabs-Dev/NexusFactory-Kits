@@ -1,0 +1,39 @@
+{
+  "id": "nearest",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-nearest",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-nearest",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:64d15fd42637996c7883bb531553e3a623dcb5580c6e30d86f84ba213cf7db42",
+    "identity": "sha256:047f0b2b97b26360703989898c3c3a77a8e87e2f2fa8b8d118433b7b87a79dc7",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:77014f62b74f88a6b1766ee34ffded2d65c94e71b1de23d92ec198d3309a7a41"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "least-squares",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-least-squares",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-least-squares",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:8bdb6280be6b04a8c49412f2f5419ea163fd786834f4136d5ab6f14fd367dace",
+    "identity": "sha256:3585a5b2551313a48414bd8cec07ddde9e11785d6420e3c0d74bd7cad8ddeb86",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:704be14399912062ea83040b7accd7e792f0a7ff5c38fefc3f50d51e0d83bf8a"
+}

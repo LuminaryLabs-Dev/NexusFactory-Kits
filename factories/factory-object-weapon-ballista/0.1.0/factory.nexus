@@ -1,0 +1,39 @@
+{
+  "id": "factory-object-weapon-ballista",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-object-weapon-ballista",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-object-weapon-ballista",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:7a0bb6ab10ee607e7c419a184648e2e0cccc0e184ae39161b2363b6f252fa69e",
+    "identity": "sha256:bf861561565d66b312af0515b8bf019d4f0a6f37cb675fec7afbc73300bb985c",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:d90768ab1fa7ad6cceab47a7026cd4417cabae0cb230e39e2bd2a85240ac0102"
+}

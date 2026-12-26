@@ -1,0 +1,39 @@
+{
+  "id": "population-variance",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-population-variance",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-population-variance",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:6af6d54a5e0f6847112db559e3f03a7d26ef5f2dea55bf07ee987b840655330d",
+    "identity": "sha256:32f9044f81a555fca23360fd9ed3f17a58b6aac457ba948c8479ed8251cddbe5",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:5ca9271ae4a8d522d6e532bba905946a549475d4e4dfbdd41c06f8fc92460f90"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "dispatch-time",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-dispatch-time",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-dispatch-time",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:9d7fb18a427b40fd9f36b5c2d0b700c5258eb5ba120c70f76120c343b86511b8",
+    "identity": "sha256:e7b2dcfcb975678e122db853e8306d494b50e32b58aae590ccc3b1a065036d58",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:bc7d690461e24a927710f719ea01541ba90cc5e9abb9d14d65f62e1e48d7bcb1"
+}

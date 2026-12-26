@@ -1,0 +1,39 @@
+{
+  "id": "median",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-median",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-median",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:2bdacd2667c78322713cb866a68a2c5b7cd244bf9a3aa5b4628384e61fab0c9a",
+    "identity": "sha256:503f107c6df141df83ee41e70a723f74a3e253d9899274c3abfd2b417fa3641b",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:60f2d1089d38859135450d22c54ddec508e506edc3d084a8756a00e0cdc552bb"
+}

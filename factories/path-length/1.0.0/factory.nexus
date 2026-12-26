@@ -1,0 +1,39 @@
+{
+  "id": "path-length",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-path-length",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-path-length",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:b97a506e6cdec9645f01ae51b023966dd1d0d6a84af800ec3a2afe441d039b8f",
+    "identity": "sha256:74d4d45e75ce88abbaf2f6633ad1dcb89fabde46dae92a0deddc3723929c30e3",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:133adf4341a38a8ae9c0fd8840561251966934e098c035f911342c740996d77c"
+}

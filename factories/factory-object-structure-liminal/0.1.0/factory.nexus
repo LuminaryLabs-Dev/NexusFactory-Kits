@@ -1,0 +1,39 @@
+{
+  "id": "factory-object-structure-liminal",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-object-structure-liminal",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-object-structure-liminal",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:9a5bc8c767004dde5d9dddd0a1835f0c549cf3a16c31a4781a7f3fc71e82f4cb",
+    "identity": "sha256:118cc53e066f4fe4eb9962f7ce5e0280e11b5b7238553a611d2a624eeafdda8b",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:bae61fea6a46963cd4cba21eac59ce7187ab8f974c43861268ccac03b0f8d03d"
+}

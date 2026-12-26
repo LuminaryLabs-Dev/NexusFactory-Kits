@@ -1,0 +1,39 @@
+{
+  "id": "xr-fixture",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-xr-fixture",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-xr-fixture",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:9de252522b4f6620a5c3a60354ceb18d14c758e8d6bec865a75513b8368942c0",
+    "identity": "sha256:fb6c6faf4b996019c16625f39a746fd8e1f9c73afd329c95e4cbdf6119c62fa1",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:c455be8579678fbbf0b79df29930681bf04af769f8ca75e5b633d45269274b6a"
+}

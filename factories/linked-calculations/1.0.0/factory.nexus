@@ -1,0 +1,39 @@
+{
+  "id": "linked-calculations",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-linked-calculations",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-linked-calculations",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:cca613ee685b6b6ab3b4a177554852acbe1d278651965b322087cdf2d45fbff4",
+    "identity": "sha256:a61c5f7458c8082ee49298a7dae8b9b4a6db940eb845fc6ec369d0841310439a",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:6d5fecb7865b8a522de9ec55bb2b82e5168f0774f557c252ce969fd746017d61"
+}

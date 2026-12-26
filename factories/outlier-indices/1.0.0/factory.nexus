@@ -1,0 +1,39 @@
+{
+  "id": "outlier-indices",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-outlier-indices",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-outlier-indices",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:22ea9b24e5413b9eb0a67ddaeb1cc13661464ef18c27a9985b2eadfbee353ab5",
+    "identity": "sha256:3ab7679910a8a1c4a6ad8662e7990bf7932434567bfe43d430ab67ec8af93785",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:1b44fd9e620f4586f351d4fb8d20245fc76aa72faaaf59a6baf69053de7bb57f"
+}

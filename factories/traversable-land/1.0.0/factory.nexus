@@ -1,0 +1,39 @@
+{
+  "id": "traversable-land",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-traversable-land",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-traversable-land",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:736b24cfa15e5d7789a44939d5c3ab4b0c49e75ce848da78deb59687c4d22874",
+    "identity": "sha256:531e1a685c3d6183493d447adde734a7a22ec97dbbb22e262269a5429ab492fd",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:73aac2f39b76b5652b465e42e59d43d0b92d88d5c04ff7d8a96dd61b4d6f81a3"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "open-land",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-open-land",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-open-land",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:d9fd40f98ee9388b864de5d5edc5c97d1e796405a0e188e49942e793d38ffc29",
+    "identity": "sha256:3f5417e9f1b45b1849b48f46e4a67ac80222593557fb0517fde9388a24dace17",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:f23e3d375fbd76e2f899bbfdc9bdccc60bd488a9644a702b10ad76bb4b7ce725"
+}

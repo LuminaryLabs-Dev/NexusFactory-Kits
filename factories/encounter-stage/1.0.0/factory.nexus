@@ -1,0 +1,39 @@
+{
+  "id": "encounter-stage",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-encounter-stage",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-encounter-stage",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:ec655cb9f2901de572b8e9ccacf0451d2545957bbff993d52ca4fd6827937954",
+    "identity": "sha256:d8708609307127a378b448bc4ec66aec60900e5d6126d6ee2150f5beb65cfd47",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:026a1792399e8f6c2127ae7ff1820f017211becbc301ea55f36cfeb3e4578403"
+}

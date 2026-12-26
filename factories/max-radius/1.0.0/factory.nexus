@@ -1,0 +1,39 @@
+{
+  "id": "max-radius",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-max-radius",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-max-radius",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:4f52c720edb6966a14d9b4c82723e4a5ebd374c896dfa987712fe439b604d958",
+    "identity": "sha256:c817cf2ba60943cbf82e8a7a8e8919b6df13f5953662f766f1e7f6e331d662dd",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:0df7289e8c016ec8f0122324ff9190ca04390507e3f896866a573bc7a57a3158"
+}

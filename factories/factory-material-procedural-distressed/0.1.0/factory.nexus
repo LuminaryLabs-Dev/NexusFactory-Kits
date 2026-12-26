@@ -1,0 +1,39 @@
+{
+  "id": "factory-material-procedural-distressed",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-material-procedural-distressed",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-material-procedural-distressed",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:36feab4e6b70241e995cb28cf90878acfc777d2d39d193ff1017190cd8a53b96",
+    "identity": "sha256:61a38559b7d6d6f01994d74a8e1b83cfb80478028dc532659ce9944575328648",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:cca58fb58628ea38fa3ea233a41f9c4f84c37235551a4648c0e9aa743a834edd"
+}

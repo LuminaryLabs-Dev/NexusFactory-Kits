@@ -1,0 +1,39 @@
+{
+  "id": "centroid",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-centroid",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-centroid",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:726e6e0cc965eb8d4e088e3a17b10a1a4cdf4ed5f1d8804b325b790ba2e9a695",
+    "identity": "sha256:ed01a9c333fbfc415caf353c0d66ab5840e49619fab2213f4be4d07c31ae3f3f",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:30d9b1de3859e2c77c6a67f46dfecfbc5ac00f3d9e8f261a37401f72805f583e"
+}

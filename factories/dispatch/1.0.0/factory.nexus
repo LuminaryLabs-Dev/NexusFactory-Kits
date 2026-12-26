@@ -1,0 +1,39 @@
+{
+  "id": "dispatch",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-dispatch",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-dispatch",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:e02f8c315a270522ddf3d9d2c81eb3d56d086a6819aea02d68813cb0324d8330",
+    "identity": "sha256:7fdab5114903b701af8857bff4e01a0fbcbb3e88dedae87d4cd661ba230d9bbb",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:239f3bba40f15b9dc8eed8641784b39299a88704c72685c3700bb9eb5252f5ba"
+}

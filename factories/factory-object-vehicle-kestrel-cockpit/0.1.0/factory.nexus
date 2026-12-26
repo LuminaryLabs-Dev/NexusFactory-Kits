@@ -1,0 +1,84 @@
+{
+  "id": "factory-object-vehicle-kestrel-cockpit",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-object-vehicle-kestrel-cockpit",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-object-vehicle-kestrel-cockpit",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:b71bc1491feaa0ec42fa06a4ddcd6260fc2d9f38b1431f8f905cc613d11d2a65",
+    "identity": "sha256:c87c3ca3130b2e65605448ee9df25b169b9fe8a2d0957d253d4a0eb4a0b9959f",
+    "dependencies": [
+      {
+        "id": "factory-object-vehicle-kestrel-window",
+        "pin": "sha256:307cb71434762836963a94c4a89a9709c7c962146e9d557413473c3b10cfcb03"
+      },
+      {
+        "id": "factory-object-vehicle-kestrel-frame",
+        "pin": "sha256:09ac27fa2d32f55096f52247f619699e6a9acf12b29e8eecd3c213414314ccb8"
+      },
+      {
+        "id": "factory-object-vehicle-kestrel-seat",
+        "pin": "sha256:4ee0948a35df82bf796df54eafc8abf12c6ca464bfe50b749607d4a839e51e31"
+      },
+      {
+        "id": "factory-object-vehicle-kestrel-lighting",
+        "pin": "sha256:334d49e3dc4bb5487b00960e002535c62c3158f5cac941bcde464baa4b9e670a"
+      },
+      {
+        "id": "factory-object-vehicle-kestrel-dashboard",
+        "pin": "sha256:96231d78c7cd4fdee4f50bfb5aa33659a94b869dc4981b8606b97cdaa508a429"
+      },
+      {
+        "id": "factory-object-vehicle-kestrel-throttle",
+        "pin": "sha256:49198aed04e401055b22bbe9002918b40bd37cb044829af4e74b67fa5274741f"
+      },
+      {
+        "id": "factory-object-vehicle-kestrel-stick",
+        "pin": "sha256:86baf525824a493cbb79f416541a74236388ba5beffe6303b973e84e8a7baf17"
+      },
+      {
+        "id": "factory-object-vehicle-kestrel-cosmoscope",
+        "pin": "sha256:b00c99ded549d3cf6cfa8f2cc4c21dd8d5fc4b05e47f532876094bbf3b183d0c"
+      },
+      {
+        "id": "factory-object-vehicle-kestrel-indicator",
+        "pin": "sha256:a2148affca270540a3da10eb369d74f739d2cf839890921f142ec018879dcc00"
+      },
+      {
+        "id": "factory-object-vehicle-kestrel-lever",
+        "pin": "sha256:576c604d04c36b98fcac687d060b6d6429e2309689ac6ba773b89b6cafc344be"
+      },
+      {
+        "id": "factory-object-vehicle-kestrel-dial",
+        "pin": "sha256:3cb539635b5c9fe5900fca79c2447a7bf1e82d9019102cfd2945aedac10830d5"
+      }
+    ]
+  },
+  "fingerprint": "sha256:f21e207e37c2636791bc98050a5f55f5dcb5ac476012732851c71341b65b9d00"
+}

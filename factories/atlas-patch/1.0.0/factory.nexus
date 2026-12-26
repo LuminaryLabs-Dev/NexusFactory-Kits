@@ -1,0 +1,44 @@
+{
+  "id": "atlas-patch",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-atlas-patch",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-atlas-patch",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:0ab12543bd22826b5db92c2aa211d2bb78294a0cd126687720af97a388b8a0d5",
+    "identity": "sha256:a960bfd8096cd5c07670685cbac1b28f30cacbb6b759f34d3c07d06e0ee48147",
+    "dependencies": [
+      {
+        "id": "atlas",
+        "pin": "sha256:cc0b688f1f51cb50fa1aa39e6afa652014a24afe075bab6088ec98c6c810ebde"
+      }
+    ]
+  },
+  "fingerprint": "sha256:a9ba834a0b9d7346189d43d0f9fe17141864c9f9fde1456e4a6cfc732639ec8f"
+}

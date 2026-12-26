@@ -1,0 +1,39 @@
+{
+  "id": "factory-texture-fish",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-texture-fish",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-texture-fish",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:238dc99c935bc76073a20b4d99f7fd9aa3dc0b29ca26ed0f28bf5514ef77384b",
+    "identity": "sha256:91f3b3a6fa426fb8568d9f4964dcadbec4a5ea5e792adf8dac4aadfbc51d857b",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:d6789650ddb0a56012d60dba7b7e1b467ed91860b70898934e2329a65e32f692"
+}

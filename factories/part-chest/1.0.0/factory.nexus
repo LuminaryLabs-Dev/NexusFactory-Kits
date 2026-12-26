@@ -1,0 +1,39 @@
+{
+  "id": "part-chest",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-part-chest",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-part-chest",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:59a4d10e88477f16d02792dcc486911e712dd44bdf6aff055508baf186f720e1",
+    "identity": "sha256:fd104bc265ffe771a70f0bd176bab184b9c1a29a04f1230f66ceb044e1fc67ad",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:d472ed3bfade390ab74748c1589af29431fa181fbb3c00d309487c3bbb0bbf85"
+}

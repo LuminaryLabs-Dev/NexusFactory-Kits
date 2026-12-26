@@ -1,0 +1,39 @@
+{
+  "id": "two-opt",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-two-opt",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-two-opt",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:7cdd49f784761ef4f09432ea423de6b59529dc5fe725ac0f083b05df770c3469",
+    "identity": "sha256:5922ea63b628aed9f636bed423f8171cac4988da615585f495ab4b3275ad3c03",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:2c4bc0ef5eae0c2c69f46293646c37246eec1e73240e6fbb067b774a486a4338"
+}

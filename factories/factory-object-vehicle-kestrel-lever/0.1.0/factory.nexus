@@ -1,0 +1,39 @@
+{
+  "id": "factory-object-vehicle-kestrel-lever",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-object-vehicle-kestrel-lever",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-object-vehicle-kestrel-lever",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:576c604d04c36b98fcac687d060b6d6429e2309689ac6ba773b89b6cafc344be",
+    "identity": "sha256:b5e2607f6ff614656fb9ea8b10a172bda814ce3cf4db5b7411cf486667033f59",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:9ee7979be670bbf72e03ae23d5d9445438ca171305e1b052586770c410cd8ce2"
+}

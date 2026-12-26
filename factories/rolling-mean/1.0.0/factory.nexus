@@ -1,0 +1,39 @@
+{
+  "id": "rolling-mean",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-rolling-mean",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-rolling-mean",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:cefca1f462b8e195784486c7e0157f89a761eccae39366a2fbec8d99dee72a62",
+    "identity": "sha256:a8029a9505b66c7181e0b36950c69d7bb6858c6d2a71db08451b4aefff9ccad2",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:a2de18f95dbcf1a1d2a57d882361c0189bd73ef33bb188c88b7ffbfb327c4dea"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "factory-scene-terrain-summit-lods",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-scene-terrain-summit-lods",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-scene-terrain-summit-lods",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:f04aed9de626c29fd5bd590910e0d57dd61d51093268bc011cd0d5ec63ec9956",
+    "identity": "sha256:1f580e21d98d37f819ebd182cd05a82405adbac41dd0de414c58a1fbf3526878",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:a7f5a228d8cdb1b48c508a5cf0ce92fea1387ed77214ffced0661a25630b4ca9"
+}

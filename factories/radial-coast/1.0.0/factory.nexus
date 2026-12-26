@@ -1,0 +1,39 @@
+{
+  "id": "radial-coast",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-radial-coast",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-radial-coast",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:c35c2538dfb6d676426a32acc83c1815ab9e748188252a09caeb993fb5d146cf",
+    "identity": "sha256:9888077ac83774331e8eed33f5f583b87de0d06a74c8351242610b0fc16c61da",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:e7d6e54a047db4f4863017b5902abe87c9d98f1bee7e455966fa8402be0c8885"
+}

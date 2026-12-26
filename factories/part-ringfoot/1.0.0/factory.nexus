@@ -1,0 +1,39 @@
+{
+  "id": "part-ringfoot",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-part-ringfoot",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-part-ringfoot",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:573fe8594584722021e148863460c7eebc2173bbb43b39718661249cf14fc796",
+    "identity": "sha256:6a104bffecc9a26915dbc9966ec6199a0ce41c7d26058f25d99954b4882a6050",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:0b028f0168fefb30dc3e236f6bb70145a4a09c87b7c031009d9aeb765e18de22"
+}

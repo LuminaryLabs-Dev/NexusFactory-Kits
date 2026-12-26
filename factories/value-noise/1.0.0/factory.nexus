@@ -1,0 +1,39 @@
+{
+  "id": "value-noise",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-value-noise",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-value-noise",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:e3fc9d3534942ce4bf2e528b2f6fa1cbc7020e2794c9e1edd09f7fc18e59f571",
+    "identity": "sha256:df2e6164a189d876889237b0bdd15b6734c9e0070243e398e7adc5c646ef0d7e",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:fc918b67da0ba7e9f145666cedd5b535e1990436ee342f62b5b0885a30d649b8"
+}

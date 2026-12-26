@@ -1,0 +1,39 @@
+{
+  "id": "longest-first",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-longest-first",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-longest-first",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:663cd8d5bc8b101ae488653e1ee73d984a70c407c6aae8a5375256598178c8dd",
+    "identity": "sha256:8746831edb5d4796a2d039245c4eb4865c92405e46672428109f1e2ebd09292b",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:51278abab0fed9339bfa6bba311b409a7404ad1de4bf40626852d970b0d0f383"
+}

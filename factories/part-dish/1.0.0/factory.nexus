@@ -1,0 +1,39 @@
+{
+  "id": "part-dish",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-part-dish",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-part-dish",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:863abf539ffaa8c86dc570c1ad2febaedf8e7b19c6a5b194d2abf4c6b88f8db4",
+    "identity": "sha256:0ccb9d9ff3ff2545a6bb9b781d17fd9f37fd901d1054f88bc29d7ded02cd4d82",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:6da228f2362e0376b06da239fe443977d2803e32259318e7c3c9cbdd1103120d"
+}

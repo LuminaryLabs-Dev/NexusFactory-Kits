@@ -1,0 +1,39 @@
+{
+  "id": "monotone-chain",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-monotone-chain",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-monotone-chain",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:d9aa31f0eea66b5da8f3e275b841e668c0ef830709db7b3eac7af810e322943d",
+    "identity": "sha256:ab260a835cd4e4601a0e5f345259442546448d09d424ade369aeac4fe79a8d0f",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:27655997d1d15250ccfa49780e7174fc50c3f2394760b29ed5ee03ad41aff623"
+}

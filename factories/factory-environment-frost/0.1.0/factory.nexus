@@ -1,0 +1,39 @@
+{
+  "id": "factory-environment-frost",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-environment-frost",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-environment-frost",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:9888e8b61a48a3d806b196789cbe9396fa563708c7221e5ed27eb6f6492f65ab",
+    "identity": "sha256:13270d58dd71724e41876c92d78b2d9da2693573e7042deb7b05a1ad9f882e0f",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:5533add16c9a1bb27c22884f47cd7bcff2ea18c65ae3b94e8e68529dea2a2c09"
+}

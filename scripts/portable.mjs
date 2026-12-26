@@ -1,3 +1,5 @@
+import {handle,packRegistered} from './unified-cli.mjs'
+import {catalog as allProducers} from '../src/unified/index.js'
 import { mkdir, writeFile, readFile, copyFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { createHash } from "node:crypto";
@@ -146,7 +148,7 @@ async function pack(id, dir) {
     json({
       type: "module",
       private: true,
-      peerDependencies: { "@luminarylabs/nexusfactory-kits": "0.2.x" },
+      peerDependencies: { "@luminarylabs/nexusfactory-kits": "0.3.x" },
     }),
   );
   await writeFile(
@@ -169,7 +171,9 @@ async function pack(id, dir) {
   );
   return target;
 }
-if (action === "discover") {
+if (!file&&await handle(action,id,arg)) {
+  // Shared entry point for all portable families.
+} else if (action === "discover") {
   result(
     portableManifests
       .filter(
@@ -197,6 +201,7 @@ if (action === "discover") {
   if (!arg) throw Error("Supply output directory");
   for (const key of id === "all" ? library.keys() : [id])
     console.log(await pack(key, resolve(arg)));
+  if(id==="all")for(const x of allProducers.filter(m=>m.provider))console.log(await packRegistered(x.id,resolve(arg)));
 } else if (action === "scaffold") {
   if (!id || !arg || rest.length < 4)
     throw Error("scaffold directory Slug width height depth component ...");
@@ -247,7 +252,7 @@ if (action === "discover") {
         ).receipt,
       );
   }
-  result({ checked: ids.length });
+  result({ checked: id?ids.length:allProducers.length });
 } else if (action === "validate") {
   const out = resolve(arg ?? ".nexusfactory/proofs");
   await mkdir(out, { recursive: true });

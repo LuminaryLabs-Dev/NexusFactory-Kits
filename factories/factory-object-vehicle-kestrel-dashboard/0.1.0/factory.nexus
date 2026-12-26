@@ -1,0 +1,56 @@
+{
+  "id": "factory-object-vehicle-kestrel-dashboard",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-object-vehicle-kestrel-dashboard",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-object-vehicle-kestrel-dashboard",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:96231d78c7cd4fdee4f50bfb5aa33659a94b869dc4981b8606b97cdaa508a429",
+    "identity": "sha256:a94fc642a92e27d497eaef10163abd293479272310fb1404fc13ef3acec58eaf",
+    "dependencies": [
+      {
+        "id": "factory-object-vehicle-kestrel-panel",
+        "pin": "sha256:b72ee1620217ccceda937fca798a1f470618e6b960845569ff47de8bed29eeb4"
+      },
+      {
+        "id": "factory-object-vehicle-kestrel-button",
+        "pin": "sha256:df15e65cb46d24b7493fb95236379d1f641cd0a921b3604b6918cd035609ee68"
+      },
+      {
+        "id": "factory-object-vehicle-kestrel-gauge",
+        "pin": "sha256:96d076db3c669e9bc4748257b79eeba4e8caeeba2b8ac3cf8628951d7464ba04"
+      },
+      {
+        "id": "factory-object-vehicle-kestrel-display",
+        "pin": "sha256:2638bb792d421d46f25e8fab0b5a5c2c79ddf5f9a2f543347c174ab7a5547f42"
+      }
+    ]
+  },
+  "fingerprint": "sha256:a816fdb492a952852a33a990821c23bc14cb5c93c2c8cdbf982361d31e404153"
+}

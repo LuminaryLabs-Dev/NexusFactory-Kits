@@ -1,5 +1,8 @@
 # Generator Catalog
 
+The [0.3.0 inventory](../evidence/0.3.0/README.md) joins 1,069 visual registrations and 108 other producers. Use [the unified guide](unified.md) for the CLI and API.
+
+
 The 0.2.0 registry contains 49 existing registrations and 1,020 portable producers. See the [everyday catalog and views](../evidence/0.2.0/README.md) and [portable workflow](portable.md). The earlier generator profiles below cover selected original kits.
 
 ## Procedural Reef Fish

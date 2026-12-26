@@ -1,0 +1,52 @@
+{
+  "id": "factory-object-vehicle-kestrel-panel",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-object-vehicle-kestrel-panel",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-object-vehicle-kestrel-panel",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:b72ee1620217ccceda937fca798a1f470618e6b960845569ff47de8bed29eeb4",
+    "identity": "sha256:1a7bf02ecdeff262570737b4df46155dab5610a3ae0c43d4f4885d74bcbbf077",
+    "dependencies": [
+      {
+        "id": "factory-object-vehicle-kestrel-button",
+        "pin": "sha256:df15e65cb46d24b7493fb95236379d1f641cd0a921b3604b6918cd035609ee68"
+      },
+      {
+        "id": "factory-object-vehicle-kestrel-switch",
+        "pin": "sha256:2ec0f467ab3a194663ba478fea86b3d4546ffb7334e0c0716d593937d9c9a749"
+      },
+      {
+        "id": "factory-object-vehicle-kestrel-dial",
+        "pin": "sha256:3cb539635b5c9fe5900fca79c2447a7bf1e82d9019102cfd2945aedac10830d5"
+      }
+    ]
+  },
+  "fingerprint": "sha256:0140d779e0f794394e02ff1ceac6e97499d3f5da52e759db5f7c6b327a659ca9"
+}

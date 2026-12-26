@@ -1,0 +1,39 @@
+{
+  "id": "arithmetic-mean",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-arithmetic-mean",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-arithmetic-mean",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:c4d3aa002fb0e2c53f1cf34cd6971c49c4637a18705c0a2216d4426392f9d69c",
+    "identity": "sha256:244101698745595632d8e08ee4084375a782099b18193cef21a5637fc3574baf",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:efdf26721b22cdcde1f8c706d5297789dad7067a35fc7426cefaf6a5c7ee7b23"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "sum-edges",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-sum-edges",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-sum-edges",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:fef20963a56075d80bf8d5ca385b0012ede8eb62f2946126759d29854eb5b67b",
+    "identity": "sha256:b7c760ec753250d8d94220c5f11367ade7e281f6d614b67b89abf016a995eb84",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:4a6ac21ab843645a0e7ada728a0773e4c495b39b39d349b3386dae9ea6261efc"
+}

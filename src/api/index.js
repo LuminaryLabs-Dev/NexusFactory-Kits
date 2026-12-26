@@ -1,3 +1,6 @@
+import { recipes } from "../catalog.js";
+import { connect } from "../unified/bridge.js";
+import { lookup, runWorkflow } from "../unified/workflow.js";
 import { createArtifact } from "../contracts.js";
 import { kits } from "../catalog.js";
 import {
@@ -56,19 +59,57 @@ for (const kit of kits)
             kit.metadata.environment.caption,
         }
       : {}),
-    ...(kit.lifecycle ? {
-      stage: kit.lifecycle.stage,
-      parameters: kit.parameterSchema,
-      family: kit.metadata.family,
-      version: kit.version,
-    } : {}),
-    status: kit.lifecycle && ["scaffolded", "archived"].includes(kit.lifecycle.stage)
-      ? "inspection"
-      : kit.lifecycle && kit.lifecycle.stage !== "curated" ? "preview" : "available",
+    ...(kit.producer
+      ? {
+          stage: kit.producer.lifecycle.stage,
+          parameters: kit.parameterSchema,
+          family: kit.producer.family,
+          version: kit.version,
+          document: kit.producer.path,
+        }
+      : {}),
+    ...(kit.lifecycle
+      ? {
+          stage: (kit.producer ?? kit).lifecycle.stage,
+          parameters: kit.parameterSchema,
+          family: kit.metadata.family,
+          version: kit.version,
+        }
+      : {}),
+    status:
+      (kit.producer ?? kit).lifecycle &&
+      ["scaffolded", "archived"].includes((kit.producer ?? kit).lifecycle.stage)
+        ? "inspection"
+        : (kit.producer ?? kit).lifecycle &&
+            (kit.producer ?? kit).lifecycle.stage !== "curated"
+          ? "preview"
+          : "available",
     kind: "generator",
   });
 for (const id of ["coastal-settlement", "rim-fit", "plane-contact"])
   index.push({ id, kind: "recipe", status: "available" });
+for (const entry of recipes) {
+  let item = index.find((x) => x.id === entry.id);
+  if (!item) {
+    item = { id: entry.id, kind: "workflow" };
+    index.push(item);
+  }
+  Object.assign(item, {
+    name: item.name ?? entry.displayName,
+    family: entry.family,
+    document: entry.path,
+    stage: entry.lifecycle.stage,
+    version: entry.version,
+    runtime: entry.runtime,
+    status: ["archived", "scaffolded"].includes(entry.lifecycle.stage)
+      ? "inspection"
+      : entry.lifecycle.stage === "curated"
+        ? "available"
+        : "preview",
+  });
+}
+const find = (id) =>
+  kits.find((k) => k.id === id) ?? recipes.find((k) => k.id === id);
 let pending;
 async function inventory() {
   const path = new URL(
@@ -161,16 +202,21 @@ function plan(r) {
     throw Error("Translate requirements into explicit inputs or limits");
   if (r.nodes) return { kind: "pipeline", nodes: order(r.nodes) };
   if (r.kitId) {
-    const m = kits.find((x) => x.id === r.kitId);
+    const m = find(r.kitId);
     if (!m) throw Error("Unknown generator " + r.kitId);
     if (r.kitVersion !== undefined && r.kitVersion !== m.version)
       throw Error("Incompatible kit version for " + m.id);
-    if (r.production && m.lifecycle && m.lifecycle.stage !== "curated")
+    if (
+      r.production &&
+      (m.producer ?? m).lifecycle &&
+      (m.producer ?? m).lifecycle.stage !== "curated"
+    )
       throw Error("Production requires a curated version of " + m.id);
     return {
       kind: "generator",
       id: m.id,
-      parameters: m.parameterSchema ?? m.parameters ?? m.params,
+      parameters:
+        m.parameterSchema ?? m.parameters ?? m.params ?? lookup(m.id)?.example,
     };
   }
   const goal = r.goal ?? "";
@@ -213,7 +259,12 @@ function plan(r) {
       (m) =>
         goal === m.id || goal.toLowerCase() === m.displayName?.toLowerCase(),
     );
-    if (match) return plan({ kitId: match.id, production: r.production, kitVersion: r.kitVersion });
+    if (match)
+      return plan({
+        kitId: match.id,
+        production: r.production,
+        kitVersion: r.kitVersion,
+      });
     try {
       const spec = normalize(parse(goal));
       return { kind: "math", spec, ...graph(spec) };
@@ -255,18 +306,36 @@ async function run(r, repair = false) {
     return { valid: Object.values(results).every((x) => x.valid), results };
   }
   if (p.kind === "generator") {
+    const workflow = lookup(p.id);
+    if (workflow) {
+      const { product, receipt } = await runWorkflow(workflow, {
+        seed: r.seed ?? 42,
+        params: r.params ?? {},
+        production: r.production === true,
+      });
+      return {
+        product,
+        receipt,
+        valid: true,
+        checks: [{ id: "producer", pass: true }],
+      };
+    }
     const m = kits.find((x) => x.id === p.id);
     const mod = await import(
       new URL("../../" + m.source.module, import.meta.url)
     );
-    const services = (mod[m.source.exportName] ?? mod.default).services;
+    const moduleKit = mod[m.source.exportName] ?? mod.default;
+    const services = (m.producer ? connect(m, moduleKit) : moduleKit).services;
     let artifact = await services.generate({
       production: r.production === true,
       seed: String(r.seed ?? m.metadata?.environment?.seed ?? 42),
       params: r.params ?? {},
     });
     if (r.numericProfile !== undefined) {
-      if (r.numericProfile !== "tree-grid-9/1" || m.id !== "factory-object-foliage-tree")
+      if (
+        r.numericProfile !== "tree-grid-9/1" ||
+        m.id !== "factory-object-foliage-tree"
+      )
         throw Error("Unsupported numeric profile");
       artifact = mod.portable(artifact);
     }
@@ -322,9 +391,10 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
 // result hashes independent of provenance so old artifacts remain comparable.
 function generators(request) {
   const p = plan(request);
-  if (p.kind === "pipeline") return p.nodes.flatMap(n => generators(n.request));
+  if (p.kind === "pipeline")
+    return p.nodes.flatMap((n) => generators(n.request));
   if (p.kind !== "generator") return [];
-  const { id, version, contentFingerprint } = kits.find(k => k.id === p.id);
+  const { id, version, contentFingerprint } = find(p.id);
   if (request.kitVersion !== undefined && request.kitVersion !== version)
     throw Error("Incompatible kit version for " + id);
   return [{ id, version, contentFingerprint }];
@@ -337,15 +407,26 @@ function checkProof(doc, request, identities) {
   if (envelope) {
     if (doc.schema !== "nexusfactory.recipe/1" || !doc.request)
       throw Error("Unsupported recipe schema");
-    if (!doc.result || hash(doc.result) !== doc.digest ||
-        doc.spine?.recipe !== hash(request) || doc.spine.evidence !== doc.digest ||
-        doc.spine.valid !== true)
+    if (
+      !doc.result ||
+      hash(doc.result) !== doc.digest ||
+      doc.spine?.recipe !== hash(request) ||
+      doc.spine.evidence !== doc.digest ||
+      doc.spine.valid !== true
+    )
       throw Error("Recipe result or original evidence is inconsistent");
   }
   if ("provenance" in doc) {
-    if (!doc.digest || !doc.request || hash(doc.provenance) !== hash(identities))
+    if (
+      !doc.digest ||
+      !doc.request ||
+      hash(doc.provenance) !== hash(identities)
+    )
       throw Error("Original kit version or fingerprint unavailable");
-    if (doc.id && doc.id !== hash({ request, digest: doc.digest, provenance: identities }))
+    if (
+      doc.id &&
+      doc.id !== hash({ request, digest: doc.digest, provenance: identities })
+    )
       throw Error("Saved recipe identity mismatch");
   }
   return envelope;
@@ -360,6 +441,7 @@ export function createFactory({ library = new Map() } = {}) {
         commands,
         operators: index.filter((x) => x.kind === "operator").length,
         generators: kits.length,
+        workflows: recipes.length,
         inputs: math.inputs,
         outputs: math.outputs,
         inventory: (await (pending ??= inventory())).summary,
@@ -379,9 +461,19 @@ export function createFactory({ library = new Map() } = {}) {
       const q = String(r.query ?? r.goal ?? "").toLowerCase();
       const matches = entries.filter(
         (x) =>
-          (!r.status || r.status === x.status) && (!r.stage || x.stage === r.stage) &&
+          (!r.status || r.status === x.status) &&
+          (!r.stage || x.stage === r.stage) &&
           (!q ||
-            [x.id, x.name, x.part, x.scope, x.mathematics, x.description, x.out, x.family]
+            [
+              x.id,
+              x.name,
+              x.part,
+              x.scope,
+              x.mathematics,
+              x.description,
+              x.out,
+              x.family,
+            ]
               .join(" ")
               .toLowerCase()
               .includes(q)),
@@ -425,8 +517,11 @@ export function createFactory({ library = new Map() } = {}) {
     // Check the outer request too when restoring a preview recipe for production.
     if (r.production && request !== r) {
       for (const { id } of generators(request)) {
-        const m = kits.find((k) => k.id === id);
-        if (m?.lifecycle && m.lifecycle.stage !== "curated")
+        const m = find(id);
+        if (
+          (m?.producer ?? m)?.lifecycle &&
+          (m.producer ?? m).lifecycle.stage !== "curated"
+        )
           throw Error("Production requires a curated version of " + id);
       }
     }
@@ -472,7 +567,10 @@ export function createFactory({ library = new Map() } = {}) {
       seed: result.artifact.seed,
       params: result.artifact.params,
     };
-    if (proof.artifactProof && (!artifactProof || hash(proof.artifactProof) !== hash(artifactProof)))
+    if (
+      proof.artifactProof &&
+      (!artifactProof || hash(proof.artifactProof) !== hash(artifactProof))
+    )
       throw Error("Saved artifact evidence mismatch");
     if ((r.recipeId || envelope || proof.provenance) && proof.digest !== digest)
       throw Error("Saved recipe drifted from its registered digest");
@@ -504,9 +602,15 @@ export function createFactory({ library = new Map() } = {}) {
       if (r.format === "glb") {
         if (!result.artifact?.meshes?.length)
           throw Error("Expected a 3D artifact");
-        const kit = kits.find(k => k.id === result.artifact.kitId);
-        const module = kit && await import(new URL("../../" + kit.source.module, import.meta.url));
-        return exportArtifactGlb(module?.prepareGlb?.(result.artifact) ?? result.artifact);
+        const kit = kits.find((k) => k.id === result.artifact.kitId);
+        const module =
+          kit &&
+          (await import(
+            new URL("../../" + kit.source.module, import.meta.url)
+          ));
+        return exportArtifactGlb(
+          module?.prepareGlb?.(result.artifact) ?? result.artifact,
+        );
       }
       return {
         schema: "nexusfactory.recipe/1",

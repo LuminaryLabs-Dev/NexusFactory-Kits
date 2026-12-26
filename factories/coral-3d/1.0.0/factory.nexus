@@ -1,0 +1,39 @@
+{
+  "id": "coral-3d",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-coral-3d",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-coral-3d",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:b10447527bdff39e9848b6e80b4dc1c1f023fd3f610cf66f1a2efa48b87849e3",
+    "identity": "sha256:b91f3b75720aea294549bba0b21ff3b21529ac83eca194e4d8037bfa1f170cfa",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:10578a0cbadbc7e75c6fdea73220f23a17c733ea00c7a1ddedd48fa9c673f12f"
+}

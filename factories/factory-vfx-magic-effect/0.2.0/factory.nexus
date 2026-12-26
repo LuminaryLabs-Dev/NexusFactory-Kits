@@ -1,0 +1,39 @@
+{
+  "id": "factory-vfx-magic-effect",
+  "version": "0.2.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-vfx-magic-effect",
+      "version": "0.2.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-vfx-magic-effect",
+      "version": "0.2.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:c77e29320a02e5d1b4199f73ea2ba7a27df7a668457bb4fdc6973d87eb5b5e06",
+    "identity": "sha256:2f424a0b566c22540f87f316fc92026dc60bd3ee8ecdd1793db276e82ecad4ed",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:27e52340e27f148d96b0bc791e2a3402ffa0022c6c40c18be2e9897021442edc"
+}

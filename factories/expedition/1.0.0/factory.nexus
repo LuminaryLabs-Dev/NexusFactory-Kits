@@ -1,0 +1,39 @@
+{
+  "id": "expedition",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-expedition",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-expedition",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:7ae32b89d570542a2c292b24a31b468dd9dd183e2dc2a85140b72171bf9e232f",
+    "identity": "sha256:67117da195a261252d27814593b47ac040cac2f688898e8a410c5a75970e58a2",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:2aa88d3427b74df74c49aa09767ba6215a16e89ad58c4929c88ac659fdb16f46"
+}

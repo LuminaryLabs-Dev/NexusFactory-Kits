@@ -1,0 +1,39 @@
+{
+  "id": "rolling-hills",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-rolling-hills",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-rolling-hills",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:663d3461cbea28feab48f689c202051e254731a52e6f9f090cc80eac17166610",
+    "identity": "sha256:30bb90121d88ccc46508172e89735e6a555e78968eb3b97d569bbb8e2050ecfb",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:d419a7852d66075a6483bd568662d6ecefa0b49406364fa16f58bbfcf65f5294"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "factory-scene-terrain-escarpment",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-scene-terrain-escarpment",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-scene-terrain-escarpment",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:030f893ac9c3029c88db5ccc9a33326614c385e2e5642fbe99c718dcfac7921d",
+    "identity": "sha256:b17b03b9b71308c604495c764e46f882928fb1230a7215b0ed830a6e2920f3e7",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:315a228a9b4197747918fe53b594fcf8cf6dce30bc3b8f8d929e64c2520bb3ea"
+}

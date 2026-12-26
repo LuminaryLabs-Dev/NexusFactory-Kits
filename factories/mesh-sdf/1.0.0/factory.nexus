@@ -1,0 +1,39 @@
+{
+  "id": "mesh-sdf",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-mesh-sdf",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-mesh-sdf",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:253f5f933e646c1d86cecfe175c22238fa33d7a5d46984c69797f284287befc3",
+    "identity": "sha256:eb11e04540cb6e262fcfe1daf0810b75d4d1bfaccd45012d0bc7909ef4b11f23",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:f9d44f198411de6e6bb3035905a6887188b2a579af06b9871c0cff976b87e3f1"
+}

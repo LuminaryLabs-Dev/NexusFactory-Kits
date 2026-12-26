@@ -1,0 +1,44 @@
+{
+  "id": "factory-object-vehicle-kestrel-cosmoscope",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-object-vehicle-kestrel-cosmoscope",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-object-vehicle-kestrel-cosmoscope",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:b00c99ded549d3cf6cfa8f2cc4c21dd8d5fc4b05e47f532876094bbf3b183d0c",
+    "identity": "sha256:9d25c1a5bf27597f3dc11f6657bba2e3f748f798b62d9fee12645a665207ca09",
+    "dependencies": [
+      {
+        "id": "factory-object-vehicle-kestrel-fastener",
+        "pin": "sha256:f2f5ca5ed508f42fa8c581297eea2f2e7fe4ec2c98dfdfdb4d5d99322b775eb9"
+      }
+    ]
+  },
+  "fingerprint": "sha256:c3667ec4bd03499ea522077e14b4082109814fd97f8205e3e5d6a510b336dca8"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "bounded-k-center",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-bounded-k-center",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-bounded-k-center",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:b2907e13cc8648b1100ac700dbf2ba642033d199901b86f8f8333a931ee5dd65",
+    "identity": "sha256:fe9c86825d6cde087545466c4e863fadc0a34e251d665ee13990877d507e44a4",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:0cb60cbe5cf945c166020bbe34305caaf49bc401a81f88a636d093db56c572b9"
+}

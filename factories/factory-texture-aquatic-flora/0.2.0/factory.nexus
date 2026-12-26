@@ -1,0 +1,39 @@
+{
+  "id": "factory-texture-aquatic-flora",
+  "version": "0.2.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-texture-aquatic-flora",
+      "version": "0.2.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-texture-aquatic-flora",
+      "version": "0.2.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:61579781926b6b312073d953a9ea3c6d296426921564d4f71ceb51b094bef88a",
+    "identity": "sha256:8c272bed4b3c5435c2366f0043f28f32315e176b9ede1ba24203f86e63191eb3",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:84b8656f4cb3369bfbbbdbf9457032d5e0ecaebb80f2d8689b375c0ced3b4eaf"
+}

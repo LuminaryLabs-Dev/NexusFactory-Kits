@@ -1,0 +1,39 @@
+{
+  "id": "meander",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-meander",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-meander",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:55db88dd8760936a08ffd8c2a4553c9f3035e532b9bd9df3f10bb88140bd6fe0",
+    "identity": "sha256:2336512ea3c4d20ecae0c784f8a2569af35381f90cc921918d94006b24813667",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:6324a2b375170de6697878a9bddd735238d4d7b3c14566d5c8d1dd9d1299f0f5"
+}

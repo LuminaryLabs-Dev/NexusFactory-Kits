@@ -1,0 +1,39 @@
+{
+  "id": "factory-object-vehicle-kestrel-frame",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-object-vehicle-kestrel-frame",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-object-vehicle-kestrel-frame",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:09ac27fa2d32f55096f52247f619699e6a9acf12b29e8eecd3c213414314ccb8",
+    "identity": "sha256:ad7f31e04a801177355312181bedff5fbb2b1f58c3eedce03883435a41198bdb",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:9c4fb1b25e5c733ff86aac89cb744f97fa1d872141f6e45686f84e2e03faff0b"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "factory-scene-terrain-switchbacks",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-scene-terrain-switchbacks",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-scene-terrain-switchbacks",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:f1e88a9767ebcd84d1ed46082651e7a7f4b65b6e6515868927a3749a580979d0",
+    "identity": "sha256:ece4ae3493c1dc11c94986ca9cf2d5cec17db548626de4ddbb19fdac8bc8a656",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:f5866b65958fa9ed74018c75a6da72d9dbd941239530bbdce9203792acec1900"
+}

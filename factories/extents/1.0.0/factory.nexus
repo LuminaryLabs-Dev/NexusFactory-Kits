@@ -1,0 +1,39 @@
+{
+  "id": "extents",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-extents",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-extents",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:5eaf04d307adcd33749d60daedfb5da15ea5b632512b54a7815ce96230dad58e",
+    "identity": "sha256:8a93e4ecfb80b1ca66342f7bb08262f5eeaf261cd5bc251d4104235a431b558e",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:ac3ae06c852a51a0e9414674692a494f8bff1cbf3ff5879fe3c2297b430c2099"
+}

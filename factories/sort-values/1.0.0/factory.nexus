@@ -1,0 +1,39 @@
+{
+  "id": "sort-values",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-sort-values",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-sort-values",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:42d411bf56cc21ff2ba513279df06a59f685792d4fe7c09ffa7cbfc0c6d1fb36",
+    "identity": "sha256:7a3280590f45fe11d778b05f67ab63d391fa5f6c6c24d1b6795496182fbbffeb",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:15b4b4964a6a20d17a685c02790fd1ceeab77ad7618d88bc22ad08ceab2f1628"
+}

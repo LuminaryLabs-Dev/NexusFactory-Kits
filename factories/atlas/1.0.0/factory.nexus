@@ -1,0 +1,39 @@
+{
+  "id": "atlas",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-atlas",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-atlas",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:cc0b688f1f51cb50fa1aa39e6afa652014a24afe075bab6088ec98c6c810ebde",
+    "identity": "sha256:cf74262da4bbc5dfaa08e116e209385aecf61a7017bf95232cc95bee794d7fc3",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:7595d78b2830b0be1c76c80210d5b236f8b7c51c18be0663bc7eacbfd48ff437"
+}

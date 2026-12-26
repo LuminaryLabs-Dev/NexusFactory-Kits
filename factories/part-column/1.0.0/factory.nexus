@@ -1,0 +1,39 @@
+{
+  "id": "part-column",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-part-column",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-part-column",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:2d760e5cd188c8c1109b95ef3e30c478ac6af618c0be9a8766c04ef5b313a9a2",
+    "identity": "sha256:617cba71142ad9ba918583434635e520908519ea4b1dd832cd6c2de107c544b3",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:bfb04f72227fad162f49d7e87fcd844abd6241a5c67d92c1ffcaa4d20cc65089"
+}

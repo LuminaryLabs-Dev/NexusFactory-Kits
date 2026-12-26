@@ -1,0 +1,39 @@
+{
+  "id": "service-distance",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-service-distance",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-service-distance",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:2e05d910e9edae6f6b0f6b5012b2ae0d698e3f70ce22330fe09a5a99876fefbc",
+    "identity": "sha256:94030c100b6ea1c0581b0343a5b916dc444a63e968e8b735ac870de03b7dce0f",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:cda6fe0f1d7b93a927d9d8fb372c2ccfe24bd5e2ecb5c9bca27b6d8691131246"
+}

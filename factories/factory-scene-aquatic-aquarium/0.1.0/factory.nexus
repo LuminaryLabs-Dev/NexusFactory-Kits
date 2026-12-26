@@ -1,0 +1,39 @@
+{
+  "id": "factory-scene-aquatic-aquarium",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-scene-aquatic-aquarium",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-scene-aquatic-aquarium",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:8e73667843815048eebc853688c149ec9bd8f8163996bc1f759801d6fe019b2f",
+    "identity": "sha256:5f5fd13563bc71fd5b116dc31c839dcf6ac8d5559fdf14ca4cf82710184bfd65",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:4c0079cf7672d475669062255a36cea5fe73e1ab6ce794ba2118aeace31c5793"
+}

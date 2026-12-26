@@ -1,0 +1,39 @@
+{
+  "id": "factory-scene-terrain-walkup-cave",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-scene-terrain-walkup-cave",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-scene-terrain-walkup-cave",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:976229d6bee7f35abc2d9a6bbf5a9ab6a7d66aa78029fb041f85a9924a9e0c7a",
+    "identity": "sha256:ed42a5847ef7f1c941801b012d3ac7dcc70352f977a8235808142e46b70069d5",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:3c3dd9cccd73e62195d6e42ee8f22ed1d0259d7ccada4305b3ce0c8988fcbda1"
+}

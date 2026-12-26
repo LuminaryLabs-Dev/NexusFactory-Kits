@@ -1,0 +1,39 @@
+{
+  "id": "peak-detection",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-peak-detection",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-peak-detection",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:92b094f4f639aea594361010a11e151f7669ce06b4d3142a86578b37f17c5054",
+    "identity": "sha256:03121a2460a46563d872b3125bada44d08199431793eb4d37d5cb214d795a63e",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:dab7f87d144cef6a0d34090b123a85b9666961268c571536f35c908da63612ec"
+}

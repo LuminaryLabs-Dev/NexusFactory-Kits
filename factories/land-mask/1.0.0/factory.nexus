@@ -1,0 +1,39 @@
+{
+  "id": "land-mask",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-land-mask",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-land-mask",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:885236101f4b61bbac516c5debb176fc6025710da7778f4c40410ad4a810b30b",
+    "identity": "sha256:cc5c6e424373fa0e39e859185e46461e7e41ab7542e5d2abdcac12953e1f6735",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:431fbd90b3a6a519e2b3d7c30ee262ab229c7bddb0fba9da78a180ae11355fe3"
+}

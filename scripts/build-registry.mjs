@@ -1,8 +1,8 @@
 import { writeFile } from "node:fs/promises";
 import { createRegistry } from "../src/registry/registry.js";
-import { domains, kits } from "../src/catalog.js";
+import { domains, kits, recipes, experiences } from "../src/catalog.js";
 
-const registry = createRegistry({ domains, kits });
+const registry = createRegistry({ domains, kits, recipes, experiences });
 const snapshot = registry.snapshot();
 if (!snapshot.capabilityGraph.valid) {
   console.error(JSON.stringify(snapshot.capabilityGraph.missing, null, 2));

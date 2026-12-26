@@ -1,0 +1,39 @@
+{
+  "id": "factory-environment-transit",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-environment-transit",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-environment-transit",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:c7fe8e78a0c5f3cd8fcc942bd0bf8d0893ee9454feffe53c4045fdd11e892e98",
+    "identity": "sha256:85628267b71514068c3dbdf8479fe5bdaeaa552ac0598ac13c6f44ff64d409a9",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:0c2500f094410dba4fa09ab9712f622a10123a9ff4a9aabd16314681034fb3e1"
+}

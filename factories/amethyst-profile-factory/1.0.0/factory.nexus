@@ -1,0 +1,39 @@
+{
+  "id": "amethyst-profile-factory",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-amethyst-profile-factory",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-amethyst-profile-factory",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:c5a9afd5460c7c620beb9d5c237f59134cb576f5149251cb3956cbe96174683e",
+    "identity": "sha256:2681ff706261cd7eb3017a30c5c4c0ad13ba0881eba86ba41c6f59ff9bc0bb2f",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:b63924f389a27d192258e6d9ef9496458d05e4a345a0424c91c3148c14928fd9"
+}

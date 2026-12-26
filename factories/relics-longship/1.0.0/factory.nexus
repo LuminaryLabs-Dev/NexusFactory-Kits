@@ -1,0 +1,39 @@
+{
+  "id": "relics-longship",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-relics-longship",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-relics-longship",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:65eada8460c44ae8f64bd1e8a3f2b85b2c9c6f57eed4fba5ea4aaf64758e2abf",
+    "identity": "sha256:f3908e313178d3f85dd1d3d826ecaa3e3695169c2a7ff5f04e33704b37eaa277",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:26c849eb70bd33148a6b657ee28ffa45ae6c1e5d0140ba23f71bd1c0b934ba93"
+}

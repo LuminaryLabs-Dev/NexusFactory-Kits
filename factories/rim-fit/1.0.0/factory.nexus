@@ -1,0 +1,39 @@
+{
+  "id": "rim-fit",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-rim-fit",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-rim-fit",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:0f346840639fc8486d05f2a3d5c4b47715bf28b93aaf9a2e208e95d7dace76a9",
+    "identity": "sha256:6aeb6af3d7817eedbb8f38455bd506f22ca4bcb114229a0f59c91efa4fdd0fb6",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:2ef0e4553f949a6c4d47c557ba0fbaaab6815ae7b1ea8ef30f7a29b5aff465dd"
+}

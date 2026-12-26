@@ -1,6 +1,6 @@
 {
   "name": "@luminarylabs/nexusfactory-kits",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "description": "Registry-driven procedural factory domains and generation kits for NexusFactory.",
   "exports": {
@@ -8,12 +8,13 @@
     "./registry": "./registry.json",
     "./api": "./src/api/index.js",
     "./inventory": "./inventory/NexusFactory-Master.json",
-    "./portable": "./src/portable/index.js"
+    "./portable": "./src/portable/index.js",
+    "./unified": "./src/unified/index.js"
   },
   "scripts": {
-    "registry:build": "node scripts/build-portable.mjs && node scripts/build-registry.mjs",
+    "registry:build": "node scripts/build-portable.mjs && node scripts/build-unified.mjs && node scripts/build-registry.mjs",
     "test": "node --test tests/*.test.mjs",
-    "validate": "npm run registry:build && npm run portable:snapshots && npm run portable:reference && npm test",
+    "validate": "npm run registry:build && npm run portable:snapshots && npm run portable:reference && node scripts/verify-unified.mjs --check && npm test",
     "demo": "node scripts/demo.mjs",
     "coral:render": "node scripts/render-coral-validation.mjs",
     "coral:3d:generate": "node tools/coral-3d/generate.mjs",
@@ -38,7 +39,10 @@
     "portable:proofs": "node scripts/record-proofs.mjs",
     "portable:snapshots": "node scripts/snapshot-portable.mjs",
     "portable:audit": "node scripts/audit-portable.mjs",
-    "portable:reference": "node scripts/portable-reference.mjs"
+    "portable:reference": "node scripts/portable-reference.mjs",
+    "unified:audit": "node scripts/audit-unified.mjs",
+    "unified:packages": "node scripts/check-packages.mjs",
+    "unified:check": "node scripts/verify-unified.mjs"
   },
   "engines": {
     "node": ">=20"

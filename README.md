@@ -1,8 +1,13 @@
 # NexusFactory-Kits
 
+## 0.3.0 · Unified factory library
+
+Search [1,177 registered producers](evidence/0.3.0/README.md) in [Studio](https://luminarylabs-dev.github.io/NexusFactory-Studio/), through the existing API, CLI and MCP transports or with the Codex plugin. [Use, compose and move a producer](docs/unified.md). Studio ships a pinned release and can select another trusted registry.
+
+
 NexusFactory-Kits is the registry-driven procedural generation library behind NexusFactory. It owns generator semantics, deterministic inputs, artifacts, validation, exports, and the domain/capability graph. [NexusFactory-Studio](https://github.com/LuminaryLabs-Dev/NexusFactory-Studio) owns the generic browser UI that discovers and invokes these kits.
 
-The repository is active and experimental. `main` is the live registry channel consumed by Studio.
+The repository is active and experimental. `main` is the live registry channel available in Studio settings.
 
 ## Everyday objects in 0.2.0
 

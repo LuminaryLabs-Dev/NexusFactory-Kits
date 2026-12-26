@@ -1,0 +1,39 @@
+{
+  "id": "factory-environment-dune",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-environment-dune",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-environment-dune",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:f9cd5e12505629f20d71441ee6a6205666b326215310f2916feded0f89df1d63",
+    "identity": "sha256:698626a89205b74583247931fdf68d347a8729582fbd69496a72949ae6f21d41",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:8bf8c694cc4c59a34d4755f1754e7c853a4cb3cbbc76b404a37868b26cace7c9"
+}

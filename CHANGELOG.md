@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 — Unified factory library
+
+- Added versioned producers to the 49 existing registrations and 108 additional operations, shared patterns and specialist recipes. Preserved all original generator IDs, versions and provider fingerprints.
+- Added the unified SDK view, locked source graph, portable packages, receipt checks, inventory audit and standards for technical review.
+- Updated the [Codex workflow and release guide](docs/unified.md). See the [release evidence](evidence/0.3.0/README.md) for coverage and limits.
+
+
 ## 0.2.0 — Portable factory library
 
 - Added 1,000 versioned everyday producers, 20 shared components and the [review gallery](evidence/0.2.0/README.md). Preserved the 49 existing registrations.

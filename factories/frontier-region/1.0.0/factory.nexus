@@ -1,0 +1,39 @@
+{
+  "id": "frontier-region",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-frontier-region",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-frontier-region",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:275b6d6ad92b8fd87cd903d7eff76f2fa20f4b3dbc5a73ae180920522e9b1254",
+    "identity": "sha256:0c9ad55651bf3dd2f1f437dca527638e225647ea42bd7043b390e01f93886009",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:f4877716afdb90f7d4e3ade4dc0ad65e37edfef61a3fd636cf037bb1fb8bbc8f"
+}

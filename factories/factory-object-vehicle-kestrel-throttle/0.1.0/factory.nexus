@@ -1,0 +1,39 @@
+{
+  "id": "factory-object-vehicle-kestrel-throttle",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-object-vehicle-kestrel-throttle",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-object-vehicle-kestrel-throttle",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:49198aed04e401055b22bbe9002918b40bd37cb044829af4e74b67fa5274741f",
+    "identity": "sha256:a4ced09d8fea08f3cdf64eaefddd0973dc2051e85fc9e850ebb32f41ec57e7cd",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:cfed7a947a3c0209a5885610931c9daccdffa686a0b4becb428ca783810a201d"
+}

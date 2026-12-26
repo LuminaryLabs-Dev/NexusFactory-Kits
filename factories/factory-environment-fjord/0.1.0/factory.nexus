@@ -1,0 +1,39 @@
+{
+  "id": "factory-environment-fjord",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-environment-fjord",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-environment-fjord",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:2d55f8ef7fea0175752f077dbaa59c38e6823efc23e84d8e5ea8d5f384a81038",
+    "identity": "sha256:7e87fc08fe2a53f21fd8b3b6994d70c234fd36a6eb080a566d2e7711f1758121",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:ca8597459ebdb4168edf765ab5402e4ce35ac3d710d59ea9f9fbb78df55d7064"
+}

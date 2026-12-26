@@ -13,10 +13,10 @@ const json = (x) => JSON.stringify(x);
 const descriptions = {
   observe: "List inputs, outputs, inventory counts and commands.",
   discover:
-    "Search query and optional status available, planned or experimental.",
+    "Search the unified library by query, maturity stage and status. Planned work is separate.",
   decompose: "Supply goal or ids to list prerequisites and unsupported work.",
   compose: "Resolve goal, kitId, nodes or spec into an execution plan.",
-  generate: "Run goal with data or kitId with seed and params.",
+  generate: "Run goal with data or kitId with seed and params. Optionally pin kitVersion and require production.",
   simulate:
     "Run a seeded recipe. Use coastal settlement with years and seed for history.",
   validate: "Replay request and compare its optional digest.",
@@ -56,7 +56,7 @@ async function rpc({ id, method, params }) {
         ? params.protocolVersion
         : "2025-06-18",
       capabilities: { tools: {} },
-      serverInfo: { name: "nexusfactory", version: "1.0.0" },
+      serverInfo: { name: "nexusfactory", version: JSON.parse(readFileSync(new URL("../package.json", import.meta.url))).version },
     };
   else if (method === "ping") reply.result = {};
   else if (method === "tools/list")

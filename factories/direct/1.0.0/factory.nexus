@@ -1,0 +1,39 @@
+{
+  "id": "direct",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-direct",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-direct",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:7effddef243739322087dbe41ceadd4be5220bd9df261b7649dea61c46883709",
+    "identity": "sha256:eee50a1a3d3103316d0d897d2629cb1c1bc1b56c8536714c7cdc52d52f094411",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:6d938b5bcc900dcd28532c128a2257b81af6bc8fc11cae4c14b781edfeb4e5ff"
+}

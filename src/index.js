@@ -63,3 +63,6 @@ export { kit as footstepImpactKit, manifest as footstepImpactManifest } from "./
 
 export { escarpmentKit, caveKit, summitKit, switchbackKit, northernWorldKit, oldGrowthKit, northKits } from "./domains/factory/scene/terrain/kits/seeded-north-kit/index.js";
 export { createFactory, invoke, commands } from "./api/index.js";
+
+// Additive producer access. Existing generator-specific exports stay valid.
+export {catalog as producerCatalog, getDocument, getHistoryFor, executeDocument} from "./unified/index.js";

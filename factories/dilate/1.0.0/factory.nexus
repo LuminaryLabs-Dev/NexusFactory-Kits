@@ -1,0 +1,39 @@
+{
+  "id": "dilate",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-dilate",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-dilate",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:17f8aa77b94e553f29928f88512c1b2fbb1002bdcbc6551e2a8b559d97fd364f",
+    "identity": "sha256:df2dccf1a5cb03423fb0fc9a663b86e1a71dbad40e2073789f71ca8d84e3fabe",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:31cc5a6d29949203a701ea8376c1641676c18e0ac2ee7892fe7fecf172ff8789"
+}

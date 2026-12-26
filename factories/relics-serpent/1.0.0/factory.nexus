@@ -1,0 +1,39 @@
+{
+  "id": "relics-serpent",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-relics-serpent",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-relics-serpent",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:a62ee2a92fc53368c6d4f55338ea74ef6bb0055432204eddac6ba13dfaf9dfbf",
+    "identity": "sha256:18be26df6383b7ca22b5fa37e0708466354af361c41e2a9cf9b16fdfeddbdde2",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:45ba0e6be1d851b5b5fe3289c04c4b17614899f83ef76f1ffa04601e98532146"
+}

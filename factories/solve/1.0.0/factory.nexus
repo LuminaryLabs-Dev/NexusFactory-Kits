@@ -1,0 +1,39 @@
+{
+  "id": "solve",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-solve",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-solve",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:10443d09c27b8741542ec0772db677b4bd5494644c0cd9a73c4b97888b73e268",
+    "identity": "sha256:812574f2dc75b9eb68de1a25a9dd41e9c2eb9bd0f0f5addbfc612b693dd58c70",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:82992e817f072a5e2811ab3c73794b87b6ce44796d33adc567b68a6485c66a06"
+}

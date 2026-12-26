@@ -1,0 +1,39 @@
+{
+  "id": "factory-object-vehicle-kestrel-seat",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-object-vehicle-kestrel-seat",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-object-vehicle-kestrel-seat",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:4ee0948a35df82bf796df54eafc8abf12c6ca464bfe50b749607d4a839e51e31",
+    "identity": "sha256:73f271f271a44e75ced0e453cd5fdca4cd91823640dbeb724048285e0a38f028",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:d499c663b0d139ac3d35828ab7c7130610b67c6ce912240107c4265c25c02f39"
+}

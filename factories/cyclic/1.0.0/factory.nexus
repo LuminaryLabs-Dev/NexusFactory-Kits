@@ -1,0 +1,39 @@
+{
+  "id": "cyclic",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-cyclic",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-cyclic",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:304bef3a19e84adcb122e896840c54e8735521f0b6e125dbedaee645620c92d7",
+    "identity": "sha256:5f465512695dfc397004ac8ec7bb719f1e71c0c2deecb82e4472db9dfd69d61f",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:0656236e5013400601733e2a914dde98d8a8e49133acd826d77b4a2f9ab3b857"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "part-cylinder",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-part-cylinder",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-part-cylinder",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:66081f44d6058d2993246e2352d24d6358a113312e2538ce31aa54c37a0a2584",
+    "identity": "sha256:3eda376353300fcf6ee7e4c1003aa80f89e962ec194ca7ff187d435f835ab5c4",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:76af9372673411682de4fd4fa4f2a709ecfb23a9bdde28ae1c52553fd56d3394"
+}

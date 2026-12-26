@@ -1,0 +1,39 @@
+{
+  "id": "tour",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-tour",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-tour",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:55c713914c2005fee7746e4d50c085899de357699c9ece977c433c9825de96d6",
+    "identity": "sha256:6f8db7b214ca8093bbc01755469e6455d68f7ac10524033ce4063d1621d1a6aa",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:549fdcdb39f6acb3c865824c980d5ab67dfa6742dd8a6424aece02e47f7d7a4a"
+}

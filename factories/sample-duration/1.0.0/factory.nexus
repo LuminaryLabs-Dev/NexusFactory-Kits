@@ -1,0 +1,39 @@
+{
+  "id": "sample-duration",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-sample-duration",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-sample-duration",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:27549a58ee59465a442c35ace1d06f59f43af2d84060fb1158c9f900e6772dcd",
+    "identity": "sha256:34399aa12afad0d4245150295fd1bdb22af096ab01a72275044c1e5314e10ad8",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:be167bb71ada194db0590872fbe56d9739a203a826d8654eb1ce9f43cf5519b5"
+}

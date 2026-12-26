@@ -1,5 +1,10 @@
 # Validation
 
+## Unified 0.3.0 checkpoint
+
+Follow [the release evidence](../evidence/0.3.0/README.md) for package replay, API compatibility, technical review, runtime limits and recovery. Run `npm run unified:check` for full migration proofs. `npm run validate` includes snapshot drift detection and the everyday reconstruction test.
+
+
 ## Portable 0.2.0 checkpoint
 
 The starting revisions were Kits `4334d1f2e72a21c606773a9819ac9bf925545767` and Studio `62691d48c87a647cded3a51b2f7de757b41b5057`. The baseline had 156 passing Kits tests and 41 passing Studio tests with one optional XR test skipped. The final registry has 45 domains and 1,069 kits. Its integrity is `sha256:1ff61639a2c0bdc4c6c0da3c8dab606cc71e4c720e729ec421ea35240f57abe6`.

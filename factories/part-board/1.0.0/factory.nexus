@@ -1,0 +1,39 @@
+{
+  "id": "part-board",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-part-board",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-part-board",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:577550cc564383041910262b2c984de7649aa1716a3e85a80de39a39cf791aed",
+    "identity": "sha256:30ca9ff03bafedc82f91ef6d52db23483a40c45a3b80a2bd30866179ecf966f4",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:08d88b79d8b31a66d67ce2478c804037481c67b38627004c1f687bfca3cddd53"
+}

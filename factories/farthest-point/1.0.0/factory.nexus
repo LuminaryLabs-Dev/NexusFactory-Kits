@@ -1,0 +1,39 @@
+{
+  "id": "farthest-point",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-farthest-point",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-farthest-point",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:f5aaa2918e32ef4625452933b0038cad9d4decd4039eeb5b5bdd7a1ce100c34d",
+    "identity": "sha256:6ade774b4ecb12577f4456cefb99faa4bcf067e06831c3d384559467d1a1e566",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:9c4d83576b7d007133f21ed345760a438aa7d3e3fc0a24ba5b405251ec0c3e27"
+}

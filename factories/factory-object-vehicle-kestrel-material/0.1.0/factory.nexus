@@ -1,0 +1,39 @@
+{
+  "id": "factory-object-vehicle-kestrel-material",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-object-vehicle-kestrel-material",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-object-vehicle-kestrel-material",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:97e54e5ad75c939070948cd6420bb8d995d08c93080133afee4f06cd31b1911a",
+    "identity": "sha256:a9246b26189a3d71b5e0a884189a4ad10c4cbb79fc5b90c591f22ab15dbee1b7",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:79708062b09309c487d7de94276e50550d20964f442b8789ad2efebcd9432576"
+}

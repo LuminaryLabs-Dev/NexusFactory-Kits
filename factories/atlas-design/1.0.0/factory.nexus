@@ -1,0 +1,39 @@
+{
+  "id": "atlas-design",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-atlas-design",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-atlas-design",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:d83875d9ab8e86a86250a9effa76484d51209971305cc9fd5c142899e6030ec5",
+    "identity": "sha256:c775009845af880033418b69b1ad3a3c469d5ee2f4a29579d8ad34abdd5b273d",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:600192c3be560b9ad249e17759c2b0d1cf109d8b069df86ca27220a3b15c9dc2"
+}

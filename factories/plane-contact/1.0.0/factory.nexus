@@ -1,0 +1,39 @@
+{
+  "id": "plane-contact",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-plane-contact",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-plane-contact",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:ad75456d7d0a04cd7eecfc80cf04a7e8e9614d37334a070d14e1954e1503cada",
+    "identity": "sha256:6b570065ad2f3604fb48f9efe0bf604684bbe04c26f849ba4f28c6e492e6bf6f",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:1b29e646de598d13598949cdda618cb9db63898ce0bb1c8c5adf0b984eb141eb"
+}

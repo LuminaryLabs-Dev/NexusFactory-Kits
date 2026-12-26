@@ -1,0 +1,39 @@
+{
+  "id": "prim-xy",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-prim-xy",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-prim-xy",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:1fd9c3df41f8256c1b3096250714fcc775d8626d9ec702555178b126d515d0d1",
+    "identity": "sha256:ba5479e72541dcebbd50107e848f053da63eb520b4697218be2e154932305d64",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:15e60ab30d1aa5237e6c9ac76f8b95a803650e50429e7c7b7c60b03765087c2c"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "durations",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-durations",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-durations",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:2fdb662366e5ec2d12204f5f100d225f97e84d4c98190b82b6a45b240c8587c9",
+    "identity": "sha256:92d16d4dd771a0d2dd7cdacfd2bafafd83f0420ed06045ee8f11ae7d740894ad",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:f3e23dcce8125328cfa1f8b04b0c7644eccbba0581c761748c97955134763c87"
+}

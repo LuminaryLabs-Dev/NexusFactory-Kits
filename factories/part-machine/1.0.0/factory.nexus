@@ -1,0 +1,39 @@
+{
+  "id": "part-machine",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-part-machine",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-part-machine",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:491a65e4c79f6fc2ce100ca2f88fd2b879bfbc27d5d04b6a3bbb07568f127c09",
+    "identity": "sha256:751569dd8aca32e2753b49bff909199b8721fb473195b8c7bad45d0aec356a27",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:87ccd34ea08b6ab85c9300837ad8ff8eb452656b4b9259eee857f7292621ab36"
+}

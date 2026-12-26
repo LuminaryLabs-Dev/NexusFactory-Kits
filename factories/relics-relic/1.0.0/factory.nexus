@@ -1,0 +1,39 @@
+{
+  "id": "relics-relic",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-relics-relic",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-relics-relic",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:27ad3eab9cd744895252211e418c76a5b911f004c19121b3b3478f53db71bf75",
+    "identity": "sha256:f551f11b963b42818ed073e45a983d447f61af802e585dae6e0e145b90f887d5",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:59e99ebf03eab500c1e75794c8720b05c7c987150dde2b108eb072795fe32612"
+}

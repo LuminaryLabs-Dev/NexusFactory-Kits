@@ -1,0 +1,39 @@
+{
+  "id": "part-pot",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-part-pot",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-part-pot",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:634ccb0f08d04897d2480092d070deb79d8c88d66200142c68475e464b16ba0a",
+    "identity": "sha256:5ea1a7a6c6a0222db4c85a6bf76918d117c519f8b34b83f35ba4adddbf00e7ca",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:f48a8ff3bb4326319ac43842669672613f6913c19e08907d708db5be7deeaaf6"
+}

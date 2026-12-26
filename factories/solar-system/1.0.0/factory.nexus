@@ -1,0 +1,39 @@
+{
+  "id": "solar-system",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-solar-system",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-solar-system",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:79ec205b907d4a5b086e5b593ffddeb14643375a5b42efdc2506053b1454727b",
+    "identity": "sha256:c2fd2cfe27806c6b19070a4a3a4c779a15b670c74897c524489cf05e5801ee10",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:06c64701de933037320bb98ca470409543aa94131ffd840cf1047aeb54ef4f1f"
+}

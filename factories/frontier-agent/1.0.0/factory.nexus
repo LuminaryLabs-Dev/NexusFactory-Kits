@@ -1,0 +1,39 @@
+{
+  "id": "frontier-agent",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-frontier-agent",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-frontier-agent",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:bdd59098f793a739ef380be8b493223af1058259659738f90ce768a7cf3080cd",
+    "identity": "sha256:6d9b498f69a0f2ad184b03ad7c5a07a3e6c4d7781b70d7135a9989cdc47992dc",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:16a680b1c162cfdeef72fbe5ae2fabe54099f4d29e0ae4481c452c980b9cbc02"
+}

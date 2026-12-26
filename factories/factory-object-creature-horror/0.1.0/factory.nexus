@@ -1,0 +1,39 @@
+{
+  "id": "factory-object-creature-horror",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-object-creature-horror",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-object-creature-horror",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:2ddda40be5117cd6c33c3b5c67b06213c600c70cf2adc94287f333f0c4e90f0a",
+    "identity": "sha256:cafa0b19a9e1bf0e95b6c65994a872368a3e29dd27a8b84a613b142337d93541",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:745ec263da8908799a0eba5dd47e7d9ab1532a4cd61ec502775cb4866787f339"
+}

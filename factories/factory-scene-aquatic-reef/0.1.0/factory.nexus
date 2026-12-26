@@ -1,0 +1,39 @@
+{
+  "id": "factory-scene-aquatic-reef",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-scene-aquatic-reef",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-scene-aquatic-reef",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:ee4dac285de0f5e2596a0f6066cf733aa24387d694b0e41301c1454afc1a5e32",
+    "identity": "sha256:b8207b048ef987e4969a2a96ad19b0b73f4073fa62f72960e07d8897d5bd4fe6",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:b724b25df5f384897ef5f9fc9937a67a5244b4e27dc15e63bc701260e17340f0"
+}

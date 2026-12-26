@@ -1,0 +1,39 @@
+{
+  "id": "multi-start",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-multi-start",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-multi-start",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:24aee04873386ad8f1b0645b4322de1feeb3d5fd8a3681626d0455b612fda035",
+    "identity": "sha256:c5f44d00cdbe5d0f2ffe44cda212512732b85c327648ff4348edb45896d066e2",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:f18b7144cf1d3c1dd10b3fceb960159cb0ca0ac6014163070992749bc5ad36df"
+}

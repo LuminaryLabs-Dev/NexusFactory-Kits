@@ -1,0 +1,39 @@
+{
+  "id": "factory-environment-reef",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-environment-reef",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-environment-reef",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:311150134a8d893be66e11326c5beb86834ddf816e8686663ab4e51651d12a03",
+    "identity": "sha256:8df7d079dbbc895ed913b0e915a890112a2a54ed8034803dc921279ad7b97464",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:1a0765db35c4a67b3b631f75033af2970e8356bb82a8f5dfcaa8d452b6f7322f"
+}

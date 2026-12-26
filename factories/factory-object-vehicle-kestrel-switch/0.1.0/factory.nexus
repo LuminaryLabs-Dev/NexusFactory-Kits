@@ -1,0 +1,39 @@
+{
+  "id": "factory-object-vehicle-kestrel-switch",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-object-vehicle-kestrel-switch",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-object-vehicle-kestrel-switch",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:2ec0f467ab3a194663ba478fea86b3d4546ffb7334e0c0716d593937d9c9a749",
+    "identity": "sha256:fc472cae5265688a553ef15f2619c56703814ca469c9208131040efceb5429d0",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:ac7447b896294e4e74a7922692d1409a6c6f2127ab99220784212950cfbe8405"
+}

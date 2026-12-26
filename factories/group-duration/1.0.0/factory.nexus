@@ -1,0 +1,39 @@
+{
+  "id": "group-duration",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-group-duration",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-group-duration",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:c390378a29f4df1348a1e47b04d7f621c71e784bf2e3ec12584d7131de74f790",
+    "identity": "sha256:53fce6b3f9db66b43e4f1540b6999a935bac08173014d6c6483d119839358b22",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:79df6f16dd12a4c0433d082256026426520ae7a9d9f8fd0432bd9b8df4103fc0"
+}

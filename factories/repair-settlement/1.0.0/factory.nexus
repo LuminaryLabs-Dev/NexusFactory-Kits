@@ -1,0 +1,44 @@
+{
+  "id": "repair-settlement",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-repair-settlement",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-repair-settlement",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:46da454171fa88b1faad5fc2c9e6a090e9696245740a962aa30d1057b30ba297",
+    "identity": "sha256:9a4248abd803a813bd24438c841f4eebe9ca09b133501dbbc8cfd73dc74e9ce9",
+    "dependencies": [
+      {
+        "id": "coastal-settlement",
+        "pin": "sha256:3cffda37c21f172eddecdcfcb8baa134d6c9c3fa0b0fdd5c8a032b34acb6549a"
+      }
+    ]
+  },
+  "fingerprint": "sha256:db7853a89d265bee75a392aad6b1c00270a1f20000e4eaf27e619547832dc28a"
+}

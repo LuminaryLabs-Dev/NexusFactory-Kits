@@ -28,6 +28,8 @@ NexusFactory-Studio is the linked generic consumer. It owns registry loading, co
 
 ## Derived and generated paths
 
+- `src/native.js` retains the 49 source registrations. `src/unified/` contains contracts, workflows, generated pins, technical proof and separate acceptance decisions. `scripts/build-unified.mjs` refreshes the provider inventory and reuse decisions in `evidence/0.3.0/`. `scripts/audit-unified.mjs --save` refreshes the release audit.
+
 - `npm run registry:build` refreshes `src/portable/sources.js` and `src/portable/entries.js`, then generates `registry.json` from `src/catalog.js`.
 - `factories/` contains immutable versioned documents. `evidence/0.2.0/` records the reviewed release.
 - `src/portable/` and `plugins/nexus-factory-kit/` own the adapter, lifecycle, inventory and CLI guidance.
@@ -46,6 +48,7 @@ CHANGELOG.md
 docs/architecture.md
 docs/development.md
 docs/portable.md
+docs/unified.md
 docs/generator-catalog.md
 docs/kit-contract.md
 docs/known-issues.md

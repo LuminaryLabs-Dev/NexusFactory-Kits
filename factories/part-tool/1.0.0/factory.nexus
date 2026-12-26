@@ -1,0 +1,39 @@
+{
+  "id": "part-tool",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-part-tool",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-part-tool",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:2c4b8060512e8d6856c585ee18dd1cc11e3e56ad2dd1c7b22eacb950250af70e",
+    "identity": "sha256:a31f0fe84ca6e100b42e0713de334bccdf16ef69a1f0ed8475af134229c86d81",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:1e2524ff3a6340faf272f59712cd86607b746a346b1a9876c37b562acedf1bc0"
+}

@@ -1,5 +1,10 @@
 # Agent Maintenance Change Log
 
+## 0.3.0 • Producer migration
+
+Kept existing APIs and added provider-backed documents and structured recipes. Studio consumes one pinned registry. Source qualification, signed-off technical decisions and the migration inventory are separate. See [evidence](../evidence/0.3.0/README.md) and [the workflow](../docs/unified.md).
+
+
 ## 0.2.0 • Portable factory library
 
 Main-only delivery keeps the JavaScript API and old catalog intact. Added portable sources, stages, version snapshots, the plugin, matched views and review records. The first layout pass exposed detached details and similar profiles. Revised fits and distinct constructions before accepting static props. [Validation](../docs/validation.md) records the baseline, results and scope limits. Use [the release workflow](../docs/portable.md) for changes to the approved versions.

@@ -1,0 +1,39 @@
+{
+  "id": "z-score",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-z-score",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-z-score",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:ce1cbde373d76f51bc3e7344c0212da1e7163905472e2fa082fd7c9c64a9ad35",
+    "identity": "sha256:463a99c6cc9b9087d1efd191e9d6db8c8d0128ba7da5cdca316ff8fc28c15c08",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:8f1131c4d76f8cc401b89d3b291de34ec934e4db7f8fdd0d031445cf0ea7b7b8"
+}

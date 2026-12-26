@@ -1,0 +1,39 @@
+{
+  "id": "triceratops-mesh-editor",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-triceratops-mesh-editor",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-triceratops-mesh-editor",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:c491b6b5c60e60af1de475bdfa3b26aaa87ff99fcb31cf36c90238def12b4475",
+    "identity": "sha256:ea4fb2430a8f9f8a904004e04595e5cccb5f8db93ddd85685c8b990d81d5fd6f",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:581c09daab389e70d0b57bc028cb545420193d556e5ff8b768668d2f28e724ce"
+}

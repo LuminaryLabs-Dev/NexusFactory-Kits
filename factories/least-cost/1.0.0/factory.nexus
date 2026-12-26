@@ -1,0 +1,39 @@
+{
+  "id": "least-cost",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-least-cost",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-least-cost",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:f7820e9e76e306acd70373a524344442167ce6ad7724da2eed6894660c0cabeb",
+    "identity": "sha256:da0bb781305b9e8a65bdb0cedbb610c29f9ff4e9d16d831b629f48e6ae1f1091",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:d2b2a96aa6a1f39e108a864164ff16acc6a19e7886234fe061333eefae449ccc"
+}

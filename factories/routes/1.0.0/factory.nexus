@@ -1,0 +1,39 @@
+{
+  "id": "routes",
+  "version": "1.0.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-routes",
+      "version": "1.0.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-routes",
+      "version": "1.0.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:e4a88d5bab87d67464e7dee10a9fc8fbded3adcb24e09f2652eeb855f9e2f2aa",
+    "identity": "sha256:f8bfd0679f197961d749418d2e22fae83e5cbd16bdfe31db691c69f08422b2d3",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:47f1adfc98d236a9908345b23dfb5eb5ac91423e941a354d1141763fd9253b8e"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "factory-object-vehicle-kestrel-gauge",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-object-vehicle-kestrel-gauge",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-object-vehicle-kestrel-gauge",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:96d076db3c669e9bc4748257b79eeba4e8caeeba2b8ac3cf8628951d7464ba04",
+    "identity": "sha256:d7e2e94d7c9de41d0c60869a3ab068428e836933b509562459e47db0443cb6ed",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:8a821770b966f1cf867e15617dbf3b78ac3c99e978a62770154730b3c3eedbcd"
+}

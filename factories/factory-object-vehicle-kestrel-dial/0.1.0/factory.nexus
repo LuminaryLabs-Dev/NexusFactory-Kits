@@ -1,0 +1,39 @@
+{
+  "id": "factory-object-vehicle-kestrel-dial",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-object-vehicle-kestrel-dial",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-object-vehicle-kestrel-dial",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:3cb539635b5c9fe5900fca79c2447a7bf1e82d9019102cfd2945aedac10830d5",
+    "identity": "sha256:b65b24b59cd5a56f0a388cf01309099c3602968e79bb84841ef51201afc9e20c",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:d05f8c32be6c25501795e5507ecbad54d274faae5d18ae85e8ca0e1ce5cfa7f8"
+}

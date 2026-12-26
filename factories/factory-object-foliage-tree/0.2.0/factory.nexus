@@ -1,0 +1,39 @@
+{
+  "id": "factory-object-foliage-tree",
+  "version": "0.2.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-object-foliage-tree",
+      "version": "0.2.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-object-foliage-tree",
+      "version": "0.2.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:ec5c95b57c6ae62d6dabc494e936ed912d98c1ea1f47355a900dbca0ba1792dd",
+    "identity": "sha256:ff20fea03e98f88daf56163556e18cad9fdc58633c2b9e69b642533dc6c91415",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:0aeb3caff0080f71c1c19dbb2461fba2a5f931fe351289ad32d257ed2f213fa1"
+}

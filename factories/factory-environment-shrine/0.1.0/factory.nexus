@@ -1,0 +1,39 @@
+{
+  "id": "factory-environment-shrine",
+  "version": "0.1.0",
+  "kind": "producer",
+  "inputs": {
+    "request": "object"
+  },
+  "outputs": {
+    "result": "object"
+  },
+  "steps": [
+    {
+      "id": "generate",
+      "use": "supply-factory-environment-shrine",
+      "version": "0.1.0",
+      "bind": {
+        "request": "input.request"
+      }
+    },
+    {
+      "id": "check",
+      "use": "check-factory-environment-shrine",
+      "version": "0.1.0",
+      "bind": {
+        "result": "generate.result"
+      }
+    }
+  ],
+  "publish": {
+    "result": "check.result"
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "provider": "sha256:316f80a75d1156508d287b4a77ff98ce9e3fb821bf29b4f5d7a36cf443c20be5",
+    "identity": "sha256:e6ffddabd68a7fd1bd69e22c731aa9c74ead28fd56414d352c86f2205b3fad85",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:279660976ecc18770718129108d3e42aa85c2460321bd6fadb70b56e8c5baee9"
+}
