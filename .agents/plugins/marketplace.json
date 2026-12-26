@@ -1,0 +1,20 @@
+{
+  "name": "luminary-nexusfactory",
+  "interface": {
+    "displayName": "Luminary Labs NexusFactory"
+  },
+  "plugins": [
+    {
+      "name": "nexus-factory-kit",
+      "source": {
+        "source": "local",
+        "path": "./plugins/nexus-factory-kit"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

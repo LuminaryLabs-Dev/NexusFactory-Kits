@@ -1,0 +1,79 @@
+{
+  "kind": "producer",
+  "id": "everyday-pedal-bin",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-cylinder",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-lid",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "part-base",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    },
+    {
+      "id": "p3",
+      "use": "shape-grip",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p2.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p3.state"
+  },
+  "design": {
+    "id": "everyday-pedal-bin",
+    "title": "Pedal bin",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Cleaning and laundry",
+    "dimensions": [
+      29,
+      43,
+      29
+    ],
+    "forms": [
+      "cylinder",
+      "lid",
+      "base",
+      "grip"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-base",
+        "version": "1.0.0",
+        "digest": "sha256:4321b5634ddc8e2fee7c1953ef207b693dce687fcf86a829b188ebecfec0bac7"
+      }
+    ]
+  },
+  "fingerprint": "sha256:01a9f3beb44fc078d6adc7458cc2b0cd061e0089b517e3677ad125d37b6ee9c3"
+}

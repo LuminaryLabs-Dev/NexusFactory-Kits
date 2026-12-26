@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-dice-cup",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-shell",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-ringfoot",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-pips-3_fit_49_19_13_0_42_46",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-dice-cup",
+    "title": "Dice cup",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Toys, games and hobbies",
+    "dimensions": [
+      9,
+      11,
+      9
+    ],
+    "forms": [
+      "bin",
+      "ringfoot",
+      "pips:3@49,19,13,0,42,46"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-shell",
+        "version": "1.0.0",
+        "digest": "sha256:4321f2e5cb2c54ccbbb52c421dab43f5ea94e3e8fac77db78ef09eb597d5403d"
+      }
+    ]
+  },
+  "fingerprint": "sha256:4832a9b04dc858a8541dbd11cb2785747c2764ee6af57c8ac364b62fb369f01c"
+}

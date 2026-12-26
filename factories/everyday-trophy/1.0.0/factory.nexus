@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-trophy",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-dish",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-sidehandles",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-stem",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-trophy",
+    "title": "Trophy",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Decorative objects",
+    "dimensions": [
+      18,
+      30,
+      13
+    ],
+    "forms": [
+      "dish",
+      "sidehandles",
+      "stem"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:1965fd5945e21da20ec4cdc44b0adc49aeb5f915d64bb22a1556fbfd1383cb3a"
+}

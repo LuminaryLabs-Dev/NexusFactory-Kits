@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-nightlight",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-globe",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-wallmount_fit_48_52_16_0_28_-37",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-nightlight",
+    "title": "Nightlight",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Lighting",
+    "dimensions": [
+      9,
+      12,
+      7
+    ],
+    "forms": [
+      "globe",
+      "wallmount@48,52,16,0,28,-37"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:141a50893da6a46159871a8685f82dd2bdcae456e57d1d0ae7b4f5bde7d2b7d8"
+}

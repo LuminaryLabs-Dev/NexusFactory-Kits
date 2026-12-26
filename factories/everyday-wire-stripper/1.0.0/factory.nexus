@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-wire-stripper",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-grips",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-jaw",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-claws_fit_36_24_9_0_66",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-wire-stripper",
+    "title": "Wire stripper",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Hand tools and workshop gear",
+    "dimensions": [
+      8,
+      19,
+      2
+    ],
+    "forms": [
+      "grips",
+      "jaw",
+      "claws@36,24,9,0,66"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:630fb23628c68b166bd2e42c61b84e20807db15642b4c65d93ea662712c3b67c"
+}

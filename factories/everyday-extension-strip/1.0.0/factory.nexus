@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-extension-strip",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-machine",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-keypad-2_fit_62_86_7_0_7_46",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-dial_fit_16_7_6_0_86_47",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-extension-strip",
+    "title": "Extension strip",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Electronics and peripherals",
+    "dimensions": [
+      7,
+      36,
+      4
+    ],
+    "forms": [
+      "machine",
+      "keypad:2@62,86,7,0,7,46",
+      "dial@16,7,6,0,86,47"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:a0fef55f6f45b24956dca6aa3c6c6c30a848ed98cc2f956287967e5649b21442"
+}

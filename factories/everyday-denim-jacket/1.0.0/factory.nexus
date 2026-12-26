@@ -1,0 +1,73 @@
+{
+  "kind": "producer",
+  "id": "everyday-denim-jacket",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-shirt-8",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-collar",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-buttonsline-5",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    },
+    {
+      "id": "p3",
+      "use": "shape-belt",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p2.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p3.state"
+  },
+  "design": {
+    "id": "everyday-denim-jacket",
+    "title": "Denim jacket",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Clothing and footwear",
+    "dimensions": [
+      90,
+      65,
+      15
+    ],
+    "forms": [
+      "shirt:8",
+      "collar",
+      "buttonsline:5",
+      "belt"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:6b6119d3ed17d8648150b73f5f804b3d0ccba655c3fd412c9948cdc1010a4d09"
+}

@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-ceramic-cat",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-animal",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-tail",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-ceramic-cat",
+    "title": "Ceramic cat",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Decorative objects",
+    "dimensions": [
+      17,
+      26,
+      15
+    ],
+    "forms": [
+      "animal",
+      "tail"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:7d763437bf96ba9ae8c993cd6ad1fedc708e781a2e5249042c68002a3561606e"
+}

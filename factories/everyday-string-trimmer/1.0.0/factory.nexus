@@ -1,0 +1,73 @@
+{
+  "kind": "producer",
+  "id": "everyday-string-trimmer",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-shaft_fit_9_100_12",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-motor_fit_41_33_43_0_71",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-handlebars_fit_87_15_14_0_55",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    },
+    {
+      "id": "p3",
+      "use": "shape-roundtop_fit_53_6_51",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p2.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p3.state"
+  },
+  "design": {
+    "id": "everyday-string-trimmer",
+    "title": "String trimmer",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Gardening equipment",
+    "dimensions": [
+      36,
+      154,
+      31
+    ],
+    "forms": [
+      "shaft@9,100,12",
+      "motor@41,33,43,0,71",
+      "handlebars@87,15,14,0,55",
+      "roundtop@53,6,51"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:adeea05c583986c2a42bf7bfd564a64c1ece84e3123a204fcfe445125b8551a7"
+}

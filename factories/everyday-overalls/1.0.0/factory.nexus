@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-overalls",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-trouser",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-tabs-2_fit_82_72_22_0_93",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-pockets-1_fit_53_24_8_0_65_29",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-overalls",
+    "title": "Overalls",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Clothing and footwear",
+    "dimensions": [
+      54,
+      145,
+      19
+    ],
+    "forms": [
+      "trouser",
+      "tabs:2@82,72,22,0,93",
+      "pockets:1@53,24,8,0,65,29"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:836991692e9d9d65137a44c6c315d2a3fd120428357cc7d64944bb67309964c3"
+}

@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-bedspread",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-woven-panel",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-quilt-7",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-fringe",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-bedspread",
+    "title": "Bedspread",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Household textiles",
+    "dimensions": [
+      199,
+      9,
+      210
+    ],
+    "forms": [
+      "fabric",
+      "quilt:7",
+      "fringe"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-woven-panel",
+        "version": "1.0.0",
+        "digest": "sha256:78f382281dcf7d6ecb1bdca417db92bdaa5ee24922ce827564e9b75e1508aa19"
+      }
+    ]
+  },
+  "fingerprint": "sha256:52fe93176006e765019b04e241494766b7428eae332e1b95cab283553e18fc03"
+}

@@ -1,0 +1,52 @@
+{
+  "kind": "producer",
+  "id": "everyday-bracelet",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-rim",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p0.state"
+  },
+  "design": {
+    "id": "everyday-bracelet",
+    "title": "Bracelet",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Personal accessories",
+    "dimensions": [
+      8,
+      2,
+      8
+    ],
+    "forms": [
+      "ring"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-rim",
+        "version": "1.0.0",
+        "digest": "sha256:0f6aa0d4ea19b74ab5ccb8ed1397820747c83cb3af8a44e270c5a24b97eaf149"
+      }
+    ]
+  },
+  "fingerprint": "sha256:d817a5d2f195c7f43d85ac97edce36acccf69af8b9ff9849129e30ffe4498b5a"
+}

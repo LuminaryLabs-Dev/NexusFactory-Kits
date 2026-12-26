@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-compass",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-clock",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-star-4_fit_49_52_5_0_24_21",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-compass",
+    "title": "Compass",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Personal accessories",
+    "dimensions": [
+      7,
+      8,
+      2
+    ],
+    "forms": [
+      "clock",
+      "star:4@49,52,5,0,24,21"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:58ddad09ee8216fa1a8e64f04c1b0736bf642de299948590e55eca58b5de2033"
+}

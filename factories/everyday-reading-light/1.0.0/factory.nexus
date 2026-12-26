@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-reading-light",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-joint",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-light",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-shade",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-reading-light",
+    "title": "Reading light",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Lighting",
+    "dimensions": [
+      20,
+      43,
+      32
+    ],
+    "forms": [
+      "joint",
+      "light",
+      "shade"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:fec9d8a0d1504bbd1f2180b11a34ca37c1fc25eced70c4f79bba6110171ee2cc"
+}

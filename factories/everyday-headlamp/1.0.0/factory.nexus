@@ -1,0 +1,61 @@
+{
+  "kind": "producer",
+  "id": "everyday-headlamp",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-rim",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-lens",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-headlamp",
+    "title": "Headlamp",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Lighting",
+    "dimensions": [
+      19,
+      7,
+      18
+    ],
+    "forms": [
+      "ring",
+      "lens"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-rim",
+        "version": "1.0.0",
+        "digest": "sha256:0f6aa0d4ea19b74ab5ccb8ed1397820747c83cb3af8a44e270c5a24b97eaf149"
+      }
+    ]
+  },
+  "fingerprint": "sha256:980b69a18ef33a78f822743acd4513a7a719e9cffad3d83b42ede74873026015"
+}

@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-thermostat",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-machine",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-display",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-dial_fit_39_37_13_0_18_46",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-thermostat",
+    "title": "Thermostat",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Architectural hardware",
+    "dimensions": [
+      12,
+      9,
+      4
+    ],
+    "forms": [
+      "machine",
+      "display",
+      "dial@39,37,13,0,18,46"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:0c4b3b35a8cdda196cd0fc817c822246e92d0414eea914e6e4f84695c274e3ba"
+}

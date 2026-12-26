@@ -1,0 +1,52 @@
+{
+  "kind": "producer",
+  "id": "everyday-wooden-block",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-panel",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p0.state"
+  },
+  "design": {
+    "id": "everyday-wooden-block",
+    "title": "Wooden block",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Toys, games and hobbies",
+    "dimensions": [
+      5,
+      5,
+      5
+    ],
+    "forms": [
+      "panel"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-panel",
+        "version": "1.0.0",
+        "digest": "sha256:a51d4621008f6406b4f9858a885e5480c3ce84410b49456993c31f39411084e1"
+      }
+    ]
+  },
+  "fingerprint": "sha256:9670a208a4597f18886e37481edadb6b08929121f1a6e56008c6b28e47d90f6a"
+}

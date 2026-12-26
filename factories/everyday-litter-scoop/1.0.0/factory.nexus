@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-litter-scoop",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-tool",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-spade",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-grate-6_fit_54_24_14_0_69",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-litter-scoop",
+    "title": "Litter scoop",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Pet care",
+    "dimensions": [
+      13,
+      31,
+      5
+    ],
+    "forms": [
+      "tool",
+      "spade",
+      "grate:6@54,24,14,0,69"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:39fb3725ef5c996a4f7ce2830fe385b91e529e10b74f78414d0f63d361d553f5"
+}

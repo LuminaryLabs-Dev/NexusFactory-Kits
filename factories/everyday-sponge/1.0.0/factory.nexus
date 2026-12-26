@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-sponge",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-panel_fit_91_74_91",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-pillow_fit_93_53_88_0_54",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-sponge",
+    "title": "Sponge",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Cleaning and laundry",
+    "dimensions": [
+      11,
+      4,
+      8
+    ],
+    "forms": [
+      "panel@91,74,91",
+      "pillow@93,53,88,0,54"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:8a52546a392b5874589484bf1e32eb16763eb190a3104fc3bcdc7723a058cea8"
+}

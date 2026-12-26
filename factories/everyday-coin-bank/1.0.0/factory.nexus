@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-coin-bank",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-cylinder",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-slots-1",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-coin-bank",
+    "title": "Coin bank",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Storage and organization",
+    "dimensions": [
+      14,
+      17,
+      12
+    ],
+    "forms": [
+      "cylinder",
+      "slots:1"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:f7b56c3df537efdfb2b90603bdd64ba9a73c11c3ffd5c43563c7eaa23a32c3a2"
+}

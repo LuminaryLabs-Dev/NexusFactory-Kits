@@ -1,0 +1,84 @@
+{
+  "kind": "producer",
+  "id": "everyday-salad-spinner",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-shell",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-lid",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "part-knob",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    },
+    {
+      "id": "p3",
+      "use": "shape-ripple-6_fit_102_76_101_0_9",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p2.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p3.state"
+  },
+  "design": {
+    "id": "everyday-salad-spinner",
+    "title": "Salad spinner",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Kitchen and dining",
+    "family": "Food preparation tools",
+    "dimensions": [
+      27,
+      19,
+      27
+    ],
+    "forms": [
+      "bin",
+      "lid",
+      "knob",
+      "ripple:6@102,76,101,0,9"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-shell",
+        "version": "1.0.0",
+        "digest": "sha256:4321f2e5cb2c54ccbbb52c421dab43f5ea94e3e8fac77db78ef09eb597d5403d"
+      },
+      {
+        "id": "part-knob",
+        "version": "1.0.0",
+        "digest": "sha256:2f04e8e2bdfac1acdd4e3bd06e75bf8bd4f93a855490d5112b56ffcaaf4ccdc5"
+      }
+    ]
+  },
+  "fingerprint": "sha256:089bfd59dc0a51991d6c0c6aa89bd748418eac2a7247fc6b8f1d88d4de4610ac"
+}

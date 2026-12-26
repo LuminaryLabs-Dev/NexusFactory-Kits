@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-ice-cream-carton",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-tapered-container",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-lid",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-label_fit_43_34_8_0_26_41",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-ice-cream-carton",
+    "title": "Ice cream carton",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Kitchen and dining",
+    "family": "Food and beverage packaging",
+    "dimensions": [
+      12,
+      13,
+      12
+    ],
+    "forms": [
+      "tub",
+      "lid",
+      "label@43,34,8,0,26,41"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-tapered-container",
+        "version": "1.0.0",
+        "digest": "sha256:e3403447ac026cdafd699bd05f4dde591dccd0a3a578a74e9ed4262ec3bd3909"
+      }
+    ]
+  },
+  "fingerprint": "sha256:3c100b39534510df77ba7edbe766f83803a97972a9332e65cc4d73708a012af3"
+}

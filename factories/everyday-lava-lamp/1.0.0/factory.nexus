@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-lava-lamp",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-cylinder_fit_55_21_56",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-rounded_fit_63_68_62_0_12_0_3",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-cone_fit_53_24_54_0_71",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-lava-lamp",
+    "title": "Lava lamp",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Lighting",
+    "dimensions": [
+      13,
+      39,
+      13
+    ],
+    "forms": [
+      "cylinder@55,21,56",
+      "rounded@63,68,62,0,12,0,3",
+      "cone@53,24,54,0,71"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:a40817577752cf70dba7c0b3acb07c7efd93ae066b16bb879ac0fb67353bdb4e"
+}

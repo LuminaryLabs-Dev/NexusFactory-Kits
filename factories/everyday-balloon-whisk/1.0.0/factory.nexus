@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-balloon-whisk",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-tool",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-whisk-5",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-balloon-whisk",
+    "title": "Balloon whisk",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Kitchen and dining",
+    "family": "Food preparation tools",
+    "dimensions": [
+      8,
+      31,
+      8
+    ],
+    "forms": [
+      "tool",
+      "whisk:5"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:d434dda0e205a7905e1b79426a45bc9cbf51d65fc1b7df98e18abc9c61ea55e6"
+}

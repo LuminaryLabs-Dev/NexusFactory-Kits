@@ -1,0 +1,73 @@
+{
+  "kind": "producer",
+  "id": "everyday-coping-saw",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-frame_fit_97_54_13_0_43",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-rail_fit_96_5_8_0_43_0_2",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-shaft_fit_13_59_14_-44_-8",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    },
+    {
+      "id": "p3",
+      "use": "shape-teeth-12_fit_79_9_12_0_39",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p2.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p3.state"
+  },
+  "design": {
+    "id": "everyday-coping-saw",
+    "title": "Coping saw",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Hand tools and workshop gear",
+    "dimensions": [
+      33,
+      18,
+      3
+    ],
+    "forms": [
+      "frame@97,54,13,0,43",
+      "rail@96,5,8,0,43,0,2",
+      "shaft@13,59,14,-44,-8",
+      "teeth:12@79,9,12,0,39"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:28df4873efda2f82a128953ad0c3310dc95967ce4c34f6a1e8ae0ba15a9fbb7f"
+}

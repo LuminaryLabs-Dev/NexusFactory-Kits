@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-ottoman",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-pillow_fit_100_43_98_0_30",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-cylinder_fit_87_36_86",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-feet_fit_53_11_51_0_-5",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-ottoman",
+    "title": "Ottoman",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Furniture",
+    "dimensions": [
+      68,
+      45,
+      56
+    ],
+    "forms": [
+      "pillow@100,43,98,0,30",
+      "cylinder@87,36,86",
+      "feet@53,11,51,0,-5"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:1af7e0ac5d6a298ddaf6650310c68003eb6aa0e244c60be25e7c7078915989ca"
+}

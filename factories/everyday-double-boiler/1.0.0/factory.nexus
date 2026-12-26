@@ -1,0 +1,73 @@
+{
+  "kind": "producer",
+  "id": "everyday-double-boiler",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-pot",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-sidehandles",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-pot_fit_94_43_94_0_72",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    },
+    {
+      "id": "p3",
+      "use": "shape-sauce_fit_95_15_96_0_111",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p2.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p3.state"
+  },
+  "design": {
+    "id": "everyday-double-boiler",
+    "title": "Double boiler",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Kitchen and dining",
+    "family": "Cookware and bakeware",
+    "dimensions": [
+      31,
+      24,
+      24
+    ],
+    "forms": [
+      "pot",
+      "sidehandles",
+      "pot@94,43,94,0,72",
+      "sauce@95,15,96,0,111"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:b01b2bf12dbda1d54343528f918cab7abce2bd78e180505578f0e6ec67f1dab5"
+}

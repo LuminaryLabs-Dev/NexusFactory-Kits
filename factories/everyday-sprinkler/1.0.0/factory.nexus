@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-sprinkler",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-base",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-fan-3_fit_92_16_81_0_9",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-nozzle_fit_15_37_17_0_13",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-sprinkler",
+    "title": "Sprinkler",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Gardening equipment",
+    "dimensions": [
+      25,
+      14,
+      18
+    ],
+    "forms": [
+      "base",
+      "fan:3@92,16,81,0,9",
+      "nozzle@15,37,17,0,13"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-base",
+        "version": "1.0.0",
+        "digest": "sha256:4321b5634ddc8e2fee7c1953ef207b693dce687fcf86a829b188ebecfec0bac7"
+      }
+    ]
+  },
+  "fingerprint": "sha256:7164dd5896f7dd689713849c55e06e01baca1c5af5027aa1a6c8fcb7eca16909"
+}

@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-espresso-machine",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-press",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-cup",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-dials-2_fit_55_11_8_0_82_30",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-espresso-machine",
+    "title": "Espresso machine",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Kitchen and dining",
+    "family": "Kitchen appliances",
+    "dimensions": [
+      32,
+      37,
+      39
+    ],
+    "forms": [
+      "press",
+      "cup",
+      "dials:2@55,11,8,0,82,30"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:5ca200b2a287cfaa4998bc6acdac6ab46ce54195b51ddd734af2938bf71c4f66"
+}

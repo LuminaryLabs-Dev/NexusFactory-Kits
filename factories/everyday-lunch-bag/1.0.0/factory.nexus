@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-lunch-bag",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-fold",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "part-handle",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-panel_fit_92_13_12_0_84",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-lunch-bag",
+    "title": "Lunch bag",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Kitchen and dining",
+    "family": "Food and beverage packaging",
+    "dimensions": [
+      16,
+      22,
+      11
+    ],
+    "forms": [
+      "fold",
+      "carry",
+      "panel@92,13,12,0,84"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-handle",
+        "version": "1.0.0",
+        "digest": "sha256:859c0e4e0f9c5417b327bbb3c4b5180348a23f5c338eb5b989692b2c085ccb7a"
+      }
+    ]
+  },
+  "fingerprint": "sha256:9b39d60502f8eb649b1d6910eadf0eae49a4fe2a09412cded8958c6292bfa7e8"
+}

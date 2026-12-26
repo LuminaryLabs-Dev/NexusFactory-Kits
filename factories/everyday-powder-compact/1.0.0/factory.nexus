@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-powder-compact",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-pot",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-lid_fit_102_9_102_0_75",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-dial_fit_16_11_9_0_58_47",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-powder-compact",
+    "title": "Powder compact",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Grooming and personal care",
+    "dimensions": [
+      9,
+      3,
+      9
+    ],
+    "forms": [
+      "pot",
+      "lid@102,9,102,0,75",
+      "dial@16,11,9,0,58,47"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:462ca7c4531243bf3b7aa43397530f946afb3c3285c52440ff02fa042bd6c335"
+}

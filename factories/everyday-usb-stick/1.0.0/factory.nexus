@@ -1,0 +1,61 @@
+{
+  "kind": "producer",
+  "id": "everyday-usb-stick",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-panel",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-plug_fit_67_31_91_0_98",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-usb-stick",
+    "title": "USB stick",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Electronics and peripherals",
+    "dimensions": [
+      2,
+      6,
+      1
+    ],
+    "forms": [
+      "panel",
+      "plug@67,31,91,0,98"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-panel",
+        "version": "1.0.0",
+        "digest": "sha256:a51d4621008f6406b4f9858a885e5480c3ce84410b49456993c31f39411084e1"
+      }
+    ]
+  },
+  "fingerprint": "sha256:8c28159aafb11d8ad30d7b56a20dcf5cdb4109e82e3b35c216daf07e850a014e"
+}

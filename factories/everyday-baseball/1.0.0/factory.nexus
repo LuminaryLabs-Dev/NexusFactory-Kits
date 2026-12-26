@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-baseball",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-ball",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-rim_fit_104_4_104_0_34_0_3",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-rim_fit_102_4_102_0_60_0_3",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-baseball",
+    "title": "Baseball",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Sports and fitness",
+    "dimensions": [
+      7,
+      7,
+      7
+    ],
+    "forms": [
+      "ball",
+      "rim@104,4,104,0,34,0,3",
+      "rim@102,4,102,0,60,0,3"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:3e5b3d1db03221a4b9ce69f23b9f58a26adbf763c7cc466473418bd5da903860"
+}

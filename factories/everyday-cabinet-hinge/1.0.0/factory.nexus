@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-cabinet-hinge",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-frame_fit_79_81_26",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-pipe_fit_15_79_17_36_1_19",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-cabinet-hinge",
+    "title": "Cabinet hinge",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Architectural hardware",
+    "dimensions": [
+      6,
+      9,
+      3
+    ],
+    "forms": [
+      "frame@79,81,26",
+      "pipe@15,79,17,36,1,19"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:60c2380b3cb238105ed25cefdaaf55839ca91c8e5071dacb5e2c91da8e8aa7c2"
+}

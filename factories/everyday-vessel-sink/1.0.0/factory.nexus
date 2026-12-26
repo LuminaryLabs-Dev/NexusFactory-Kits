@@ -1,0 +1,46 @@
+{
+  "kind": "producer",
+  "id": "everyday-vessel-sink",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-basin",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p0.state"
+  },
+  "design": {
+    "id": "everyday-vessel-sink",
+    "title": "Vessel sink",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Bathroom fixtures",
+    "dimensions": [
+      42,
+      17,
+      42
+    ],
+    "forms": [
+      "basin"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:348f5e1a634fe5b967fba7251283208b49a64de14a4d966fcc2ccce999806e73"
+}

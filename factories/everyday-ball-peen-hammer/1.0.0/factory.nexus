@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-ball-peen-hammer",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-tool",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-hammer",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-gem_fit_31_26_41_47_74",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-ball-peen-hammer",
+    "title": "Ball peen hammer",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Hand tools and workshop gear",
+    "dimensions": [
+      12,
+      33,
+      4
+    ],
+    "forms": [
+      "tool",
+      "hammer",
+      "gem@31,26,41,47,74"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:07908ed9f625f9d544f61a6f079823c2125ad054873514b9a7d69e3df42a5255"
+}

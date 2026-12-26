@@ -1,0 +1,73 @@
+{
+  "kind": "producer",
+  "id": "everyday-weight-plate",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-wheel",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-tyre_fit_97_94_17_0_6_0_1",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-tyre_fit_67_63_21_0_21_0_1",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    },
+    {
+      "id": "p3",
+      "use": "shape-tyre_fit_47_45_26_0_30_0_2",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p2.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p3.state"
+  },
+  "design": {
+    "id": "everyday-weight-plate",
+    "title": "Weight plate",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Sports and fitness",
+    "dimensions": [
+      32,
+      32,
+      4
+    ],
+    "forms": [
+      "wheel",
+      "tyre@97,94,17,0,6,0,1",
+      "tyre@67,63,21,0,21,0,1",
+      "tyre@47,45,26,0,30,0,2"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:61dc6ece80514c7e9d3a646dc66f4fd0bbc227f3f29713fa3d756037319c2179"
+}

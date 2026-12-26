@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-pepper-mill",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-column",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-globe_fit_59_31_58_0_83",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-finial_fit_13_8_13_0_110",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-pepper-mill",
+    "title": "Pepper mill",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Kitchen and dining",
+    "family": "Tableware and serving",
+    "dimensions": [
+      6,
+      22,
+      6
+    ],
+    "forms": [
+      "column",
+      "globe@59,31,58,0,83",
+      "finial@13,8,13,0,110"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:cce739aca4d53d5393c95388ebf0008c785cb973e8d3a27ba6c0199da03c6939"
+}

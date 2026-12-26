@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-memory-card",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-panel",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-label_fit_79_47_6_0_33_49",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-dots-7_fit_75_24_9_0_3_47",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-memory-card",
+    "title": "Memory card",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Electronics and peripherals",
+    "dimensions": [
+      3,
+      4,
+      1
+    ],
+    "forms": [
+      "panel",
+      "label@79,47,6,0,33,49",
+      "dots:7@75,24,9,0,3,47"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-panel",
+        "version": "1.0.0",
+        "digest": "sha256:a51d4621008f6406b4f9858a885e5480c3ce84410b49456993c31f39411084e1"
+      }
+    ]
+  },
+  "fingerprint": "sha256:b01cd1305d8e5094771fd4eca305277877b0bb23ffd85a399f0136282b847696"
+}

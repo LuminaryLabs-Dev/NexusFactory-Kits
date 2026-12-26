@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-cloche",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-base",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-bulb_fit_92_72_90_0_6",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-finial_fit_17_13_17_0_74",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-cloche",
+    "title": "Cloche",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Kitchen and dining",
+    "family": "Tableware and serving",
+    "dimensions": [
+      31,
+      19,
+      31
+    ],
+    "forms": [
+      "base",
+      "bulb@92,72,90,0,6",
+      "finial@17,13,17,0,74"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-base",
+        "version": "1.0.0",
+        "digest": "sha256:4321b5634ddc8e2fee7c1953ef207b693dce687fcf86a829b188ebecfec0bac7"
+      }
+    ]
+  },
+  "fingerprint": "sha256:d4ac72d5ecfe36b0ab7887f51e6b8963ba7ba1b406f8f7cef1cdef910d8e0975"
+}

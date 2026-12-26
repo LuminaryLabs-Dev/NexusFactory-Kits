@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-ramekin",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-shell",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-ripple-5_fit_106_67_106_0_17",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-ringfoot",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-ramekin",
+    "title": "Ramekin",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Kitchen and dining",
+    "family": "Cookware and bakeware",
+    "dimensions": [
+      10,
+      6,
+      10
+    ],
+    "forms": [
+      "bin",
+      "ripple:5@106,67,106,0,17",
+      "ringfoot"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-shell",
+        "version": "1.0.0",
+        "digest": "sha256:4321f2e5cb2c54ccbbb52c421dab43f5ea94e3e8fac77db78ef09eb597d5403d"
+      }
+    ]
+  },
+  "fingerprint": "sha256:f14a683e11a5ee9f13cb7f44affe7c80b784cb5dc20ddd79fc6284a0f0b86deb"
+}

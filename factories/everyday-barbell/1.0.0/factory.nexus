@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-barbell",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-rail",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-pair_fit_99_78_63_0_27_0_1",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-barbell",
+    "title": "Barbell",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Sports and fitness",
+    "dimensions": [
+      182,
+      31,
+      31
+    ],
+    "forms": [
+      "rail",
+      "pair@99,78,63,0,27,0,1"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:d678cc9d6f10d3f7964498a832c4ef1bfdfad8251c59b100d0bf1177ba3da1fe"
+}

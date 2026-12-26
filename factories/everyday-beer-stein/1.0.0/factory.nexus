@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-beer-stein",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-shell",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-loop",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-bands-2",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-beer-stein",
+    "title": "Beer stein",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Kitchen and dining",
+    "family": "Tableware and serving",
+    "dimensions": [
+      14,
+      17,
+      10
+    ],
+    "forms": [
+      "bin",
+      "loop",
+      "bands:2"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-shell",
+        "version": "1.0.0",
+        "digest": "sha256:4321f2e5cb2c54ccbbb52c421dab43f5ea94e3e8fac77db78ef09eb597d5403d"
+      }
+    ]
+  },
+  "fingerprint": "sha256:8df534659ce0f34371ce14188b6c99c69dc3e084c9c69e69a07ce65820fbb922"
+}

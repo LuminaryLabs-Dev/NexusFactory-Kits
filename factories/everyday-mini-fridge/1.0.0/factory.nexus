@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-mini-fridge",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-machine",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-grip_fit_48_7_17_0_77_46",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "part-foot",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-mini-fridge",
+    "title": "Mini fridge",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Kitchen and dining",
+    "family": "Kitchen appliances",
+    "dimensions": [
+      47,
+      82,
+      48
+    ],
+    "forms": [
+      "machine",
+      "grip@48,7,17,0,77,46",
+      "feet"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-foot",
+        "version": "1.0.0",
+        "digest": "sha256:5f26fbcc46e05edc414a0070d611f6973b8c8ed7f787b316aed3cb7f9ecc1a8a"
+      }
+    ]
+  },
+  "fingerprint": "sha256:1d45d0400ae4c848e8bfe0f09b2f7b4e99e779df03c8b829ecb62c599ba0eff6"
+}

@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-jack-in-box",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-chest",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-helix-4_fit_22_54_24_0_82",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-globe_fit_57_48_59_0_127",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-jack-in-box",
+    "title": "Jack in box",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Toys, games and hobbies",
+    "dimensions": [
+      18,
+      32,
+      18
+    ],
+    "forms": [
+      "chest",
+      "helix:4@22,54,24,0,82",
+      "globe@57,48,59,0,127"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:7e58da1da277dd72767fb468d97b8754348194a4bd21831886453df87051f209"
+}

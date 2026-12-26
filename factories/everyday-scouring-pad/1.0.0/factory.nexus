@@ -1,0 +1,61 @@
+{
+  "kind": "producer",
+  "id": "everyday-scouring-pad",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-cushion",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-grid-6_fit_76_25_67_0_49_0_1",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-scouring-pad",
+    "title": "Scouring pad",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Cleaning and laundry",
+    "dimensions": [
+      12,
+      2,
+      8
+    ],
+    "forms": [
+      "pillow",
+      "grid:6@76,25,67,0,49,0,1"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-cushion",
+        "version": "1.0.0",
+        "digest": "sha256:c31fa8c59d10b7510ead3e9bba6b78be0bb0a93fb6be56ba1c099d73e232dea2"
+      }
+    ]
+  },
+  "fingerprint": "sha256:5d7917bea69bf8d1b6da0f310b77d4bc36090cf7d6d3c8f38457970dc5b813e3"
+}

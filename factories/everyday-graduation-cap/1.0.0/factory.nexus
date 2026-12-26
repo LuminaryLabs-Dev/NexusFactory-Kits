@@ -1,0 +1,73 @@
+{
+  "kind": "producer",
+  "id": "everyday-graduation-cap",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-hat",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-top_fit_103_8_105_0_65",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-fringe_fit_12_55_9_43_16_34",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    },
+    {
+      "id": "p3",
+      "use": "shape-panel_fit_6_17_9_42_55_34",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p2.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p3.state"
+  },
+  "design": {
+    "id": "everyday-graduation-cap",
+    "title": "Graduation cap",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Clothing and footwear",
+    "dimensions": [
+      27,
+      12,
+      27
+    ],
+    "forms": [
+      "hat",
+      "top@103,8,105,0,65",
+      "fringe@12,55,9,43,16,34",
+      "panel@6,17,9,42,55,34"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:20b50d91158130339b5606569d8d4e050081e4b49afd0a192d3233b991beb4b8"
+}

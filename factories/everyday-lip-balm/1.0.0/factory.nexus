@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-lip-balm",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-column",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-lid_fit_57_27_57_0_86",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-lip-balm",
+    "title": "Lip balm",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Grooming and personal care",
+    "dimensions": [
+      2,
+      7,
+      2
+    ],
+    "forms": [
+      "column",
+      "lid@57,27,57,0,86"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:8a09615442f7c008fd3f3d4b8c4090d793aa134bf3f9d5c69ed209d69aea0da0"
+}

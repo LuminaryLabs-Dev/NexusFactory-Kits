@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-toilet-roll-holder",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-wallmount",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-roll_fit_64_67_80_0_12_36",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-toilet-roll-holder",
+    "title": "Toilet roll holder",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Bathroom fixtures",
+    "dimensions": [
+      19,
+      9,
+      12
+    ],
+    "forms": [
+      "wallmount",
+      "roll@64,67,80,0,12,36"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:50e6a81e77481ee3a85d86e31a8f7c405d5e914cf81ba225bcccd088b71d7a9a"
+}

@@ -1,0 +1,73 @@
+{
+  "kind": "producer",
+  "id": "everyday-chess-queen",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-column",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-shade_fit_71_24_71_0_71",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-gem_fit_25_21_25_0_92",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    },
+    {
+      "id": "p3",
+      "use": "shape-ringfoot",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p2.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p3.state"
+  },
+  "design": {
+    "id": "everyday-chess-queen",
+    "title": "Chess queen",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Toys, games and hobbies",
+    "dimensions": [
+      4,
+      9,
+      4
+    ],
+    "forms": [
+      "column",
+      "shade@71,24,71,0,71",
+      "gem@25,21,25,0,92",
+      "ringfoot"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:cdd4404cb8ceec7b26380349630b958b9de8d0cc9ce04476e82344f5853ad0f2"
+}

@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-bandage-roll",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-roll",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-band_fit_106_15_101_0_43",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-bandage-roll",
+    "title": "Bandage roll",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Grooming and personal care",
+    "dimensions": [
+      6,
+      5,
+      6
+    ],
+    "forms": [
+      "roll",
+      "band@106,15,101,0,43"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:e7e4410b25a14995ce0202d8690c49a38a6798c3a9437a8866fb2b05ced5d15b"
+}

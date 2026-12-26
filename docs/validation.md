@@ -1,5 +1,26 @@
 # Validation
 
+## Portable 0.2.0 checkpoint
+
+The starting revisions were Kits `4334d1f2e72a21c606773a9819ac9bf925545767` and Studio `62691d48c87a647cded3a51b2f7de757b41b5057`. The baseline had 156 passing Kits tests and 41 passing Studio tests with one optional XR test skipped. The final registry has 45 domains and 1,069 kits. Its integrity is `sha256:1ff61639a2c0bdc4c6c0da3c8dab606cc71e4c720e729ec421ea35240f57abe6`.
+
+| Check | Observed result |
+| --- | --- |
+| Node 24.24.0, locked installs | 164 Kits tests passed. Studio passed all 44 with the XR peers from its deployment workflow. |
+| Original API | All 49 older manifests matched. Ballista, Horror and Coral envelopes replayed against both revisions. |
+| Qualification | 1,000 objects and 20 shared producers. Three configurations each. 3,060 independent GLB reopens. |
+| Attachment and similarity audit | Zero unresolved flags under the [documented tests](portable.md). Knee pads form an intentional pair. |
+| Review | [26 matched sheets](../evidence/0.2.0/README.md) inspected by Astra at thumbnail scale. Corrections included fit envelopes, supports, closures, the grip on the grab bar and the stepped washer. |
+| Relocation | Packed all 1,020 producers outside the checkout and ran their tests with the pinned peer. Replayed GLB hashes matched the three reviewed exports for every producer. |
+| Studio integration | Studio `3c2ec8cdc7e26349d6838f1e27adc1b910b49efd` exercised 1,069 of 1,069 entries against a local HTTP mirror. Registry size was 2,893,023 bytes. |
+| Browser | Headless Chromium and software WebGL with local copies of the pinned dependencies. Exercised legacy startup, chair, panel, ring, filtering, parameter changes, saved variant, .nexus and GLB downloads. The first matching catalog card appeared after about 6–7 seconds under this setup. |
+| Plugin | Installed the local marketplace package in an isolated Codex home. Invoked its launcher for discovery, dependency impact and checks on all 1,020 producers. |
+| Recovery | Isolated test checkout rejected a skipped stage and a missing GLB. A version 1.0.1 candidate stayed isolated from 1.0.0 until local adoption. The original package still replayed. |
+
+Technical waves and family visual reviews ran separately. The ledger records the final release in wave order. The reviewed scope is a static, stylized prop library. Exports use flat palette materials. These checks make no claim about deployed CDN freshness, worker support, interactive physics, project art approval or a production latency budget.
+
+Use [the reproduction commands](portable.md) for the current collection. Earlier checkpoints below describe their own revisions.
+
 ## Aquatic Flora redesign — 2026-08-26
 
 Aquatic Flora `0.2.0` was selected only after five comparable 50-image review attempts against the `0.1.0` baseline. The accepted generator preserves the public controls and image/export contract while replacing shared line clusters with four distinct rooted grammars.

@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-desk-calendar",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-board",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-lines-6",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-spiralwire-6_fit_87_19_19_0_84",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-desk-calendar",
+    "title": "Desk calendar",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Office and stationery",
+    "dimensions": [
+      20,
+      17,
+      9
+    ],
+    "forms": [
+      "board",
+      "lines:6",
+      "spiralwire:6@87,19,19,0,84"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:55489012fbaf1eee277654e104cbfbd3e52fd6e8a10d4143a9603ce2b02166bd"
+}

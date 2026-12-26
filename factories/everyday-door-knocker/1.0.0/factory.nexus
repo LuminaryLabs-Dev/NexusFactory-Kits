@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-door-knocker",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-board",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-hoop_fit_79_83_18_0_8_12",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-knob_fit_23_17_23_0_79_16",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-door-knocker",
+    "title": "Door knocker",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Architectural hardware",
+    "dimensions": [
+      11,
+      18,
+      5
+    ],
+    "forms": [
+      "board",
+      "hoop@79,83,18,0,8,12",
+      "knob@23,17,23,0,79,16"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:665acdfffb2100cdfb8e9cc32949ecd64597749921e6c4e24856d0f963ec1928"
+}

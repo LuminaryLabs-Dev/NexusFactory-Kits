@@ -1,0 +1,46 @@
+{
+  "kind": "producer",
+  "id": "everyday-twin-bed",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-bed-1",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p0.state"
+  },
+  "design": {
+    "id": "everyday-twin-bed",
+    "title": "Twin bed",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Furniture",
+    "dimensions": [
+      99,
+      92,
+      198
+    ],
+    "forms": [
+      "bed:1"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:879d79a92d9b91ae4fe2f0bb28e43467edbe3dfd440b39e878cd4333a04b59a0"
+}

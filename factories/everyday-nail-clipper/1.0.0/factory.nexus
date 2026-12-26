@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-nail-clipper",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-grips",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-driver_fit_67_31_18_0_61",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-nail-clipper",
+    "title": "Nail clipper",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Grooming and personal care",
+    "dimensions": [
+      2,
+      7,
+      2
+    ],
+    "forms": [
+      "grips",
+      "driver@67,31,18,0,61"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:6857c5a60688ae8c5b5aeafbef970ca8dcd4b86a68498f9b19045b469ccedb67"
+}

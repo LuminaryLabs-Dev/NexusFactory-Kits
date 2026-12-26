@@ -1,0 +1,66 @@
+{
+  "kind": "producer",
+  "id": "everyday-pet-bed",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-cushion",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "part-rim",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-pet-bed",
+    "title": "Pet bed",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Pet care",
+    "dimensions": [
+      74,
+      18,
+      54
+    ],
+    "forms": [
+      "pillow",
+      "ring"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-cushion",
+        "version": "1.0.0",
+        "digest": "sha256:c31fa8c59d10b7510ead3e9bba6b78be0bb0a93fb6be56ba1c099d73e232dea2"
+      },
+      {
+        "id": "part-rim",
+        "version": "1.0.0",
+        "digest": "sha256:0f6aa0d4ea19b74ab5ccb8ed1397820747c83cb3af8a44e270c5a24b97eaf149"
+      }
+    ]
+  },
+  "fingerprint": "sha256:cff60c7ffd462ca745ee8d3d511bc91625b3bcd34c49765ffd47ff081b154e9e"
+}

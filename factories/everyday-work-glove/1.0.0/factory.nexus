@@ -1,0 +1,46 @@
+{
+  "kind": "producer",
+  "id": "everyday-work-glove",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-glove-4",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p0.state"
+  },
+  "design": {
+    "id": "everyday-work-glove",
+    "title": "Work glove",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Clothing and footwear",
+    "dimensions": [
+      14,
+      26,
+      5
+    ],
+    "forms": [
+      "glove:4"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:1cf164228e6b1bf4c890cb6c70aaa61a4884e5e54d3530d5960819098cfec802"
+}

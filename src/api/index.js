@@ -56,7 +56,15 @@ for (const kit of kits)
             kit.metadata.environment.caption,
         }
       : {}),
-    status: "available",
+    ...(kit.lifecycle ? {
+      stage: kit.lifecycle.stage,
+      parameters: kit.parameterSchema,
+      family: kit.metadata.family,
+      version: kit.version,
+    } : {}),
+    status: kit.lifecycle && ["scaffolded", "archived"].includes(kit.lifecycle.stage)
+      ? "inspection"
+      : kit.lifecycle && kit.lifecycle.stage !== "curated" ? "preview" : "available",
     kind: "generator",
   });
 for (const id of ["coastal-settlement", "rim-fit", "plane-contact"])
@@ -155,6 +163,10 @@ function plan(r) {
   if (r.kitId) {
     const m = kits.find((x) => x.id === r.kitId);
     if (!m) throw Error("Unknown generator " + r.kitId);
+    if (r.kitVersion !== undefined && r.kitVersion !== m.version)
+      throw Error("Incompatible kit version for " + m.id);
+    if (r.production && m.lifecycle && m.lifecycle.stage !== "curated")
+      throw Error("Production requires a curated version of " + m.id);
     return {
       kind: "generator",
       id: m.id,
@@ -201,7 +213,7 @@ function plan(r) {
       (m) =>
         goal === m.id || goal.toLowerCase() === m.displayName?.toLowerCase(),
     );
-    if (match) return plan({ kitId: match.id });
+    if (match) return plan({ kitId: match.id, production: r.production, kitVersion: r.kitVersion });
     try {
       const spec = normalize(parse(goal));
       return { kind: "math", spec, ...graph(spec) };
@@ -228,6 +240,7 @@ async function run(r, repair = false) {
     const results = Object.create(null);
     for (const n of p.nodes) {
       const request = structuredClone(n.request);
+      if (r.production) request.production = true;
       for (const [key, ref] of Object.entries(n.links ?? {})) {
         if (!/^(data|params|input)\.[a-zA-Z][\w-]*$/.test(key))
           throw Error("Invalid input link");
@@ -248,6 +261,7 @@ async function run(r, repair = false) {
     );
     const services = (mod[m.source.exportName] ?? mod.default).services;
     let artifact = await services.generate({
+      production: r.production === true,
       seed: String(r.seed ?? m.metadata?.environment?.seed ?? 42),
       params: r.params ?? {},
     });
@@ -365,9 +379,9 @@ export function createFactory({ library = new Map() } = {}) {
       const q = String(r.query ?? r.goal ?? "").toLowerCase();
       const matches = entries.filter(
         (x) =>
-          (!r.status || r.status === x.status) &&
+          (!r.status || r.status === x.status) && (!r.stage || x.stage === r.stage) &&
           (!q ||
-            [x.id, x.name, x.part, x.scope, x.mathematics, x.description, x.out]
+            [x.id, x.name, x.part, x.scope, x.mathematics, x.description, x.out, x.family]
               .join(" ")
               .toLowerCase()
               .includes(q)),
@@ -408,6 +422,14 @@ export function createFactory({ library = new Map() } = {}) {
       ? library.get(r.recipeId)?.request
       : (r.request ?? r);
     if (!request) throw Error("Unknown local recipe");
+    // Check the outer request too when restoring a preview recipe for production.
+    if (r.production && request !== r) {
+      for (const { id } of generators(request)) {
+        const m = kits.find((k) => k.id === id);
+        if (m?.lifecycle && m.lifecycle.stage !== "curated")
+          throw Error("Production requires a curated version of " + id);
+      }
+    }
     if (command === "compose") return plan(request);
     if (command === "export" && r.format && !["glb", "json"].includes(r.format))
       throw Error("Use json or glb");

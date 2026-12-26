@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-leaf-blower",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-motor",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-carry_fit_79_58_19_0_38",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-spout_fit_129_16_17_-85_11",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-leaf-blower",
+    "title": "Leaf blower",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Gardening equipment",
+    "dimensions": [
+      73,
+      28,
+      19
+    ],
+    "forms": [
+      "motor",
+      "carry@79,58,19,0,38",
+      "spout@129,16,17,-85,11"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:b92c3a8e663d791ac6a3a95d4525dc746fc897f25db3870a906cd6d5f1e784d7"
+}

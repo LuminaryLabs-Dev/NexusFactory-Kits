@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-grab-bar",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-double_fit_96_78_67_0_12_-9",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-rail_fit_97_48_35_0_27_31_2",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-grab-bar",
+    "title": "Grab bar",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Bathroom fixtures",
+    "dimensions": [
+      48,
+      9,
+      10
+    ],
+    "forms": [
+      "double@96,78,67,0,12,-9",
+      "rail@97,48,35,0,27,31,2"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:f7051d89cedddddc92cbd6b8e69e7c835dbe883379f0a7922a94e4030dabc256"
+}

@@ -1,0 +1,61 @@
+{
+  "kind": "producer",
+  "id": "everyday-stacking-bin",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-tray",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-cover_fit_105_10_105_0_73",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-stacking-bin",
+    "title": "Stacking bin",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Storage and organization",
+    "dimensions": [
+      41,
+      28,
+      33
+    ],
+    "forms": [
+      "tray",
+      "cover@105,10,105,0,73"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-tray",
+        "version": "1.0.0",
+        "digest": "sha256:d71d16ac0d3f7c2a2fc7234c4c7bdff9393e6776951d1ffde26adfea538b639b"
+      }
+    ]
+  },
+  "fingerprint": "sha256:b7386b117e3203bd315d1aef0ea8f55c313741ebacaf66592f2568ca291d2512"
+}

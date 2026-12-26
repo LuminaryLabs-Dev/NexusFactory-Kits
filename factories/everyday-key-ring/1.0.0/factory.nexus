@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-key-ring",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-hoop",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-clip_fit_21_35_21_0_77",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-key-ring",
+    "title": "Key ring",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Personal accessories",
+    "dimensions": [
+      4,
+      5,
+      1
+    ],
+    "forms": [
+      "hoop",
+      "clip@21,35,21,0,77"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:c0809caf661b4d44eef8049d528719a0fb9ac6ba944e069db414230b52169189"
+}

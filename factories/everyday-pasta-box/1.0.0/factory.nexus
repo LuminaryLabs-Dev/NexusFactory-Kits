@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-pasta-box",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-paper",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-seal_fit_41_27_9_0_53_42",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-pasta-box",
+    "title": "Pasta box",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Kitchen and dining",
+    "family": "Food and beverage packaging",
+    "dimensions": [
+      10,
+      29,
+      5
+    ],
+    "forms": [
+      "paper",
+      "seal@41,27,9,0,53,42"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:f64253cdbb7ce4c139aaac6cb82d4c33f4ece8053821b08f61188b809b5eb83e"
+}

@@ -1,18 +1,19 @@
 {
   "name": "@luminarylabs/nexusfactory-kits",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "Registry-driven procedural factory domains and generation kits for NexusFactory.",
   "exports": {
     ".": "./src/index.js",
     "./registry": "./registry.json",
     "./api": "./src/api/index.js",
-    "./inventory": "./inventory/NexusFactory-Master.json"
+    "./inventory": "./inventory/NexusFactory-Master.json",
+    "./portable": "./src/portable/index.js"
   },
   "scripts": {
-    "registry:build": "node scripts/build-registry.mjs",
+    "registry:build": "node scripts/build-portable.mjs && node scripts/build-registry.mjs",
     "test": "node --test tests/*.test.mjs",
-    "validate": "npm run registry:build && npm test",
+    "validate": "npm run registry:build && npm run portable:snapshots && npm run portable:reference && npm test",
     "demo": "node scripts/demo.mjs",
     "coral:render": "node scripts/render-coral-validation.mjs",
     "coral:3d:generate": "node tools/coral-3d/generate.mjs",
@@ -31,16 +32,26 @@
     "amethyst:serve": "npm --prefix tools/amethyst-profile-factory start",
     "amethyst:batch": "npm --prefix tools/amethyst-profile-factory run batch",
     "produce:campaign": "node scripts/produce-campaign.mjs",
-    "factory": "node scripts/factory.mjs"
+    "factory": "node scripts/factory.mjs",
+    "portable": "node scripts/portable.mjs",
+    "portable:qualify": "node scripts/qualify-portable.mjs",
+    "portable:proofs": "node scripts/record-proofs.mjs",
+    "portable:snapshots": "node scripts/snapshot-portable.mjs",
+    "portable:audit": "node scripts/audit-portable.mjs",
+    "portable:reference": "node scripts/portable-reference.mjs"
   },
   "engines": {
     "node": ">=20"
   },
   "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
     "three": "0.180.0"
   },
   "license": "MIT",
   "bin": {
     "nexusfactory": "scripts/factory.mjs"
+  },
+  "dependencies": {
+    "nexusengine": "https://codeload.github.com/LuminaryLabs-Dev/NexusEngine/tar.gz/e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1"
   }
 }

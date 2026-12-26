@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-staple-remover",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-grips",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-claws_fit_27_23_16_0_59",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-staple-remover",
+    "title": "Staple remover",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Office and stationery",
+    "dimensions": [
+      5,
+      5,
+      4
+    ],
+    "forms": [
+      "grips",
+      "claws@27,23,16,0,59"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:16a6492a6910ba216d0bd2f199c903d1964b22edc3e199842ff08c4de3c34428"
+}

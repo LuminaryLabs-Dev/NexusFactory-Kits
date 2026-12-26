@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-card-holder",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-satchel",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-pockets-1_fit_97_44_21_0_5_39",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-card-holder",
+    "title": "Card holder",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Bags and luggage",
+    "dimensions": [
+      11,
+      7,
+      1
+    ],
+    "forms": [
+      "satchel",
+      "pockets:1@97,44,21,0,5,39"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:c8a53d9f9f5bd8c869c4696806dc7b2eb3c1a4aa824ddda57850bb101c325206"
+}

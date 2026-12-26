@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-protractor",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-ringarc",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-rail_fit_97_7_9_0_-4",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-protractor",
+    "title": "Protractor",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Office and stationery",
+    "dimensions": [
+      14,
+      8,
+      1
+    ],
+    "forms": [
+      "ringarc",
+      "rail@97,7,9,0,-4"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:53816f4be4c0c8d3307171cbeb28b6ee92273758bec3280e3b097d7fbdfa948c"
+}

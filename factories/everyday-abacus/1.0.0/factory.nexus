@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-abacus",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-frame",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-rung-5",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-pips-5_fit_76_13_17_0_44_9",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-abacus",
+    "title": "Abacus",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Toys, games and hobbies",
+    "dimensions": [
+      32,
+      27,
+      8
+    ],
+    "forms": [
+      "frame",
+      "rung:5",
+      "pips:5@76,13,17,0,44,9"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-frame",
+        "version": "1.0.0",
+        "digest": "sha256:6343d2b9ac5c5a717f2e8058871aaa86c8aabdbd5c9b90552bb0ac14bdce9226"
+      }
+    ]
+  },
+  "fingerprint": "sha256:63b1d41cf4392c89320bcca40af7daed1dcaaad210b51c8fe7c97386c943d8f4"
+}

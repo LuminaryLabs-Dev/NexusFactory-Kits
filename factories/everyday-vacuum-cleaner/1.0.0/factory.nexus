@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-vacuum-cleaner",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-machine_fit_79_67_82",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-shaft_fit_11_62_13_0_56_-24",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-caster_fit_77_16_69_0_-13",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-vacuum-cleaner",
+    "title": "Vacuum cleaner",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Cleaning and laundry",
+    "dimensions": [
+      31,
+      113,
+      33
+    ],
+    "forms": [
+      "machine@79,67,82",
+      "shaft@11,62,13,0,56,-24",
+      "caster@77,16,69,0,-13"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:9f77d3be42d64ea751babde45ce3a9d3394078938e7efa4c89a828fa79e13ffe"
+}

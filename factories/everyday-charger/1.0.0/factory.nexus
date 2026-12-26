@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-charger",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-roundtop",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-ring_fit_102_15_103_0_84_0_2",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-charger",
+    "title": "Charger",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Kitchen and dining",
+    "family": "Tableware and serving",
+    "dimensions": [
+      33,
+      2,
+      33
+    ],
+    "forms": [
+      "roundtop",
+      "ring@102,15,103,0,84,0,2"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:0eeafbf57bfca382b49d3ad4cfc9fcfd191ca22f08e9131ad7556db08ee137d2"
+}

@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-manhole-cover",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-cylinder",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-lattice-7_fit_61_9_63_0_93",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-manhole-cover",
+    "title": "Manhole cover",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Street and transit fixtures",
+    "dimensions": [
+      67,
+      4,
+      67
+    ],
+    "forms": [
+      "cylinder",
+      "lattice:7@61,9,63,0,93"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:5401db64f34f94de9750c6fbbaae9518ee1a4978f563d5eee7147d97f2eba3fa"
+}

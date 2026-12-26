@@ -1,0 +1,61 @@
+{
+  "kind": "producer",
+  "id": "everyday-kickboard",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-cushion",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-wrap_fit_56_74_72_0_12",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-kickboard",
+    "title": "Kickboard",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Sports and fitness",
+    "dimensions": [
+      29,
+      4,
+      44
+    ],
+    "forms": [
+      "pillow",
+      "wrap@56,74,72,0,12"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-cushion",
+        "version": "1.0.0",
+        "digest": "sha256:c31fa8c59d10b7510ead3e9bba6b78be0bb0a93fb6be56ba1c099d73e232dea2"
+      }
+    ]
+  },
+  "fingerprint": "sha256:5a10de79d6263e3ec9618ff5867fd5ebf7b212a60d907bc383f2625c72bf93c4"
+}

@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-ice-skate",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-shoe",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-laces-7_fit_41_7_25_0_31_7",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-panel_fit_9_14_93_0_-13_0_2",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-ice-skate",
+    "title": "Ice skate",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Clothing and footwear",
+    "dimensions": [
+      12,
+      24,
+      31
+    ],
+    "forms": [
+      "shoe",
+      "laces:7@41,7,25,0,31,7",
+      "panel@9,14,93,0,-13,0,2"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:132df4788217b1f94930b9ab591741e48a4f44589ef54195723b47e084847d6c"
+}

@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-casement-crank",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-rail",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-dial_fit_19_38_13_39_49_12",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-knob_fit_27_39_19_-41_48_12",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-casement-crank",
+    "title": "Casement crank",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Architectural hardware",
+    "dimensions": [
+      13,
+      5,
+      5
+    ],
+    "forms": [
+      "rail",
+      "dial@19,38,13,39,49,12",
+      "knob@27,39,19,-41,48,12"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:517ae5c511cd94e9e1ef4ff2a21e0ad8a528e4ac9f818b3bb8212bb3257ba4d9"
+}

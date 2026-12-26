@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-hand-mixer",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-machine",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "part-handle",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-whisk-2_fit_48_86_25_0_-81",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-hand-mixer",
+    "title": "Hand mixer",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Kitchen and dining",
+    "family": "Kitchen appliances",
+    "dimensions": [
+      19,
+      27,
+      11
+    ],
+    "forms": [
+      "machine",
+      "carry",
+      "whisk:2@48,86,25,0,-81"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-handle",
+        "version": "1.0.0",
+        "digest": "sha256:859c0e4e0f9c5417b327bbb3c4b5180348a23f5c338eb5b989692b2c085ccb7a"
+      }
+    ]
+  },
+  "fingerprint": "sha256:24a216a7ecb18a9fe88525cb1e9c2d8d67371c20ede04d4e1aa05d55862c5799"
+}

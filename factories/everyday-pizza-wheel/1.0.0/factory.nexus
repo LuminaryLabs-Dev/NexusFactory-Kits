@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-pizza-wheel",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-tool",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-disc_fit_81_60_11_0_53",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-dial_fit_11_10_5_0_77_6",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-pizza-wheel",
+    "title": "Pizza wheel",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Kitchen and dining",
+    "family": "Food preparation tools",
+    "dimensions": [
+      9,
+      23,
+      3
+    ],
+    "forms": [
+      "tool",
+      "disc@81,60,11,0,53",
+      "dial@11,10,5,0,77,6"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:d39bd95a7813f197ba614222d37ac3adf1c22c0bc31323e652e9bae2fd913429"
+}

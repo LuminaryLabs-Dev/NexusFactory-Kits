@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-flanged-bushing",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-rim_fit_100_61_99",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-rim_fit_87_71_89_0_-4_0_2",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-flanged-bushing",
+    "title": "Flanged bushing",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Architectural hardware",
+    "dimensions": [
+      2,
+      1,
+      2
+    ],
+    "forms": [
+      "rim@100,61,99",
+      "rim@87,71,89,0,-4,0,2"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:3d99275d8550c2d173b46da3ca0ef66f934c812e9cebc7964c7b3807ba4dd640"
+}

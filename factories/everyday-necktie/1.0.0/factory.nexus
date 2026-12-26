@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-necktie",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-bevel_fit_49_81_15_0_0_0_3",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-bevel_fit_49_23_24_0_80_0_1",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-necktie",
+    "title": "Necktie",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Personal accessories",
+    "dimensions": [
+      9,
+      51,
+      2
+    ],
+    "forms": [
+      "bevel@49,81,15,0,0,0,3",
+      "bevel@49,23,24,0,80,0,1"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:fa9d9ff0a14a713c4d4c8c41835528f564725dade52cde0abe69aff06396679b"
+}

@@ -4,18 +4,30 @@ NexusFactory-Kits is the registry-driven procedural generation library behind Ne
 
 The repository is active and experimental. `main` is the live registry channel consumed by Studio.
 
+## Everyday objects in 0.2.0
+
+[Browse 1,000 objects in 25 families and 20 shared producers](evidence/0.2.0/README.md). Open a matched view, follow a versioned `.nexus` link, or search the same ID in Studio. The previous 49 JavaScript kits remain registered. [Portable factories](docs/portable.md) explains the nine stages, pinned packages, Codex plugin, SDK, qualification and rollback.
+
+```sh
+npm run portable -- discover chair curated
+npm run portable -- pack everyday-dining-chair .nexusfactory/packages
+```
+
+The review scope covers stylized static props. Each version has three export hashes and a matched AI visual review. Project art direction, physics and final scene acceptance remain separate.
+
 ## Requirements
 
 - Node.js 20 or newer
 - Git when cloning the repository
 
-The project uses native ECMAScript modules, declares no third-party runtime dependencies, and has no transpilation step. Offline 3D export tools use the pinned `three` development dependency.
+The project uses native ECMAScript modules and a locked NexusEngine dependency. No transpilation step is required. Offline 3D export tools use the pinned `three` development dependency.
 
 ## Quick start
 
 ```bash
 git clone https://github.com/LuminaryLabs-Dev/NexusFactory-Kits.git
 cd NexusFactory-Kits
+npm ci --ignore-scripts
 npm run validate
 npm run demo
 ```
@@ -167,9 +179,9 @@ Do not edit `registry.json` manually. Studio resolves each manifest's `source.mo
 ## Current limits
 
 - The 3D fish is a static asset; animation, skeletons, genetics, breeding, and aquarium simulation are outside this kit.
-- Worker execution, WebGL mesh-preview completion, and performance budgets require separate direct evidence. Live image-Kit Studio operation is validated.
+- Portable mesh previews have been exercised locally in WebGL. Worker execution and production performance budgets require separate evidence.
 - Ballista timeline tracks are still not serialized into glTF animations.
-- Artifact provenance does not yet identify the exact source commit and implementation fingerprint.
+- Keep the Kits commit with each recipe. Portable sources pin the Engine commit, implementation and child digests.
 
 ## License
 

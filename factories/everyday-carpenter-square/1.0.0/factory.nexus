@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-carpenter-square",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-panel_fit_17_99_15_-42_0",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-rail_fit_100_14_15_0_0",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-carpenter-square",
+    "title": "Carpenter square",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Hand tools and workshop gear",
+    "dimensions": [
+      31,
+      19,
+      2
+    ],
+    "forms": [
+      "panel@17,99,15,-42,0",
+      "rail@100,14,15,0,0"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:bda85b54a4824f935aef80bcc6b499b828873ea56d293c1183b381f825bd8d2b"
+}

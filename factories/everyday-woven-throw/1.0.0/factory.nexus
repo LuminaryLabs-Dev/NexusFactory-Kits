@@ -1,0 +1,61 @@
+{
+  "kind": "producer",
+  "id": "everyday-woven-throw",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-woven-panel",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-fringe",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-woven-throw",
+    "title": "Woven throw",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Household textiles",
+    "dimensions": [
+      112,
+      3,
+      148
+    ],
+    "forms": [
+      "fabric",
+      "fringe"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-woven-panel",
+        "version": "1.0.0",
+        "digest": "sha256:78f382281dcf7d6ecb1bdca417db92bdaa5ee24922ce827564e9b75e1508aa19"
+      }
+    ]
+  },
+  "fingerprint": "sha256:2fcdec8d8cc85766bcb764d5f772bb657dfe7f270c60b460e2cd997ff4fae1b6"
+}

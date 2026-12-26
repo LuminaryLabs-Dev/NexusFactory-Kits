@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-robot-vacuum",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-cylinder",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-buttons-2_fit_55_22_21_0_33_43",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-dial_fit_19_19_22_0_75",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-robot-vacuum",
+    "title": "Robot vacuum",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Cleaning and laundry",
+    "dimensions": [
+      34,
+      9,
+      34
+    ],
+    "forms": [
+      "cylinder",
+      "buttons:2@55,22,21,0,33,43",
+      "dial@19,19,22,0,75"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:58e43b9463cef9a94d419b4d84f6bf8a463fa6c8748703654ec1fe7d096d348e"
+}

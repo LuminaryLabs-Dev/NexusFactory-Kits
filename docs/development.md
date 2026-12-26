@@ -1,11 +1,17 @@
 # Development
 
+## Portable workflow
+
+Install locked dependencies with `npm ci --ignore-scripts`. Use [the plugin and CLI guide](portable.md) to discover, compose, scaffold, verify, review, version and adopt producers. `npm run registry:build` derives the source digest and browser exports before writing the registry. `npm run validate` also checks immutable factory documents and the gallery reference. The full export and replay audit is explicit and writes only to a chosen proof directory.
+
+For a changed producer, work in an isolated candidate until its evidence is complete. Preserve existing snapshots. Use `npm run portable:snapshots -- --write` for a newly accepted version. Generated snapshots are compared on subsequent runs. Keep test GLBs in `.nexusfactory/`.
+
 ## Environment
 
 - Node.js `>=20`
 - Native ECMAScript modules
-- No declared third-party runtime dependencies
-- No build or transpilation stage
+- NexusEngine pinned to a full Git commit
+- Native modules with generated manifests and versioned documents
 
 ## Commands
 
@@ -28,7 +34,7 @@
 2. Update implementation, manifest, tests, and documentation together.
 3. Keep registered runtime modules browser-safe.
 4. Run focused syntax and tests.
-5. Run `node scripts/build-registry.mjs`.
+5. Run `npm run registry:build`.
 6. Inspect the generated registry diff.
 7. Run `node --test tests/*.test.mjs`.
 8. Run relevant demo or visual validation.

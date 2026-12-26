@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-traffic-drum",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-cylinder",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-bands-4",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "part-base",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-traffic-drum",
+    "title": "Traffic drum",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Street and transit fixtures",
+    "dimensions": [
+      53,
+      99,
+      53
+    ],
+    "forms": [
+      "cylinder",
+      "bands:4",
+      "base"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-base",
+        "version": "1.0.0",
+        "digest": "sha256:4321b5634ddc8e2fee7c1953ef207b693dce687fcf86a829b188ebecfec0bac7"
+      }
+    ]
+  },
+  "fingerprint": "sha256:b6d02e61434122a0344384816dcac39c65aee6f3b35238251ab7a3acd6d5e744"
+}

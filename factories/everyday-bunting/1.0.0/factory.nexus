@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-bunting",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-rail",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-tabs-8_fit_94_61_12_0_9",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-bunting",
+    "title": "Bunting",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Decorative objects",
+    "dimensions": [
+      105,
+      26,
+      2
+    ],
+    "forms": [
+      "rail",
+      "tabs:8@94,61,12,0,9"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:ba78a741adc22e575e9ffb360793b41aa7fe0116ef1b3e68a1bd20a715eed57e"
+}

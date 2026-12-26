@@ -1,0 +1,52 @@
+{
+  "kind": "producer",
+  "id": "everyday-letter-tray",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-tray",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p0.state"
+  },
+  "design": {
+    "id": "everyday-letter-tray",
+    "title": "Letter tray",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Storage and organization",
+    "dimensions": [
+      26,
+      6,
+      35
+    ],
+    "forms": [
+      "tray"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-tray",
+        "version": "1.0.0",
+        "digest": "sha256:d71d16ac0d3f7c2a2fc7234c4c7bdff9393e6776951d1ffde26adfea538b639b"
+      }
+    ]
+  },
+  "fingerprint": "sha256:048e72912fac3e8eca282fa835d8d3843f386f343d2e344c3d068196264b742e"
+}

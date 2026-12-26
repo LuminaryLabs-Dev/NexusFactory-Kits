@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-robe-hook",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-board",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-hooks-1_fit_21_51_52_0_26_32",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-robe-hook",
+    "title": "Robe hook",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Bathroom fixtures",
+    "dimensions": [
+      5,
+      9,
+      6
+    ],
+    "forms": [
+      "board",
+      "hooks:1@21,51,52,0,26,32"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:418c2a3896b61117c502aa50703c2f6ce4e545363abc29f16fc3824c98e17e90"
+}

@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-piping-bag",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-prism_fit_74_93_74",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-nozzle_fit_10_16_10_0_91",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-piping-bag",
+    "title": "Piping bag",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Kitchen and dining",
+    "family": "Food preparation tools",
+    "dimensions": [
+      12,
+      30,
+      9
+    ],
+    "forms": [
+      "prism@74,93,74",
+      "nozzle@10,16,10,0,91"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:742ecfc26ab51f796080939c7b2edeed355091bedb6cc3a9fd28c71e11fcbb7d"
+}

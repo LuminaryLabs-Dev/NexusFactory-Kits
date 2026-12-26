@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-basketball-hoop",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-board",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-ring_fit_63_11_65_0_27_36",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-basketball-hoop",
+    "title": "Basketball hoop",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Sports and fitness",
+    "dimensions": [
+      92,
+      76,
+      61
+    ],
+    "forms": [
+      "board",
+      "ring@63,11,65,0,27,36"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:1de4c36357a39cc08d63abb5b92a24741557ebfc244d9989c2eb1770eba7f024"
+}

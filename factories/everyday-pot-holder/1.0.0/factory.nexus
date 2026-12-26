@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-pot-holder",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-panel_fit_100_97_30_0_0_0_3",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-grid-4_fit_99_95_14_0_0_13",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-tabs-1",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-pot-holder",
+    "title": "Pot holder",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Household textiles",
+    "dimensions": [
+      21,
+      20,
+      2
+    ],
+    "forms": [
+      "panel@100,97,30,0,0,0,3",
+      "grid:4@99,95,14,0,0,13",
+      "tabs:1"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:1bb8cbc57340f152808faca48a155aed80ee43bf963c69618026d393fe3bd3fa"
+}

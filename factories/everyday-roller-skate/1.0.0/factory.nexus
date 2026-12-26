@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-roller-skate",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-shoe",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-laces-4_fit_49_6_25_0_32_9",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-caster_fit_89_18_79_0_-15",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-roller-skate",
+    "title": "Roller skate",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Clothing and footwear",
+    "dimensions": [
+      12,
+      23,
+      31
+    ],
+    "forms": [
+      "shoe",
+      "laces:4@49,6,25,0,32,9",
+      "caster@89,18,79,0,-15"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:1d1ea499ae7c0b46d28e7880c637ca1a236cabe0ce93c6306753ad0b15ff6f15"
+}

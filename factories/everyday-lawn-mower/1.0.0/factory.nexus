@@ -1,0 +1,73 @@
+{
+  "kind": "producer",
+  "id": "everyday-lawn-mower",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-base_fit_92_25_79_0_12",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-axles",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-motor_fit_56_43_58_0_33",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    },
+    {
+      "id": "p3",
+      "use": "shape-rack-1_fit_13_73_71_-40_30",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p2.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p3.state"
+  },
+  "design": {
+    "id": "everyday-lawn-mower",
+    "title": "Lawn mower",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Gardening equipment",
+    "dimensions": [
+      52,
+      103,
+      138
+    ],
+    "forms": [
+      "base@92,25,79,0,12",
+      "axles",
+      "motor@56,43,58,0,33",
+      "rack:1@13,73,71,-40,30"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:d453bc3ca737a4d9c844a53c3bc0954aec1bdf639a79f78e47ce009246914f61"
+}

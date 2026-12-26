@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-rubber-band",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-hoop_fit_100_99_8",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-hoop_fit_95_96_6_0_1_4",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-rubber-band",
+    "title": "Rubber band",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Office and stationery",
+    "dimensions": [
+      7,
+      7,
+      1
+    ],
+    "forms": [
+      "hoop@100,99,8",
+      "hoop@95,96,6,0,1,4"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:f656f7780a9ba760bbf7987894f1dcc1e0a2c59482a61687166912588c55e664"
+}

@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-flour-sifter",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-shell",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-loop",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-grate-8_fit_65_6_65_0_10",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-flour-sifter",
+    "title": "Flour sifter",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Kitchen and dining",
+    "family": "Food preparation tools",
+    "dimensions": [
+      17,
+      15,
+      12
+    ],
+    "forms": [
+      "bin",
+      "loop",
+      "grate:8@65,6,65,0,10"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-shell",
+        "version": "1.0.0",
+        "digest": "sha256:4321f2e5cb2c54ccbbb52c421dab43f5ea94e3e8fac77db78ef09eb597d5403d"
+      }
+    ]
+  },
+  "fingerprint": "sha256:2a0592c0701e76f1a1ab1259edca9abf909e40d8eed4346217cd891c018a0318"
+}

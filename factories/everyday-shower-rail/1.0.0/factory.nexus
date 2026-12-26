@@ -1,0 +1,61 @@
+{
+  "kind": "producer",
+  "id": "everyday-shower-rail",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-hinge",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-panel_fit_28_14_53_0_52_-19",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-shower-rail",
+    "title": "Shower rail",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Bathroom fixtures",
+    "dimensions": [
+      11,
+      86,
+      12
+    ],
+    "forms": [
+      "pipe",
+      "panel@28,14,53,0,52,-19"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-hinge",
+        "version": "1.0.0",
+        "digest": "sha256:7c3bc7a105c03f7272aa9e286a7d2e312e0bc9433af94ac084d7ae649911ecf8"
+      }
+    ]
+  },
+  "fingerprint": "sha256:1eb3e599f9be947a487a20c7d8e3135f650ca42682b63bdacc2025a189715423"
+}

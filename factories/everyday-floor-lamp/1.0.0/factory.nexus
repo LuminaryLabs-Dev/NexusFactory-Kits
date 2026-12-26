@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-floor-lamp",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-stand",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-light",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-cone",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-floor-lamp",
+    "title": "Floor lamp",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Lighting",
+    "dimensions": [
+      43,
+      161,
+      43
+    ],
+    "forms": [
+      "stand",
+      "light",
+      "cone"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-stand",
+        "version": "1.0.0",
+        "digest": "sha256:443b3ee40a4a21629beee56c5be3da728aeff40e09236556997fcc84bc1824dd"
+      }
+    ]
+  },
+  "fingerprint": "sha256:8b0d6548b894c9aacab5bb3c91751b863e07d87c2b7ab48a53f8d223cb52e116"
+}

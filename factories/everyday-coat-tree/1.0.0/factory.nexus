@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-coat-tree",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-stand",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-rail",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-hooks-4",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-coat-tree",
+    "title": "Coat tree",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Furniture",
+    "dimensions": [
+      62,
+      180,
+      61
+    ],
+    "forms": [
+      "stand",
+      "rail",
+      "hooks:4"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-stand",
+        "version": "1.0.0",
+        "digest": "sha256:443b3ee40a4a21629beee56c5be3da728aeff40e09236556997fcc84bc1824dd"
+      }
+    ]
+  },
+  "fingerprint": "sha256:59377497ad78cc5be72f4049990f45b1cc48e6717fdc000467cd503715ec9ea0"
+}

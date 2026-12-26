@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-cubby-unit",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-cabinet-body",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-shelves-3",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-divider-3",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-cubby-unit",
+    "title": "Cubby unit",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Storage and organization",
+    "dimensions": [
+      120,
+      120,
+      36
+    ],
+    "forms": [
+      "cabinet",
+      "shelves:3",
+      "divider:3"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-cabinet-body",
+        "version": "1.0.0",
+        "digest": "sha256:2700008815285c94900b153634b10c24d3e3809c73e233f3ca328aca34b0746f"
+      }
+    ]
+  },
+  "fingerprint": "sha256:7a68239d8e0188d2775c0e8923d9782cc3dd091b7650859b79a86ee1b45e7a2a"
+}

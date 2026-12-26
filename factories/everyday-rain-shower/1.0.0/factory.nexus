@@ -1,0 +1,61 @@
+{
+  "kind": "producer",
+  "id": "everyday-rain-shower",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-roundtop",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "part-hinge",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-rain-shower",
+    "title": "Rain shower",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Bathroom fixtures",
+    "dimensions": [
+      27,
+      9,
+      27
+    ],
+    "forms": [
+      "roundtop",
+      "pipe"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-hinge",
+        "version": "1.0.0",
+        "digest": "sha256:7c3bc7a105c03f7272aa9e286a7d2e312e0bc9433af94ac084d7ae649911ecf8"
+      }
+    ]
+  },
+  "fingerprint": "sha256:f706252d54043ec37c865faf70fa8ac60c6ffdebdb70ae9603dd89171f8816d0"
+}

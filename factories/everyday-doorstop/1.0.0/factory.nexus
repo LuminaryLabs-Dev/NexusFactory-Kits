@@ -1,0 +1,61 @@
+{
+  "kind": "producer",
+  "id": "everyday-doorstop",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-column",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "part-base",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-doorstop",
+    "title": "Doorstop",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Architectural hardware",
+    "dimensions": [
+      5,
+      9,
+      5
+    ],
+    "forms": [
+      "column",
+      "base"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-base",
+        "version": "1.0.0",
+        "digest": "sha256:4321b5634ddc8e2fee7c1953ef207b693dce687fcf86a829b188ebecfec0bac7"
+      }
+    ]
+  },
+  "fingerprint": "sha256:a1a8fad6b76214c5031cd4d3a852e92b854e5b1e18ab54e855c9e38920ab1f92"
+}

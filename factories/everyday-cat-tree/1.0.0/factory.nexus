@@ -1,0 +1,93 @@
+{
+  "kind": "producer",
+  "id": "everyday-cat-tree",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-base",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "part-beam",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-lower",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    },
+    {
+      "id": "p3",
+      "use": "shape-top",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p2.state"
+      }
+    },
+    {
+      "id": "p4",
+      "use": "shape-house_fit_55_49_47_0_94",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p3.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p4.state"
+  },
+  "design": {
+    "id": "everyday-cat-tree",
+    "title": "Cat tree",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Pet care",
+    "dimensions": [
+      55,
+      129,
+      50
+    ],
+    "forms": [
+      "base",
+      "pole",
+      "lower",
+      "top",
+      "house@55,49,47,0,94"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-base",
+        "version": "1.0.0",
+        "digest": "sha256:4321b5634ddc8e2fee7c1953ef207b693dce687fcf86a829b188ebecfec0bac7"
+      },
+      {
+        "id": "part-beam",
+        "version": "1.0.0",
+        "digest": "sha256:114a85ed0796fbec03a944fe2d35b821330a2509fe3f0856669d1df1c466d4ff"
+      }
+    ]
+  },
+  "fingerprint": "sha256:b95d04a189dfa7a53333dc4cd7e11f9948012454b5c8e6dbd3186b830cf5a3d5"
+}

@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-turntable",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-machine",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-roundtop_fit_76_12_73_-8_97_0_1",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-dial_fit_14_7_7_31_45_45",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-turntable",
+    "title": "Turntable",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Electronics and peripherals",
+    "dimensions": [
+      42,
+      13,
+      36
+    ],
+    "forms": [
+      "machine",
+      "roundtop@76,12,73,-8,97,0,1",
+      "dial@14,7,7,31,45,45"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:0f497b65c8bffdd37b60705efe865be4f1c82cb3de0382741e7b8f00a14c3d98"
+}

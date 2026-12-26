@@ -1,0 +1,73 @@
+{
+  "kind": "producer",
+  "id": "everyday-fire-hydrant",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-column",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-lid_fit_59_9_60_0_87",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-pair_fit_97_36_34_0_41",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    },
+    {
+      "id": "p3",
+      "use": "shape-knob_fit_19_15_18_0_93",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p2.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p3.state"
+  },
+  "design": {
+    "id": "everyday-fire-hydrant",
+    "title": "Fire hydrant",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Street and transit fixtures",
+    "dimensions": [
+      46,
+      87,
+      36
+    ],
+    "forms": [
+      "column",
+      "lid@59,9,60,0,87",
+      "pair@97,36,34,0,41",
+      "knob@19,15,18,0,93"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:b51d88564857f1b37e84c958a1b0ca35ff3cfd48948b2f371cb097dfab9975cd"
+}

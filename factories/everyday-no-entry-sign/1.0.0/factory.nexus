@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-no-entry-sign",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-mast",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-disc_fit_99_41_15_0_64_10",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-panel_fit_72_9_5_0_79_18_2",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-no-entry-sign",
+    "title": "No entry sign",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Street and transit fixtures",
+    "dimensions": [
+      76,
+      254,
+      9
+    ],
+    "forms": [
+      "mast",
+      "disc@99,41,15,0,64,10",
+      "panel@72,9,5,0,79,18,2"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:9879a0420b5dc259157eab12f26f76db07499dd909e368d753802c70d2b4e9e6"
+}

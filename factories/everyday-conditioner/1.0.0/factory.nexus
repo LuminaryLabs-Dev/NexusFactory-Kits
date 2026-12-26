@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-conditioner",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-flask",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-pump_fit_49_18_21_0_96",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-conditioner",
+    "title": "Conditioner",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Grooming and personal care",
+    "dimensions": [
+      9,
+      21,
+      6
+    ],
+    "forms": [
+      "flask",
+      "pump@49,18,21,0,96"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:099324c40b30ad259cea4df6e782c8671e1204dbf3b0b128a452f44cb37b1a14"
+}

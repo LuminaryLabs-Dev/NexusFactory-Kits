@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-earbud-case",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-satchel",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-cover_fit_102_42_82_0_72",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-seal_fit_16_14_7_0_54_36",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-earbud-case",
+    "title": "Earbud case",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Electronics and peripherals",
+    "dimensions": [
+      6,
+      5,
+      3
+    ],
+    "forms": [
+      "satchel",
+      "cover@102,42,82,0,72",
+      "seal@16,14,7,0,54,36"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:8a181ba804ef1fdf2b236d8eac472d2395c756b323d4d1f26728930cf50fc3d8"
+}

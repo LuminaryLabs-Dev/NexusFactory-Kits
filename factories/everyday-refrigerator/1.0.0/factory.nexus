@@ -1,0 +1,89 @@
+{
+  "kind": "producer",
+  "id": "everyday-refrigerator",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-cabinet-body",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "part-door-frame",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-display",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    },
+    {
+      "id": "p3",
+      "use": "part-foot",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p2.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p3.state"
+  },
+  "design": {
+    "id": "everyday-refrigerator",
+    "title": "Refrigerator",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Kitchen and dining",
+    "family": "Kitchen appliances",
+    "dimensions": [
+      89,
+      180,
+      72
+    ],
+    "forms": [
+      "cabinet",
+      "doors:2",
+      "display",
+      "feet"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-cabinet-body",
+        "version": "1.0.0",
+        "digest": "sha256:2700008815285c94900b153634b10c24d3e3809c73e233f3ca328aca34b0746f"
+      },
+      {
+        "id": "part-door-frame",
+        "version": "1.0.0",
+        "digest": "sha256:58ebc624d60007e2debee50a6b78255c1fa17de80abb2dfe8cf533948ca9d173"
+      },
+      {
+        "id": "part-foot",
+        "version": "1.0.0",
+        "digest": "sha256:5f26fbcc46e05edc414a0070d611f6973b8c8ed7f787b316aed3cb7f9ecc1a8a"
+      }
+    ]
+  },
+  "fingerprint": "sha256:68da5a7654265f5f6e9e2b8eb2ef2e6e2205d71ca2c4e3625989a5e3a600e554"
+}

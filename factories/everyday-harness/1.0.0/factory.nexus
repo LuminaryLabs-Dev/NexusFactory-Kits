@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-harness",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-hoop",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-belt_fit_93_16_16_0_36",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-straps_fit_67_85_18_0_7",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-harness",
+    "title": "Harness",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Pet care",
+    "dimensions": [
+      27,
+      35,
+      32
+    ],
+    "forms": [
+      "hoop",
+      "belt@93,16,16,0,36",
+      "straps@67,85,18,0,7"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:bbc93c2f30bc893d6a6fb89812a53030b2791e257d0835c8e86a5fa330bb6df0"
+}

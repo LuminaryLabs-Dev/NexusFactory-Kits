@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-toiletry-bag",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-pack",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-zip-9",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "part-handle",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-toiletry-bag",
+    "title": "Toiletry bag",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Bags and luggage",
+    "dimensions": [
+      27,
+      16,
+      11
+    ],
+    "forms": [
+      "pack",
+      "zip:9",
+      "carry"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-handle",
+        "version": "1.0.0",
+        "digest": "sha256:859c0e4e0f9c5417b327bbb3c4b5180348a23f5c338eb5b989692b2c085ccb7a"
+      }
+    ]
+  },
+  "fingerprint": "sha256:f10c0266d1b113aab95f53520537952cc291bfc08f694b95820a9ad7a95ebc42"
+}

@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-bow-tie",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-bow",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-belt_fit_100_18_22_0_46_-23",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-bow-tie",
+    "title": "Bow tie",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Personal accessories",
+    "dimensions": [
+      12,
+      6,
+      3
+    ],
+    "forms": [
+      "bow",
+      "belt@100,18,22,0,46,-23"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:90d0dee3646ce691abe9efb1700b5482a8d753eeb50ba58d2cb3d1e51b88380d"
+}

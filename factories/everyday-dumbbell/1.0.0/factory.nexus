@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-dumbbell",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-rail_fit_99_16_15_0_43",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-double_fit_94_69_81_0_14_0_1",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-dumbbell",
+    "title": "Dumbbell",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Sports and fitness",
+    "dimensions": [
+      34,
+      14,
+      14
+    ],
+    "forms": [
+      "rail@99,16,15,0,43",
+      "double@94,69,81,0,14,0,1"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:ba74f9f7c3ade1ae2507df4eefc25f150f63c38e0ab002e9de9788f05f90f6fb"
+}

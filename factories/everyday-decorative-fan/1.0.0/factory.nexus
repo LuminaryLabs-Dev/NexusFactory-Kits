@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-decorative-fan",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-star-11",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-shaft_fit_11_55_9_0_-5",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-decorative-fan",
+    "title": "Decorative fan",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Decorative objects",
+    "dimensions": [
+      42,
+      35,
+      6
+    ],
+    "forms": [
+      "star:11",
+      "shaft@11,55,9,0,-5"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:503935908d348e8849577fd15aff1131ad46b86fd7ba192be3895805b665920c"
+}

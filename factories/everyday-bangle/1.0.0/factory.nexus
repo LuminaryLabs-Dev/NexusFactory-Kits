@@ -1,0 +1,61 @@
+{
+  "kind": "producer",
+  "id": "everyday-bangle",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-rim",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-ring_fit_91_27_91_0_30_0_2",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-bangle",
+    "title": "Bangle",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Personal accessories",
+    "dimensions": [
+      8,
+      3,
+      8
+    ],
+    "forms": [
+      "ring",
+      "ring@91,27,91,0,30,0,2"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-rim",
+        "version": "1.0.0",
+        "digest": "sha256:0f6aa0d4ea19b74ab5ccb8ed1397820747c83cb3af8a44e270c5a24b97eaf149"
+      }
+    ]
+  },
+  "fingerprint": "sha256:57e5e9cbf527bafcebca3b16a35d185101a403d4e9dadbac42704bdf54434916"
+}

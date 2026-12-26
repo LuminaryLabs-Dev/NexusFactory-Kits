@@ -1,0 +1,61 @@
+{
+  "kind": "producer",
+  "id": "everyday-framed-print",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-frame",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-board",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-framed-print",
+    "title": "Framed print",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Decorative objects",
+    "dimensions": [
+      55,
+      75,
+      4
+    ],
+    "forms": [
+      "frame",
+      "board"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-frame",
+        "version": "1.0.0",
+        "digest": "sha256:6343d2b9ac5c5a717f2e8058871aaa86c8aabdbd5c9b90552bb0ac14bdce9226"
+      }
+    ]
+  },
+  "fingerprint": "sha256:52049d94d337e09088ade4b954e4cf9e8fbe75bfcd75f71eb056eca26d8d0b7d"
+}

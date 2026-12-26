@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-garden-stool",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-tapered-container",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-lid",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-bands-3",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-garden-stool",
+    "title": "Garden stool",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Furniture",
+    "dimensions": [
+      46,
+      52,
+      46
+    ],
+    "forms": [
+      "tub",
+      "lid",
+      "bands:3"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-tapered-container",
+        "version": "1.0.0",
+        "digest": "sha256:e3403447ac026cdafd699bd05f4dde591dccd0a3a578a74e9ed4262ec3bd3909"
+      }
+    ]
+  },
+  "fingerprint": "sha256:e6d37bef01173e3ffd1f8657220866496444575b2ccbe7a7e8891e7de5413dc3"
+}

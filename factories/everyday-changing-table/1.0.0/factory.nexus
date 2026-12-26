@@ -1,0 +1,79 @@
+{
+  "kind": "producer",
+  "id": "everyday-changing-table",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-leg-set",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-top",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-lower",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    },
+    {
+      "id": "p3",
+      "use": "shape-hutch",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p2.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p3.state"
+  },
+  "design": {
+    "id": "everyday-changing-table",
+    "title": "Changing table",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Furniture",
+    "dimensions": [
+      96,
+      92,
+      62
+    ],
+    "forms": [
+      "legs",
+      "top",
+      "lower",
+      "hutch"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-leg-set",
+        "version": "1.0.0",
+        "digest": "sha256:3e6ed972455c45d8e3c9a991e3e98cd87e847b90b6b15da87df1f4cf59fde1aa"
+      }
+    ]
+  },
+  "fingerprint": "sha256:e5a4ec48266347341b4d385056f46ea8538ae9efe943f07500d4db4831d954c0"
+}

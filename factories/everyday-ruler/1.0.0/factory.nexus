@@ -1,0 +1,61 @@
+{
+  "kind": "producer",
+  "id": "everyday-ruler",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-panel",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-ridges-20_fit_89_22_6_0_77_50_1",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-ruler",
+    "title": "Ruler",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Office and stationery",
+    "dimensions": [
+      4,
+      31,
+      1
+    ],
+    "forms": [
+      "panel",
+      "ridges:20@89,22,6,0,77,50,1"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-panel",
+        "version": "1.0.0",
+        "digest": "sha256:a51d4621008f6406b4f9858a885e5480c3ce84410b49456993c31f39411084e1"
+      }
+    ]
+  },
+  "fingerprint": "sha256:33a50a66d0ceed77960a2fa68b7e22a04093689cc46c782a29934a4828b623a9"
+}

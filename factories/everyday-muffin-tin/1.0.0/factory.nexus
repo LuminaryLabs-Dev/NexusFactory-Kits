@@ -1,0 +1,61 @@
+{
+  "kind": "producer",
+  "id": "everyday-muffin-tin",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-tray",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-mould-6_fit_91_76_87_0_4",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-muffin-tin",
+    "title": "Muffin tin",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Kitchen and dining",
+    "family": "Cookware and bakeware",
+    "dimensions": [
+      38,
+      5,
+      26
+    ],
+    "forms": [
+      "tray",
+      "mould:6@91,76,87,0,4"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-tray",
+        "version": "1.0.0",
+        "digest": "sha256:d71d16ac0d3f7c2a2fc7234c4c7bdff9393e6776951d1ffde26adfea538b639b"
+      }
+    ]
+  },
+  "fingerprint": "sha256:ac7a1cbdbc4d0e155c09349ca7bb807bc19bd8c355c238cb5662f4c89f859599"
+}

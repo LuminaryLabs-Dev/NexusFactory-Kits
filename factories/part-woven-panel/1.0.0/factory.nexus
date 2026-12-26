@@ -1,0 +1,46 @@
+{
+  "kind": "producer",
+  "id": "part-woven-panel",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-fabric",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p0.state"
+  },
+  "design": {
+    "id": "part-woven-panel",
+    "title": "Woven panel",
+    "version": "1.0.0",
+    "helper": true,
+    "collection": "Foundation",
+    "family": "Shared",
+    "dimensions": [
+      52,
+      58,
+      2
+    ],
+    "forms": [
+      "fabric"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:8453c92c06ab9bb2f9e253a6ca74e93c94302e2f4e3de6db96aeebdeec805270"
+}

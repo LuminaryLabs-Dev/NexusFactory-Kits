@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-cable-box",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-cabinet-body",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-cover",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-slots-2_fit_72_4_42_0_104",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-cable-box",
+    "title": "Cable box",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Storage and organization",
+    "dimensions": [
+      38,
+      14,
+      16
+    ],
+    "forms": [
+      "cabinet",
+      "cover",
+      "slots:2@72,4,42,0,104"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-cabinet-body",
+        "version": "1.0.0",
+        "digest": "sha256:2700008815285c94900b153634b10c24d3e3809c73e233f3ca328aca34b0746f"
+      }
+    ]
+  },
+  "fingerprint": "sha256:a5369958899f770f6f318df8e71296c7a450bdd79859cfbcbda883d1f76fcdf8"
+}

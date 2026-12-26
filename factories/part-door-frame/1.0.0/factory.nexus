@@ -1,0 +1,46 @@
+{
+  "kind": "producer",
+  "id": "part-door-frame",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-doors-2",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p0.state"
+  },
+  "design": {
+    "id": "part-door-frame",
+    "title": "Door frame",
+    "version": "1.0.0",
+    "helper": true,
+    "collection": "Foundation",
+    "family": "Shared",
+    "dimensions": [
+      86,
+      170,
+      6
+    ],
+    "forms": [
+      "doors:2"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:d95300c97ee36eafbb62da17e378e3c93d112dbf3307a4c56c4bafbd01e072f7"
+}

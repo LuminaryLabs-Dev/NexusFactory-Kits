@@ -1,0 +1,79 @@
+{
+  "kind": "producer",
+  "id": "everyday-garden-lantern",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-stand",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-light",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-cone_fit_82_18_84_0_89",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    },
+    {
+      "id": "p3",
+      "use": "shape-double_fit_60_36_5_0_57",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p2.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p3.state"
+  },
+  "design": {
+    "id": "everyday-garden-lantern",
+    "title": "Garden lantern",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Lighting",
+    "dimensions": [
+      23,
+      71,
+      23
+    ],
+    "forms": [
+      "stand",
+      "light",
+      "cone@82,18,84,0,89",
+      "double@60,36,5,0,57"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-stand",
+        "version": "1.0.0",
+        "digest": "sha256:443b3ee40a4a21629beee56c5be3da728aeff40e09236556997fcc84bc1824dd"
+      }
+    ]
+  },
+  "fingerprint": "sha256:3d9bbb262727ca7289416a694c5c9b5852631ce1245c6bf1a9a6a1aab0a70216"
+}

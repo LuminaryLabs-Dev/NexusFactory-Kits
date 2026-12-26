@@ -1,5 +1,11 @@
 # Kit Contract
 
+## Portable producers
+
+[The portable contract](portable.md) adds a declarative source, typed Engine steps, child locks, three reviewed examples and a stage record to the existing Kit services. The active ID remains unique in the catalog. `manifest.contentFingerprint` includes the producer fingerprint and its source pins. A review changes `manifest.lifecycle` independently. Await service results because the Engine-backed builders are asynchronous.
+
+Drafts and archived entries support inspection only. Production code must enforce the curated gate for portable entries. Existing JavaScript generators and recipe registration continue to work during migration. Compare actual inputs, geometry, seed behavior, performance and saved recipes before adopting a portable successor.
+
 ## Terms
 
 - **Domain:** semantic owner of capabilities and responsibilities.

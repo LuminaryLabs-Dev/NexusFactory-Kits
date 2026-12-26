@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-ribbon-rosette",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-star-12",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-disc_fit_52_50_16_0_25_8",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-bow_fit_67_37_17_0_-5",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-ribbon-rosette",
+    "title": "Ribbon rosette",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Decorative objects",
+    "dimensions": [
+      13,
+      19,
+      4
+    ],
+    "forms": [
+      "star:12",
+      "disc@52,50,16,0,25,8",
+      "bow@67,37,17,0,-5"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:c55fd3f595ef7b20a8a2e6c9e82638b5eebc91fc0a8968ca6f81c8696096fc53"
+}

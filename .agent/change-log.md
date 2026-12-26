@@ -1,5 +1,9 @@
 # Agent Maintenance Change Log
 
+## 0.2.0 • Portable factory library
+
+Main-only delivery keeps the JavaScript API and old catalog intact. Added portable sources, stages, version snapshots, the plugin, matched views and review records. The first layout pass exposed detached details and similar profiles. Revised fits and distinct constructions before accepting static props. [Validation](../docs/validation.md) records the baseline, results and scope limits. Use [the release workflow](../docs/portable.md) for changes to the approved versions.
+
 ## 2026-12-16 • Kestrel interaction fixtures
 
 Added optional articulated fixture metadata and seven prop builders for Studio and game hosts. The generated registry stayed unchanged. All 156 tests passed after the locked install. Direct model generation matched the baseline across 4,000 combinations.

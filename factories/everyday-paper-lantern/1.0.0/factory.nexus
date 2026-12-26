@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-paper-lantern",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-cylinder_fit_80_70_80_0_20_0_2",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-ripple-8_fit_89_63_89_0_23",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-pendant",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-paper-lantern",
+    "title": "Paper lantern",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Lighting",
+    "dimensions": [
+      36,
+      52,
+      36
+    ],
+    "forms": [
+      "cylinder@80,70,80,0,20,0,2",
+      "ripple:8@89,63,89,0,23",
+      "pendant"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:cf65b803fa879905be5afac3074fde1f5fa56cce5689e3d57cfeb4f8c30428ce"
+}

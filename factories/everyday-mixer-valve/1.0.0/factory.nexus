@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-mixer-valve",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-disc",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-dial_fit_43_43_21_0_29_17",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-rail_fit_47_7_6_15_47_29_1",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-mixer-valve",
+    "title": "Mixer valve",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Bathroom fixtures",
+    "dimensions": [
+      19,
+      19,
+      9
+    ],
+    "forms": [
+      "disc",
+      "dial@43,43,21,0,29,17",
+      "rail@47,7,6,15,47,29,1"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:7c9076cdad7bf37242cd2adf7c6d5d8e58b23a5e876850e6dcbc1f725576a674"
+}

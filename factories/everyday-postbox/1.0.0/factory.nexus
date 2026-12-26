@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-postbox",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-machine",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-flap",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "part-foot",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-postbox",
+    "title": "Postbox",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Street and transit fixtures",
+    "dimensions": [
+      52,
+      123,
+      44
+    ],
+    "forms": [
+      "machine",
+      "flap",
+      "feet"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-foot",
+        "version": "1.0.0",
+        "digest": "sha256:5f26fbcc46e05edc414a0070d611f6973b8c8ed7f787b316aed3cb7f9ecc1a8a"
+      }
+    ]
+  },
+  "fingerprint": "sha256:a80f4fe0bf136b50ece28216dddf7c1fe966fc8d2321f4d03425eac0c73c6ac9"
+}

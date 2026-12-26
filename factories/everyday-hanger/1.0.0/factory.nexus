@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-hanger",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-crescent_fit_100_46_5_0_0",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-rail_fit_109_7_6_0_41",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-hoop_fit_14_24_5_0_44",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-hanger",
+    "title": "Hanger",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Storage and organization",
+    "dimensions": [
+      43,
+      20,
+      2
+    ],
+    "forms": [
+      "crescent@100,46,5,0,0",
+      "rail@109,7,6,0,41",
+      "hoop@14,24,5,0,44"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:ba9343c5579ce036d172a5e1de8c68b2892d67c64b530f94ea6a132ce37b5277"
+}

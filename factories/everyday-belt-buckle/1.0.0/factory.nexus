@@ -1,0 +1,61 @@
+{
+  "kind": "producer",
+  "id": "everyday-belt-buckle",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-frame",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-shaft",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-belt-buckle",
+    "title": "Belt buckle",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Personal accessories",
+    "dimensions": [
+      8,
+      5,
+      2
+    ],
+    "forms": [
+      "frame",
+      "shaft"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-frame",
+        "version": "1.0.0",
+        "digest": "sha256:6343d2b9ac5c5a717f2e8058871aaa86c8aabdbd5c9b90552bb0ac14bdce9226"
+      }
+    ]
+  },
+  "fingerprint": "sha256:b82f62055dea0cfc806f35ccc6ff8335229936eca1f9bda798a0a92693d99202"
+}

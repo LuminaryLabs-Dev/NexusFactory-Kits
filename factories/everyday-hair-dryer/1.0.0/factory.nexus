@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-hair-dryer",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-tool_fit_21_71_21_0_0_-15",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-cylinder_fit_51_43_66_0_58",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-lens_fit_42_38_53_0_60_38",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-hair-dryer",
+    "title": "Hair dryer",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Grooming and personal care",
+    "dimensions": [
+      23,
+      26,
+      9
+    ],
+    "forms": [
+      "tool@21,71,21,0,0,-15",
+      "cylinder@51,43,66,0,58",
+      "lens@42,38,53,0,60,38"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:e154548884528236670e1f2d0d09cbf15f829ccc083fb7dc7c7b94036883e4b9"
+}

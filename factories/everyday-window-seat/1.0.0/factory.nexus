@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-window-seat",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-cabinet-body",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-doors-3",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-top",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-window-seat",
+    "title": "Window seat",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Furniture",
+    "dimensions": [
+      136,
+      49,
+      48
+    ],
+    "forms": [
+      "cabinet",
+      "doors:3",
+      "top"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-cabinet-body",
+        "version": "1.0.0",
+        "digest": "sha256:2700008815285c94900b153634b10c24d3e3809c73e233f3ca328aca34b0746f"
+      }
+    ]
+  },
+  "fingerprint": "sha256:3e9f55b2b7bc15ab8e8ec318ea8c07869d6c0ab5625a79ed9c250ea969ed2343"
+}

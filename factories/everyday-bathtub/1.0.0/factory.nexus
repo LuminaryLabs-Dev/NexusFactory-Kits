@@ -1,0 +1,61 @@
+{
+  "kind": "producer",
+  "id": "everyday-bathtub",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-tapered-container",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-feet_fit_56_14_56_0_-11",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-bathtub",
+    "title": "Bathtub",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Bathroom fixtures",
+    "dimensions": [
+      76,
+      58,
+      170
+    ],
+    "forms": [
+      "tub",
+      "feet@56,14,56,0,-11"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-tapered-container",
+        "version": "1.0.0",
+        "digest": "sha256:e3403447ac026cdafd699bd05f4dde591dccd0a3a578a74e9ed4262ec3bd3909"
+      }
+    ]
+  },
+  "fingerprint": "sha256:9c2827a57fcbfa103c05ef747bbb4d188ad9b7252c55b2a7452e28d205992f5d"
+}

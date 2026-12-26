@@ -1,0 +1,82 @@
+{
+  "kind": "producer",
+  "id": "everyday-tripod",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-double_fit_76_93_9_0_0_22_1",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-slope_fit_8_94_57_0_0_-6",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-panel_fit_83_8_19_0_87_22_1",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    },
+    {
+      "id": "p3",
+      "use": "shape-cylinder_fit_21_12_21_0_93_22_2",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p2.state"
+      }
+    },
+    {
+      "id": "p4",
+      "use": "shape-base_fit_37_6_34_0_102_21",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p3.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p4.state"
+  },
+  "design": {
+    "id": "everyday-tripod",
+    "title": "Tripod",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Electronics and peripherals",
+    "dimensions": [
+      90,
+      150,
+      90
+    ],
+    "forms": [
+      "double@76,93,9,0,0,22,1",
+      "slope@8,94,57,0,0,-6",
+      "panel@83,8,19,0,87,22,1",
+      "cylinder@21,12,21,0,93,22,2",
+      "base@37,6,34,0,102,21"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:b2ec5d1ac9247c804f1761f09a2bbba4c83a9e0fbaac075d399966afbfc96b6c"
+}

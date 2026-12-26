@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 — Portable factory library
+
+- Added 1,000 versioned everyday producers, 20 shared components and the [review gallery](evidence/0.2.0/README.md). Preserved the 49 existing registrations.
+- Added an Engine-backed adapter, child pins, validation and evidence gates, release snapshots, migration checks and an optional local Codex plugin.
+- Kept the JavaScript recipe API. The SDK now supports discovery by stage and explicit production checks.
+- Added a locked Engine dependency for Node. Run `npm ci --ignore-scripts` before validation. See [the contract and rollout instructions](docs/portable.md).
+
 ## XR interaction fixtures
 
 Added [optional interaction metadata](docs/kestrel.md#interaction-fixtures) for 20 Kestrel components and seven seeded host fixtures. Existing generation results and the static registry are unchanged.

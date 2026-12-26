@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-barrel-bolt",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-panel",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-rail_fit_91_21_22_0_42_55_2",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-bolt_fit_11_53_14_31_16_61",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-barrel-bolt",
+    "title": "Barrel bolt",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Architectural hardware",
+    "dimensions": [
+      14,
+      5,
+      3
+    ],
+    "forms": [
+      "panel",
+      "rail@91,21,22,0,42,55,2",
+      "bolt@11,53,14,31,16,61"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-panel",
+        "version": "1.0.0",
+        "digest": "sha256:a51d4621008f6406b4f9858a885e5480c3ce84410b49456993c31f39411084e1"
+      }
+    ]
+  },
+  "fingerprint": "sha256:86eddd9727f055b218dda8f759a6f3c5e30f7b8b1edef07f86c6324335355c71"
+}

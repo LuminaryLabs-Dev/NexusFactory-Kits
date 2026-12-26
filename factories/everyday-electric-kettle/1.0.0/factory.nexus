@@ -1,0 +1,88 @@
+{
+  "kind": "producer",
+  "id": "everyday-electric-kettle",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-cylinder",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-loop",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-spout",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    },
+    {
+      "id": "p3",
+      "use": "shape-lid",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p2.state"
+      }
+    },
+    {
+      "id": "p4",
+      "use": "part-base",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p3.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p4.state"
+  },
+  "design": {
+    "id": "everyday-electric-kettle",
+    "title": "Electric kettle",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Kitchen and dining",
+    "family": "Kitchen appliances",
+    "dimensions": [
+      24,
+      26,
+      19
+    ],
+    "forms": [
+      "cylinder",
+      "loop",
+      "spout",
+      "lid",
+      "base"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-base",
+        "version": "1.0.0",
+        "digest": "sha256:4321b5634ddc8e2fee7c1953ef207b693dce687fcf86a829b188ebecfec0bac7"
+      }
+    ]
+  },
+  "fingerprint": "sha256:e8a95ef0045fc37271926446fd9b16e141efac7d16efbaae573b5dedef698314"
+}

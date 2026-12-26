@@ -1,0 +1,61 @@
+{
+  "kind": "producer",
+  "id": "everyday-c-clamp",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-frame",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-bolt_fit_29_55_41_0_0",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-c-clamp",
+    "title": "C clamp",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Hand tools and workshop gear",
+    "dimensions": [
+      15,
+      23,
+      4
+    ],
+    "forms": [
+      "frame",
+      "bolt@29,55,41,0,0"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-frame",
+        "version": "1.0.0",
+        "digest": "sha256:6343d2b9ac5c5a717f2e8058871aaa86c8aabdbd5c9b90552bb0ac14bdce9226"
+      }
+    ]
+  },
+  "fingerprint": "sha256:7b6c0888e214188cabc4e185a858e0bada46e3ecb33637dfd1d01e7323a17aa5"
+}

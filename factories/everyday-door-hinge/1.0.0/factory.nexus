@@ -1,0 +1,55 @@
+{
+  "kind": "producer",
+  "id": "everyday-door-hinge",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-panel_fit_89_99_23",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-pipe_fit_15_101_16_0_0_14_1",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-door-hinge",
+    "title": "Door hinge",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Architectural hardware",
+    "dimensions": [
+      8,
+      11,
+      2
+    ],
+    "forms": [
+      "panel@89,99,23",
+      "pipe@15,101,16,0,0,14,1"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:2f1ba5d8186942bec29374feb6b46cbff9be1691fdc895a8c9bbe14361edb9e1"
+}

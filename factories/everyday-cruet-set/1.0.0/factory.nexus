@@ -1,0 +1,84 @@
+{
+  "kind": "producer",
+  "id": "everyday-cruet-set",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-tray",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "part-handle",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-bottle_fit_38_98_70_-20_5",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    },
+    {
+      "id": "p3",
+      "use": "shape-bottle_fit_38_98_70_20_5_0_2",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p2.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p3.state"
+  },
+  "design": {
+    "id": "everyday-cruet-set",
+    "title": "Cruet set",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Kitchen and dining",
+    "family": "Tableware and serving",
+    "dimensions": [
+      18,
+      16,
+      9
+    ],
+    "forms": [
+      "tray",
+      "carry",
+      "bottle@38,98,70,-20,5",
+      "bottle@38,98,70,20,5,0,2"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-tray",
+        "version": "1.0.0",
+        "digest": "sha256:d71d16ac0d3f7c2a2fc7234c4c7bdff9393e6776951d1ffde26adfea538b639b"
+      },
+      {
+        "id": "part-handle",
+        "version": "1.0.0",
+        "digest": "sha256:859c0e4e0f9c5417b327bbb3c4b5180348a23f5c338eb5b989692b2c085ccb7a"
+      }
+    ]
+  },
+  "fingerprint": "sha256:c817a1e926e10c47934d3b07b8fe6c9899f2fc6957b5f2c3398c73476d58afb7"
+}

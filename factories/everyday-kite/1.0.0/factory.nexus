@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-kite",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-frame",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-cross",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-tail_fit_8_52_9_0_-49",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-kite",
+    "title": "Kite",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Toys, games and hobbies",
+    "dimensions": [
+      74,
+      113,
+      3
+    ],
+    "forms": [
+      "frame",
+      "cross",
+      "tail@8,52,9,0,-49"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-frame",
+        "version": "1.0.0",
+        "digest": "sha256:6343d2b9ac5c5a717f2e8058871aaa86c8aabdbd5c9b90552bb0ac14bdce9226"
+      }
+    ]
+  },
+  "fingerprint": "sha256:d7f8abea13a7354590a70c661ab7bf001cd91331b07976862e01268acf60579a"
+}

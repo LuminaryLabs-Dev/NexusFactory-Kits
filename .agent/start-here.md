@@ -9,6 +9,7 @@
 
 | Task | Read first | Primary evidence |
 | --- | --- | --- |
+| Portable producers | [Portable workflow](../docs/portable.md), [review gallery](../evidence/0.2.0/README.md) | `src/portable/`, `factories/`, `npm run portable -- inspect ID` |
 | Generator behavior | [Generator catalog](../docs/generator-catalog.md) | `src/domains/factory/**/kits/`, relevant tests |
 | Public services or artifacts | [Kit contract](../docs/kit-contract.md) | `src/contracts.js`, `src/domain.js`, Kit runtime |
 | Domains or registry | [Architecture](../docs/architecture.md), [Development](../docs/development.md) | `src/catalog.js`, registry source and snapshot |

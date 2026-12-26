@@ -1,0 +1,79 @@
+{
+  "kind": "producer",
+  "id": "everyday-game-table",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-leg-set",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-apron",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-top",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    },
+    {
+      "id": "p3",
+      "use": "shape-checker-8_fit_79_2_79_0_97",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p2.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p3.state"
+  },
+  "design": {
+    "id": "everyday-game-table",
+    "title": "Game table",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Furniture",
+    "dimensions": [
+      98,
+      76,
+      98
+    ],
+    "forms": [
+      "legs",
+      "apron",
+      "top",
+      "checker:8@79,2,79,0,97"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-leg-set",
+        "version": "1.0.0",
+        "digest": "sha256:3e6ed972455c45d8e3c9a991e3e98cd87e847b90b6b15da87df1f4cf59fde1aa"
+      }
+    ]
+  },
+  "fingerprint": "sha256:ee11385af4cf2093f54bc27fdcaec2696d0134c447d269d08ad2da04b1c08a3b"
+}

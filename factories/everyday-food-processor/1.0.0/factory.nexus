@@ -1,0 +1,79 @@
+{
+  "kind": "producer",
+  "id": "everyday-food-processor",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-motor",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "part-tapered-container",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-lid",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    },
+    {
+      "id": "p3",
+      "use": "shape-nozzle",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p2.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p3.state"
+  },
+  "design": {
+    "id": "everyday-food-processor",
+    "title": "Food processor",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Kitchen and dining",
+    "family": "Kitchen appliances",
+    "dimensions": [
+      27,
+      40,
+      25
+    ],
+    "forms": [
+      "motor",
+      "tub",
+      "lid",
+      "nozzle"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-tapered-container",
+        "version": "1.0.0",
+        "digest": "sha256:e3403447ac026cdafd699bd05f4dde591dccd0a3a578a74e9ed4262ec3bd3909"
+      }
+    ]
+  },
+  "fingerprint": "sha256:2f48b4fa131419c850e9163f6f4f533ccf44a8ded7455f0efb0c9c0ae73d4453"
+}

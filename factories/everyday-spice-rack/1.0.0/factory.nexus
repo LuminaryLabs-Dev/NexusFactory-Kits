@@ -1,0 +1,75 @@
+{
+  "kind": "producer",
+  "id": "everyday-spice-rack",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-cabinet-body",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "part-shelf",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-rail",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-spice-rack",
+    "title": "Spice rack",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Storage and organization",
+    "dimensions": [
+      42,
+      39,
+      13
+    ],
+    "forms": [
+      "cabinet",
+      "shelves:2",
+      "rail"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-cabinet-body",
+        "version": "1.0.0",
+        "digest": "sha256:2700008815285c94900b153634b10c24d3e3809c73e233f3ca328aca34b0746f"
+      },
+      {
+        "id": "part-shelf",
+        "version": "1.0.0",
+        "digest": "sha256:ce2f71ae6ce0f63d32ae4565c53cbae8988f6c8f674d7c3978e528bedcfa86e8"
+      }
+    ]
+  },
+  "fingerprint": "sha256:e8203ef651328dac91f420e5e7478378a69c72ecf85cf24f1c9c8be2e478a288"
+}

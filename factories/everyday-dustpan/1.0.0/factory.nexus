@@ -1,0 +1,61 @@
+{
+  "kind": "producer",
+  "id": "everyday-dustpan",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-tray",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-grip_fit_44_27_63_0_6_74",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-dustpan",
+    "title": "Dustpan",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Cleaning and laundry",
+    "dimensions": [
+      31,
+      7,
+      36
+    ],
+    "forms": [
+      "tray",
+      "grip@44,27,63,0,6,74"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-tray",
+        "version": "1.0.0",
+        "digest": "sha256:d71d16ac0d3f7c2a2fc7234c4c7bdff9393e6776951d1ffde26adfea538b639b"
+      }
+    ]
+  },
+  "fingerprint": "sha256:c91b779a6958e18dcc1959d9bd2c46ef7a18331093b45ae071fbfccc8a93d1bf"
+}

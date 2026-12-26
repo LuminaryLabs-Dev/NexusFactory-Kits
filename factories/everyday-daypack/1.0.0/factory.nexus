@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-daypack",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-pack",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-pockets-1",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "part-handle",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-daypack",
+    "title": "Daypack",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Bags and luggage",
+    "dimensions": [
+      31,
+      43,
+      19
+    ],
+    "forms": [
+      "pack",
+      "pockets:1",
+      "carry"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-handle",
+        "version": "1.0.0",
+        "digest": "sha256:859c0e4e0f9c5417b327bbb3c4b5180348a23f5c338eb5b989692b2c085ccb7a"
+      }
+    ]
+  },
+  "fingerprint": "sha256:bf3fb3e1ce6cd496ae91bd059f165c7360585d0aa0744326f5b3ae5f30d0cc52"
+}

@@ -1,0 +1,46 @@
+{
+  "kind": "producer",
+  "id": "part-frame",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-frame",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p0.state"
+  },
+  "design": {
+    "id": "part-frame",
+    "title": "Frame",
+    "version": "1.0.0",
+    "helper": true,
+    "collection": "Foundation",
+    "family": "Shared",
+    "dimensions": [
+      70,
+      90,
+      5
+    ],
+    "forms": [
+      "frame"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:ec93b4f15cd2ee53b7f332130ce83cee8fdc19644a72cd9274f08ad2061e94c4"
+}

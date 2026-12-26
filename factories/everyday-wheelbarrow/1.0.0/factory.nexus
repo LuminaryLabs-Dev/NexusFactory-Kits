@@ -1,0 +1,91 @@
+{
+  "kind": "producer",
+  "id": "everyday-wheelbarrow",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-tray_fit_85_36_73_0_42",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-wheel_fit_33_44_18_33_0",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-spokes-5_fit_31_38_11_33_4",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    },
+    {
+      "id": "p3",
+      "use": "shape-rail_fit_105_9_9_-26_43_29",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p2.state"
+      }
+    },
+    {
+      "id": "p4",
+      "use": "shape-rail_fit_105_9_9_-26_43_-29",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p3.state"
+      }
+    },
+    {
+      "id": "p5",
+      "use": "shape-legsfront_fit_44_48_27_-18_0",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p4.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p5.state"
+  },
+  "design": {
+    "id": "everyday-wheelbarrow",
+    "title": "Wheelbarrow",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Gardening equipment",
+    "dimensions": [
+      64,
+      64,
+      135
+    ],
+    "forms": [
+      "tray@85,36,73,0,42",
+      "wheel@33,44,18,33,0",
+      "spokes:5@31,38,11,33,4",
+      "rail@105,9,9,-26,43,29",
+      "rail@105,9,9,-26,43,-29",
+      "legsfront@44,48,27,-18,0"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:65eeb18468c35a57660eb42ffeb6e25dec483b7796c797f9bec870e9ad60412f"
+}

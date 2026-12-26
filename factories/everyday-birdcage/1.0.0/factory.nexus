@@ -1,0 +1,73 @@
+{
+  "kind": "producer",
+  "id": "everyday-birdcage",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-cage-10",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-base_fit_97_12_96_0_45",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-cone_fit_99_31_99_0_97",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    },
+    {
+      "id": "p3",
+      "use": "shape-carry_fit_48_25_9_0_114",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p2.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p3.state"
+  },
+  "design": {
+    "id": "everyday-birdcage",
+    "title": "Birdcage",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Pet care",
+    "dimensions": [
+      36,
+      51,
+      36
+    ],
+    "forms": [
+      "cage:10",
+      "base@97,12,96,0,45",
+      "cone@99,31,99,0,97",
+      "carry@48,25,9,0,114"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:fab723c5e828a51c25312d252e1b56430f4761ca813c6c8fdb9d0896e3379368"
+}

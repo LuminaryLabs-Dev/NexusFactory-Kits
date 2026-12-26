@@ -1,6 +1,6 @@
 # Generator Catalog
 
-The generated registry exposes eight independently callable kits. They are deterministic for the same implementation, seed, and normalized parameters.
+The 0.2.0 registry contains 49 existing registrations and 1,020 portable producers. See the [everyday catalog and views](../evidence/0.2.0/README.md) and [portable workflow](portable.md). The earlier generator profiles below cover selected original kits.
 
 ## Procedural Reef Fish
 

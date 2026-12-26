@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-music-stand",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-stand",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-board_fit_100_57_6_0_60_0",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-panel_fit_100_4_17_0_59_6_1",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-music-stand",
+    "title": "Music stand",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Furniture",
+    "dimensions": [
+      49,
+      135,
+      45
+    ],
+    "forms": [
+      "stand",
+      "board@100,57,6,0,60,0",
+      "panel@100,4,17,0,59,6,1"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-stand",
+        "version": "1.0.0",
+        "digest": "sha256:443b3ee40a4a21629beee56c5be3da728aeff40e09236556997fcc84bc1824dd"
+      }
+    ]
+  },
+  "fingerprint": "sha256:7c4033dd6f0e8dc7ade5c527f181601db4427f4263b6ace8a4b855566e426874"
+}

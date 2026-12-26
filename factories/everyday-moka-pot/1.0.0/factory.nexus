@@ -1,0 +1,82 @@
+{
+  "kind": "producer",
+  "id": "everyday-moka-pot",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-column",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-spout",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-loop_fit_28_56_10_32_24",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    },
+    {
+      "id": "p3",
+      "use": "shape-lid_fit_48_9_48_0_87",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p2.state"
+      }
+    },
+    {
+      "id": "p4",
+      "use": "shape-bevel_fit_72_45_68_0_49",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p3.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p4.state"
+  },
+  "design": {
+    "id": "everyday-moka-pot",
+    "title": "Moka pot",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Kitchen and dining",
+    "family": "Cookware and bakeware",
+    "dimensions": [
+      19,
+      21,
+      12
+    ],
+    "forms": [
+      "column",
+      "spout",
+      "loop@28,56,10,32,24",
+      "lid@48,9,48,0,87",
+      "bevel@72,45,68,0,49"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:84b0909284d81bf29f8c6e54b56c4dab92ddaf643332473130a8c49e0f298c2b"
+}

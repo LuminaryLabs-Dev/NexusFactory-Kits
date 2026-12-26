@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-cleated-shoe",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-shoe",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-laces-4_fit_36_6_24_0_32_9",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-feet_fit_77_5_82_0_-4",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-cleated-shoe",
+    "title": "Cleated shoe",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Clothing and footwear",
+    "dimensions": [
+      11,
+      14,
+      30
+    ],
+    "forms": [
+      "shoe",
+      "laces:4@36,6,24,0,32,9",
+      "feet@77,5,82,0,-4"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:01318d3061279008ae85106d35b84aa7c1a41c56eeeaf7c9d9c71e1c5b2dbb2d"
+}

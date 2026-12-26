@@ -1,0 +1,73 @@
+{
+  "kind": "producer",
+  "id": "everyday-bus-shelter",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-panel_fit_99_93_7_0_3_-39",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-double_fit_103_94_76_0_0_-3",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-top_fit_112_7_97_0_92",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    },
+    {
+      "id": "p3",
+      "use": "shape-seat_fit_70_91_43_0_0_-18",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p2.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p3.state"
+  },
+  "design": {
+    "id": "everyday-bus-shelter",
+    "title": "Bus shelter",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Street and transit fixtures",
+    "dimensions": [
+      314,
+      242,
+      127
+    ],
+    "forms": [
+      "panel@99,93,7,0,3,-39",
+      "double@103,94,76,0,0,-3",
+      "top@112,7,97,0,92",
+      "seat@70,91,43,0,0,-18"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:b6273528846466ef011368835bd4745365545ae07458e8242a6b538754711194"
+}

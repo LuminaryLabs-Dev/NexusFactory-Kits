@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-patio-table",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-leg-set",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-plank-6",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-panel_fit_87_7_91_0_85",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-patio-table",
+    "title": "Patio table",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Furniture",
+    "dimensions": [
+      125,
+      74,
+      79
+    ],
+    "forms": [
+      "legs",
+      "plank:6",
+      "panel@87,7,91,0,85"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-leg-set",
+        "version": "1.0.0",
+        "digest": "sha256:3e6ed972455c45d8e3c9a991e3e98cd87e847b90b6b15da87df1f4cf59fde1aa"
+      }
+    ]
+  },
+  "fingerprint": "sha256:84e3c04b2ff09c6f6a876300edec62d60b1fa23cffa541c8568471e059b829ce"
+}

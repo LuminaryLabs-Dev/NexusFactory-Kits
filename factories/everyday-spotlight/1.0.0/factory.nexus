@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-spotlight",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-machine",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-lens",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "part-foot",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-spotlight",
+    "title": "Spotlight",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Lighting",
+    "dimensions": [
+      21,
+      26,
+      15
+    ],
+    "forms": [
+      "machine",
+      "lens",
+      "feet"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-foot",
+        "version": "1.0.0",
+        "digest": "sha256:5f26fbcc46e05edc414a0070d611f6973b8c8ed7f787b316aed3cb7f9ecc1a8a"
+      }
+    ]
+  },
+  "fingerprint": "sha256:46e7a58b4659efd8efb92a0212f121d4571148da7b6ba8ab039eb3e6a8b0de74"
+}

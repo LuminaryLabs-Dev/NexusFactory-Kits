@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-frisbee",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-roundtop_fit_95_42_95_0_21",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-ring_fit_103_50_103_0_12",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-band_fit_86_21_86_0_18_0_3",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-frisbee",
+    "title": "Frisbee",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Sports and fitness",
+    "dimensions": [
+      26,
+      3,
+      26
+    ],
+    "forms": [
+      "roundtop@95,42,95,0,21",
+      "ring@103,50,103,0,12",
+      "band@86,21,86,0,18,0,3"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:46b59c36819505a1d219dea8cebaeccec291bb7d612c07ef3dac04f207ac2e94"
+}

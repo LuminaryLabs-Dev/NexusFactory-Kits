@@ -1,0 +1,4 @@
+factories/**/*.nexus text eol=lf
+evidence/**/waves.json text eol=lf
+evidence/**/README.md text eol=lf
+src/portable/*.js text eol=lf

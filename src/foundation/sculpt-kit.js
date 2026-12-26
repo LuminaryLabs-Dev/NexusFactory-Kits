@@ -4,11 +4,14 @@ import { createSeededRandom, deriveSeed } from './random.js';
 import { exportArtifactGlb } from './glb.js';
 import { sha256 } from './hash.js';
 export function createSculptKit(config,builder){
- const manifest=defineKit({...config,version:'0.1.0',services:['describe','generate','randomize','reroll','validate','export'],runtime:{environments:['node','browser'],permissions:[]},provides:['factory:generate','factory:validate','factory:variation','factory:export','artifact:mesh','export:glb','export:json','seed:deterministic',...(config.provides??[])],editor:{preview:'mesh-3d',inspector:'schema',surfaces:['parameters','preview','export'],...config.editor}});
+ const manifest=defineKit({...config,version:config.version??'0.1.0',services:['describe','generate','randomize','reroll','validate','export'],runtime:{environments:['node','browser'],permissions:[]},provides:['factory:generate','factory:validate','factory:variation','factory:export','artifact:mesh','export:glb','export:json','seed:deterministic',...(config.provides??[])],editor:{preview:'mesh-3d',inspector:'schema',surfaces:['parameters','preview','export'],...config.editor}});
  const seedOf=r=>{const s=String(r.seed??'horror:001').trim();if(!s)throw new TypeError('Nonempty explicit seed required');return s;};
  function generate(request={}){
   if(request.sourceStatus==='blocked')throw new Error('Source is blocked');
   const seed=seedOf(request),params=normalizeParameters(manifest.parameterSchema,request.params),parts=builder({seed,params});
+  return parts?.then?parts.then(value=>finish(value,seed,params)):finish(parts,seed,params);
+ }
+ function finish(parts,seed,params){
   const stageInput=sha256({seed,params}),stages=[{id:'sculpt',status:'pass',inputSignature:stageInput,outputSignature:sha256(parts.meshes),warnings:[]}];
   const artifact=createArtifact({kitId:manifest.id,domainPath:manifest.domainPath,seed,params,...parts,metadata:{...parts.metadata,synthetic:true,units:'meters',seedPolicy:{algorithm:'fnv1a-lcg32',streams:['geometry','surface']},stageRecords:stages,source:{kind:'mathematical',version:manifest.version}}});
   const report=validate(artifact);if(!report.valid)throw new Error('Sculpt validation failed: '+report.checks.filter(c=>!c.pass).map(c=>c.id));return artifact;
@@ -20,8 +23,12 @@ export function createSculptKit(config,builder){
   const base=artifact?Object.fromEntries(Object.entries(artifact).filter(([k])=>k!=='deterministicHash')):{};checks.push({id:'integrity',pass:artifact?.deterministicHash===sha256(base)});
   return {schemaVersion:'nexusfactory.validation-report/1',valid:checks.every(c=>c.pass),checks,authority:'indexed geometry, finite attributes, computed bounds and SHA-256; visual quality requires image review'};
  }
- function randomize(request={}){const seed=seedOf(request),groupId=request.groupId??'everything',group=manifest.editor.randomizationGroups.find(g=>g.id===groupId);if(!group)throw new RangeError('Unknown group '+groupId);const entropy=String(request.entropy??'0'),params=randomizeParameters({schema:manifest.parameterSchema,input:request.params,parameterIds:group.parameters,random:createSeededRandom(deriveSeed(seed,'parameters:'+groupId+':'+entropy))}),nextSeed=group.rerollSeed?deriveSeed(seed,'randomize:'+entropy):seed;return {seed:nextSeed,params,artifact:generate({seed:nextSeed,params})};}
- function reroll(request={}){const seed=deriveSeed(seedOf(request),'individual:'+String(request.entropy??'0')),params=normalizeParameters(manifest.parameterSchema,request.params);return {seed,params,artifact:generate({seed,params})};}
+ function variation(seed,params){
+  const artifact=generate({seed,params})
+  return artifact?.then?artifact.then(value=>({seed,params,artifact:value})):{seed,params,artifact}
+ }
+ function randomize(request={}){const seed=seedOf(request),groupId=request.groupId??'everything',group=manifest.editor.randomizationGroups.find(g=>g.id===groupId);if(!group)throw new RangeError('Unknown group '+groupId);const entropy=String(request.entropy??'0'),params=randomizeParameters({schema:manifest.parameterSchema,input:request.params,parameterIds:group.parameters,random:createSeededRandom(deriveSeed(seed,'parameters:'+groupId+':'+entropy))}),nextSeed=group.rerollSeed?deriveSeed(seed,'randomize:'+entropy):seed;return variation(nextSeed,params);}
+ function reroll(request={}){const seed=deriveSeed(seedOf(request),'individual:'+String(request.entropy??'0')),params=normalizeParameters(manifest.parameterSchema,request.params);return variation(seed,params);}
  function exportArtifact(artifact,format='glb'){if(!validate(artifact).valid)throw new TypeError('Cannot export invalid artifact');const fileName=manifest.id+'-'+artifact.deterministicHash.slice(-8)+'.'+format;if(format==='glb')return createExportResult({format,fileName,mimeType:'model/gltf-binary',bytes:exportArtifactGlb(artifact)});if(format==='json')return createExportResult({format,fileName,mimeType:'application/json',text:JSON.stringify(artifact)});throw new RangeError('Unsupported export '+format);}
  return Object.freeze({manifest,services:Object.freeze({describe:()=>structuredClone(manifest),generate,randomize,reroll,validate,export:exportArtifact})});
 }

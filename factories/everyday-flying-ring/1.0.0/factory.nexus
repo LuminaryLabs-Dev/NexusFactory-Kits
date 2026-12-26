@@ -1,0 +1,61 @@
+{
+  "kind": "producer",
+  "id": "everyday-flying-ring",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-rim",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-rim_fit_96_16_98_0_25_0_2",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-flying-ring",
+    "title": "Flying ring",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Toys, games and hobbies",
+    "dimensions": [
+      24,
+      2,
+      24
+    ],
+    "forms": [
+      "ring",
+      "rim@96,16,98,0,25,0,2"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-rim",
+        "version": "1.0.0",
+        "digest": "sha256:0f6aa0d4ea19b74ab5ccb8ed1397820747c83cb3af8a44e270c5a24b97eaf149"
+      }
+    ]
+  },
+  "fingerprint": "sha256:5aefa63cbcdc551abb5763b3913b2ceba6fb36962d577f013429ef1dd72cf277"
+}

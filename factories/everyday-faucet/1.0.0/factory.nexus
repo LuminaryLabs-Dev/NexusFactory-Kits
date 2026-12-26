@@ -1,0 +1,61 @@
+{
+  "kind": "producer",
+  "id": "everyday-faucet",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-hinge",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-tap_fit_26_36_74_0_65_28",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-faucet",
+    "title": "Faucet",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Bathroom fixtures",
+    "dimensions": [
+      7,
+      22,
+      19
+    ],
+    "forms": [
+      "pipe",
+      "tap@26,36,74,0,65,28"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-hinge",
+        "version": "1.0.0",
+        "digest": "sha256:7c3bc7a105c03f7272aa9e286a7d2e312e0bc9433af94ac084d7ae649911ecf8"
+      }
+    ]
+  },
+  "fingerprint": "sha256:84a7a8711bfbe866d694b830d086676eb58a1dd57060d0d02748e7b65e6d15de"
+}

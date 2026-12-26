@@ -1,5 +1,11 @@
 # NexusFactory-Studio Handoff
 
+## Studio 0.2.0
+
+Use [the release contract](portable.md) and select a trusted registry. The shared browser entry is `src/portable/entries.js`. The manifest export name identifies the selected kit. The host compares ID, version, fingerprint and stage before preview. It exposes the source document, evidence digest, limitations and locked dependency IDs. The complete portable package comes from the matching checkout with `npm run portable -- pack ID DIRECTORY`.
+
+Studio's **Maturity** filter distinguishes the nine stages and legacy entries. **Developer → Kits revision** loads a full commit SHA. Keep the original pin with a recipe and recover it before replay. The Studio viewer retains its existing Engine host. The portable producer separately resolves Engine at the commit in its lock.
+
 NexusFactory-Studio is a generic visual consumer of this repository. The integration is registry-driven and does not use the package export map for live browser loading.
 
 ## Ownership

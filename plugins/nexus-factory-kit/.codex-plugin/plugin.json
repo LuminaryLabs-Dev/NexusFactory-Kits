@@ -1,0 +1,19 @@
+{
+  "name": "nexus-factory-kit",
+  "version": "0.2.0",
+  "description": "Inspect, package, qualify and review portable NexusFactory producers using the existing Kits registry.",
+  "author": {
+    "name": "Luminary Labs"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "NexusFactory Kits",
+    "shortDescription": "Work with the versioned NexusFactory library",
+    "category": "Developer Tools",
+    "defaultPrompt": [
+      "Find a curated producer for my object and show its pins.",
+      "Check the dependency impact of changing a producer."
+    ]
+  }
+}

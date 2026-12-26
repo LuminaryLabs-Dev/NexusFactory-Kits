@@ -1,0 +1,61 @@
+{
+  "kind": "producer",
+  "id": "everyday-soap-bar",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-cushion",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-seal",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-soap-bar",
+    "title": "Soap bar",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Personal and travel",
+    "family": "Grooming and personal care",
+    "dimensions": [
+      9,
+      3,
+      6
+    ],
+    "forms": [
+      "pillow",
+      "seal"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-cushion",
+        "version": "1.0.0",
+        "digest": "sha256:c31fa8c59d10b7510ead3e9bba6b78be0bb0a93fb6be56ba1c099d73e232dea2"
+      }
+    ]
+  },
+  "fingerprint": "sha256:5a4d9ae7ed426aad84fcc8d5ea06f8f07816d08ca32541facf30779326522cca"
+}

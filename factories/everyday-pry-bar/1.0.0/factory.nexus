@@ -1,0 +1,61 @@
+{
+  "kind": "producer",
+  "id": "everyday-pry-bar",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-beam",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-jaw_fit_54_27_14_0_94",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p1.state"
+  },
+  "design": {
+    "id": "everyday-pry-bar",
+    "title": "Pry bar",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Hand tools and workshop gear",
+    "dimensions": [
+      5,
+      59,
+      3
+    ],
+    "forms": [
+      "pole",
+      "jaw@54,27,14,0,94"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-beam",
+        "version": "1.0.0",
+        "digest": "sha256:114a85ed0796fbec03a944fe2d35b821330a2509fe3f0856669d1df1c466d4ff"
+      }
+    ]
+  },
+  "fingerprint": "sha256:4f1fefbd2bb775e3de927009a81cb5335d97ca3b491418041384f743c0835621"
+}

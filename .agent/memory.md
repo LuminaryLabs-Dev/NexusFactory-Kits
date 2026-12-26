@@ -22,8 +22,8 @@
 - Mesh artifacts can optionally carry UVs, tangents, colors, embedded textures, and extended PBR materials while retaining `nexusfactory.artifact/1` compatibility.
 - GLB export supports embedded PBR textures, alpha behavior, clearcoat, iridescence, and transmission.
 - Reef and Aquarium composition metadata use `reef` and `aquarium`.
-- The generated registry currently contains 45 domains and 49 public Kits.
-- Complete repository validation currently passes 156/156 tests.
+- The 0.2.0 registry contains 45 domains, 49 legacy entries, 20 shared producers and 1,000 curated static prop producers. The Kits suite passed 164/164. Studio passed 44/44 with its pinned XR peers.
+- Follow [portable factory guidance](../docs/portable.md). Preserve old source pins and registry snapshots. AI visual curation is limited to the stylized static prop use case.
 - Coral Generator `0.3.0` gives all seven species separate growth, silhouette, base, and surface-detail grammars while retaining the existing public controls and image/export contract.
 - Aquatic Flora Generator `0.2.0` gives all four styles separate rooted growth grammars and validates connectivity, palette depth, style identity, generated features, and parameter response while retaining its existing controls and image/export contract.
 - Coral validation now measures normalized silhouette separation, species-specific feature signatures, size and density response, and representative seed stability.
@@ -31,7 +31,7 @@
 - Live Studio browser checks fully exercised all 5 image Kits; the 3 mesh Kits generated, validated, randomized, rerolled, and exported, but cloud-browser mesh preview remained blocked by unavailable WebGL.
 - `validation/` is ignored generated output.
 - Ballista timeline tracks are still not encoded as glTF animations.
-- Artifact provenance still omits exact source commit, registry integrity, and implementation fingerprint.
+- Portable receipts bind the producer and Engine version. Preserve the matching Kits commit with the recipe.
 
 ## Locked constraints
 

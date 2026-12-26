@@ -1,0 +1,89 @@
+{
+  "kind": "producer",
+  "id": "everyday-armoire",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-cabinet-body",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "part-door-frame",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-top",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    },
+    {
+      "id": "p3",
+      "use": "part-foot",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p2.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p3.state"
+  },
+  "design": {
+    "id": "everyday-armoire",
+    "title": "Armoire",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Home and interiors",
+    "family": "Furniture",
+    "dimensions": [
+      110,
+      194,
+      61
+    ],
+    "forms": [
+      "cabinet",
+      "doors:2",
+      "top",
+      "feet"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-cabinet-body",
+        "version": "1.0.0",
+        "digest": "sha256:2700008815285c94900b153634b10c24d3e3809c73e233f3ca328aca34b0746f"
+      },
+      {
+        "id": "part-door-frame",
+        "version": "1.0.0",
+        "digest": "sha256:58ebc624d60007e2debee50a6b78255c1fa17de80abb2dfe8cf533948ca9d173"
+      },
+      {
+        "id": "part-foot",
+        "version": "1.0.0",
+        "digest": "sha256:5f26fbcc46e05edc414a0070d611f6973b8c8ed7f787b316aed3cb7f9ecc1a8a"
+      }
+    ]
+  },
+  "fingerprint": "sha256:5e50073fd10d84d4a550380b5d6568b9a6d3e63ca0db1e1704fbe775f8421e97"
+}

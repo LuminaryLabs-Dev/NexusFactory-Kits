@@ -1,0 +1,106 @@
+{
+  "kind": "producer",
+  "id": "everyday-six-pack",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "part-tray",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-bottle_fit_27_129_34_-29_5_-18",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-bottle_fit_27_129_34_0_5_-18",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    },
+    {
+      "id": "p3",
+      "use": "shape-bottle_fit_27_129_34_29_5_-18",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p2.state"
+      }
+    },
+    {
+      "id": "p4",
+      "use": "shape-bottle_fit_27_129_34_-29_5_18",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p3.state"
+      }
+    },
+    {
+      "id": "p5",
+      "use": "shape-bottle_fit_27_129_34_0_5_18",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p4.state"
+      }
+    },
+    {
+      "id": "p6",
+      "use": "shape-bottle_fit_27_129_34_29_5_18",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p5.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p6.state"
+  },
+  "design": {
+    "id": "everyday-six-pack",
+    "title": "Six pack",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Kitchen and dining",
+    "family": "Food and beverage packaging",
+    "dimensions": [
+      20,
+      14,
+      13
+    ],
+    "forms": [
+      "tray",
+      "bottle@27,129,34,-29,5,-18",
+      "bottle@27,129,34,0,5,-18",
+      "bottle@27,129,34,29,5,-18",
+      "bottle@27,129,34,-29,5,18",
+      "bottle@27,129,34,0,5,18",
+      "bottle@27,129,34,29,5,18"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-tray",
+        "version": "1.0.0",
+        "digest": "sha256:d71d16ac0d3f7c2a2fc7234c4c7bdff9393e6776951d1ffde26adfea538b639b"
+      }
+    ]
+  },
+  "fingerprint": "sha256:806a0fb9bc600528150921b3c72079f7096c17ffd9bdf60bf0ec2d1d09b82b51"
+}

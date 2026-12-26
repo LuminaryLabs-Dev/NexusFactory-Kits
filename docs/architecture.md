@@ -1,5 +1,9 @@
 # Architecture
 
+## Portable factory path
+
+The [portable adapter](portable.md) registers Engine-backed producers in the same `src/catalog.js` as native generators. Engine owns execution and receipts. Kits owns the component vocabulary, parameter contracts, object inventory, version locks and decisions. Studio owns the generic preview and downloads. The proof index and version snapshots are release evidence. Runtime discovery still uses one generated registry.
+
 NexusFactory-Kits is a procedural generation platform organized around semantic domains, reusable capabilities, independently callable kits, and registry-discovered runtimes. It produces data artifacts; it does not own the Studio interface or a game runtime.
 
 ## System flow

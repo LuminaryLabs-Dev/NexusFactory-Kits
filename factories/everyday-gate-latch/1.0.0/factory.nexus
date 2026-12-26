@@ -1,0 +1,64 @@
+{
+  "kind": "producer",
+  "id": "everyday-gate-latch",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-panel_fit_82_85_19_0_4_-12",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-bolt_fit_12_76_19_21_17",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "shape-rail_fit_99_29_13_-3_26_4_2",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-gate-latch",
+    "title": "Gate latch",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Work and maintenance",
+    "family": "Architectural hardware",
+    "dimensions": [
+      16,
+      7,
+      4
+    ],
+    "forms": [
+      "panel@82,85,19,0,4,-12",
+      "bolt@12,76,19,21,17",
+      "rail@99,29,13,-3,26,4,2"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": []
+  },
+  "fingerprint": "sha256:203e55438fd38f01c55a71df0360392cf15c3a7c8b929d9bf407ac02c7d20915"
+}

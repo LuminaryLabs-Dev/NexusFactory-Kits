@@ -1,0 +1,70 @@
+{
+  "kind": "producer",
+  "id": "everyday-stopwatch",
+  "version": "1.0.0",
+  "inputs": {
+    "state": "object"
+  },
+  "outputs": {
+    "state": "object"
+  },
+  "steps": [
+    {
+      "id": "p0",
+      "use": "shape-clock",
+      "version": "1.0.0",
+      "bind": {
+        "state": "input.state"
+      }
+    },
+    {
+      "id": "p1",
+      "use": "shape-clip",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p0.state"
+      }
+    },
+    {
+      "id": "p2",
+      "use": "part-knob",
+      "version": "1.0.0",
+      "bind": {
+        "state": "p1.state"
+      }
+    }
+  ],
+  "publish": {
+    "state": "p2.state"
+  },
+  "design": {
+    "id": "everyday-stopwatch",
+    "title": "Stopwatch",
+    "version": "1.0.0",
+    "helper": false,
+    "collection": "Outdoors and leisure",
+    "family": "Sports and fitness",
+    "dimensions": [
+      7,
+      9,
+      3
+    ],
+    "forms": [
+      "clock",
+      "clip",
+      "knob"
+    ]
+  },
+  "lock": {
+    "engine": "e092cc47bbd3c4856f3dbf2e020685f5f8dc4de1",
+    "sourceDigest": "sha256:477240cb119b291fda9348445abe91f3c353ef20dc299f77d10264f782f45898",
+    "dependencies": [
+      {
+        "id": "part-knob",
+        "version": "1.0.0",
+        "digest": "sha256:2f04e8e2bdfac1acdd4e3bd06e75bf8bd4f93a855490d5112b56ffcaaf4ccdc5"
+      }
+    ]
+  },
+  "fingerprint": "sha256:ecc1a8b3d466f6f563a84842e13723c5a7280b1262c42c5ce07c5ad0868bebb3"
+}
